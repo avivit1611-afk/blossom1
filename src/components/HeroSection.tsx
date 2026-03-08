@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import profileImg from "@/assets/avivit-profile.jpg";
 import logo from "@/assets/logo.png";
+import { Award, Eye, Heart } from "lucide-react";
 
 const HeroSection = () => {
   return (
@@ -28,7 +29,6 @@ const HeroSection = () => {
                   className="w-full h-full object-cover object-top"
                 />
               </div>
-              {/* Decorative ring */}
               <div className="absolute -inset-3 rounded-full border-2 border-primary/20 pointer-events-none" />
               <div className="absolute -inset-6 rounded-full border border-sage/10 pointer-events-none" />
             </div>
@@ -42,16 +42,18 @@ const HeroSection = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <img src={logo} alt="" className="w-14 h-14 mx-auto lg:mx-0 lg:mr-0 mb-4 opacity-80" />
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heebo font-bold text-foreground mb-3 leading-tight">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heebo font-bold text-foreground mb-1 leading-tight">
               אביבית פדלון
             </h1>
+            <p className="text-sm text-muted-foreground mb-4 tracking-wide">MSN-NP</p>
             <p className="text-xl md:text-2xl text-primary font-medium mb-6 font-playfair">
-              רפואה אינטגרטיבית
+              מומחית קלינית, מאמנת ומלווה לצמיחה ובריאות אינטגרטיבית
             </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-8">
-              אחות מומחית עם ניסיון קליני עשיר, שגילתה את הכוח שבשילוב עולמות — 
-              רפואה מערבית לצד ריפוי הוליסטי. בקליניקה שלי אני מטפלת בגוף, בנפש וברוח, 
-              כי ריפוי אמיתי מתחיל כשמתייחסים לאדם השלם.
+              נעים מאוד, אני אביבית. אני מגיעה מעולם הרפואה עם למעלה מ-30 שנות ניסיון
+              כאחות מומחית קלינית בגריאטריה, חוקרת ומרצה. לאורך הקריירה שלי ליוויתי אלפי
+              מטופלים ומשפחות ברגעים המאתגרים ביותר של החיים, ושם למדתי את השיעור החשוב
+              מכל: <strong className="text-foreground">ריפוי אמיתי מתרחש כשמסתכלים על האדם כולו – גוף, נפש ותודעה.</strong>
             </p>
             <motion.a
               href="#about-clinic"
@@ -63,6 +65,48 @@ const HeroSection = () => {
             </motion.a>
           </motion.div>
         </div>
+
+        {/* Value pillars */}
+        <motion.div
+          className="mt-20 grid md:grid-cols-3 gap-6"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+        >
+          {[
+            {
+              icon: <Award className="w-6 h-6 text-primary" />,
+              title: "ניסיון קליני עשיר",
+              text: "סמכות מקצועית בלתי מתפשרת שמבוססת על עשורים של עבודה במערכות הבריאות.",
+            },
+            {
+              icon: <Eye className="w-6 h-6 text-secondary" />,
+              title: "ראייה הוליסטית",
+              text: "שימוש בכלים מעולם התדרים, הארומתרפיה והנומרולוגיה לצד טיפול רפואי מתקדם.",
+            },
+            {
+              icon: <Heart className="w-6 h-6 text-primary" />,
+              title: "ליווי אישי ומעצים",
+              text: 'כמאמנת וכמומחית ל"זקנה מיטבית" (Optimal Aging), אני עוזרת למצוא חוסן, בהירות ואיזון.',
+            },
+          ].map((item, i) => (
+            <motion.div
+              key={item.title}
+              className="flex gap-4 p-5 rounded-xl bg-card border border-border"
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.8 + i * 0.1 }}
+            >
+              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-accent flex items-center justify-center">
+                {item.icon}
+              </div>
+              <div>
+                <h3 className="font-bold text-foreground mb-1">{item.title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
 
       {/* Scroll indicator */}
