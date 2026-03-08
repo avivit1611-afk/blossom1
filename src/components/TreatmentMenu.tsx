@@ -22,18 +22,6 @@ interface Treatment {
 const treatments: Treatment[] = [
   // === גוף וסאונד הילינג ===
   {
-    name: "עיסוי לימפטי בהזרמה ידנית (שיטת בויה)",
-    description: "עיסוי עדין וממוקד המסייע בניקוז רעלים והפחתת נפיחויות. שיטת בויה מבוססת על הזרמה ידנית של מערכת הלימפה.",
-    benefits: ["ניקוז רעלים מהגוף", "הפחתת נפיחויות ובצקות", "חיזוק המערכת החיסונית", "שיפור מחזור הדם"],
-    priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 200 },
-      { duration: "45 דק׳", minutes: 45, price: 280 },
-      { duration: "60 דק׳", minutes: 60, price: 350 },
-      { duration: "90 דק׳", minutes: 90, price: 480 },
-    ],
-    accent: "gold",
-  },
-  {
     name: "טיפול בקערות טיבטיות וקולנים",
     description: "ריפוי בתדרים שחודרים לעומק הרקמות ומאזנים את מרכזי האנרגיה בגוף. הצלילים יוצרים תהודה עמוקה שמשחררת מתחים.",
     benefits: ["איזון מרכזי אנרגיה (צ׳אקרות)", "שחרור מתחים עמוקים", "שיפור איכות השינה", "הרגעת מערכת העצבים"],
@@ -78,6 +66,18 @@ const treatments: Treatment[] = [
       { duration: "30 דק׳", minutes: 30, price: 180 },
       { duration: "45 דק׳", minutes: 45, price: 260 },
       { duration: "60 דק׳", minutes: 60, price: 320 },
+    ],
+    accent: "gold",
+  },
+  {
+    name: "עיסוי לימפטי בהזרמה ידנית (שיטת בויה)",
+    description: "עיסוי עדין וממוקד המסייע בניקוז רעלים והפחתת נפיחויות. שיטת בויה מבוססת על הזרמה ידנית של מערכת הלימפה.",
+    benefits: ["ניקוז רעלים מהגוף", "הפחתת נפיחויות ובצקות", "חיזוק המערכת החיסונית", "שיפור מחזור הדם"],
+    priceTiers: [
+      { duration: "30 דק׳", minutes: 30, price: 200 },
+      { duration: "45 דק׳", minutes: 45, price: 280 },
+      { duration: "60 דק׳", minutes: 60, price: 350 },
+      { duration: "90 דק׳", minutes: 90, price: 480 },
     ],
     accent: "gold",
   },
@@ -280,8 +280,8 @@ const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
 
   const categories = [
-    { label: "אסתטיקה הוליסטית", range: [4, 6] },
-    { label: "גוף וסאונד הילינג", range: [0, 4] },
+    { label: "אסתטיקה הוליסטית", range: [3, 6] },
+    { label: "גוף וסאונד הילינג", range: [0, 3] },
     { label: "ליווי תודעתי ורוחני", range: [6, 10] },
     { label: "מומחיות קלינית ו-Longevity", range: [10, 12] },
   ];
