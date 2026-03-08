@@ -11,7 +11,6 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <HeroSection />
-      <OptimalAgingSection />
       <AboutClinic />
       <TreatmentMenu />
       <CertificatesSection />
