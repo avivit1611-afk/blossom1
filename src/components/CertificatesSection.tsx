@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { Award } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Award, ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 
@@ -28,59 +28,83 @@ const certificates = [
 ];
 
 const CertificatesSection = () => {
+  const [isOpen, setIsOpen] = useState(false);
   const [selectedCert, setSelectedCert] = useState<string | null>(null);
 
   return (
     <section id="certificates" className="py-20 bg-accent/30" dir="rtl">
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
-          className="text-center mb-12"
+          className="text-center"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <div className="inline-flex items-center gap-2 mb-4">
-            <Award className="w-6 h-6 text-primary" />
-            <span className="text-primary font-medium tracking-wide text-sm uppercase">
-              הסמכות ותעודות
-            </span>
-          </div>
-          <h2 className="text-3xl md:text-4xl font-heebo font-bold text-foreground">
-            השכלה והכשרה מקצועית
-          </h2>
-          <p className="text-muted-foreground mt-3 max-w-2xl mx-auto">
-            שלושה עשורים של למידה מתמדת, הכשרות מתקדמות והסמכות בינלאומיות
-          </p>
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="group inline-flex flex-col items-center gap-3 cursor-pointer"
+          >
+            <div className="inline-flex items-center gap-2">
+              <Award className="w-6 h-6 text-primary" />
+              <span className="text-primary font-medium tracking-wide text-sm uppercase">
+                הסמכות ותעודות
+              </span>
+            </div>
+            <h2 className="text-3xl md:text-4xl font-heebo font-bold text-foreground">
+              השכלה והכשרה מקצועית
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              שלושה עשורים של למידה מתמדת, הכשרות מתקדמות והסמכות בינלאומיות
+            </p>
+            <motion.div
+              animate={{ rotate: isOpen ? 180 : 0 }}
+              transition={{ duration: 0.3 }}
+              className="mt-2 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors"
+            >
+              <ChevronDown className="w-5 h-5 text-primary" />
+            </motion.div>
+          </button>
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          {certificates.map((cert, i) => (
+        <AnimatePresence>
+          {isOpen && (
             <motion.div
-              key={i}
-              className="group cursor-pointer rounded-xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-lg transition-shadow"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
-              onClick={() => setSelectedCert(cert.src)}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.5, ease: "easeInOut" }}
+              className="overflow-hidden"
             >
-              <div className="aspect-[3/4] overflow-hidden">
-                <img
-                  src={cert.src}
-                  alt={cert.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  loading="lazy"
-                />
-              </div>
-              <div className="p-2 text-center">
-                <p className="text-xs text-muted-foreground font-medium truncate">
-                  {cert.title}
-                </p>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 pt-10">
+                {certificates.map((cert, i) => (
+                  <motion.div
+                    key={i}
+                    className="group cursor-pointer rounded-xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-lg transition-shadow"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: i * 0.05 }}
+                    onClick={() => setSelectedCert(cert.src)}
+                  >
+                    <div className="aspect-[3/4] overflow-hidden">
+                      <img
+                        src={cert.src}
+                        alt={cert.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        loading="lazy"
+                      />
+                    </div>
+                    <div className="p-2 text-center">
+                      <p className="text-xs text-muted-foreground font-medium truncate">
+                        {cert.title}
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
               </div>
             </motion.div>
-          ))}
-        </div>
+          )}
+        </AnimatePresence>
       </div>
 
       <Dialog open={!!selectedCert} onOpenChange={() => setSelectedCert(null)}>
