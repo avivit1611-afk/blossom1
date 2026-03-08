@@ -48,12 +48,26 @@ const AboutClinic = () => {
           </p>
         </motion.div>
 
+        {/* Vision */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="mt-12 text-center bg-accent/40 rounded-2xl p-8 border border-border/30"
+        >
+          <Sprout className="w-7 h-7 text-secondary mx-auto mb-3" />
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            החזון שלי הוא להוביל אתכם בשביל החיים שיהפוך את תהליך ההתבגרות והריפוי למסע של צמיחה, מתוך הבנה שכל שלב בחיים הוא הזדמנות להתחדשות.
+          </p>
+        </motion.div>
+
         {/* What I bring */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-14"
         >
           <h3 className="text-2xl font-heebo font-bold text-foreground text-center mb-10">
@@ -77,20 +91,6 @@ const AboutClinic = () => {
               </motion.div>
             ))}
           </div>
-        </motion.div>
-
-        {/* Vision */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-12 text-center bg-accent/40 rounded-2xl p-8 border border-border/30"
-        >
-          <Sprout className="w-7 h-7 text-secondary mx-auto mb-3" />
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            החזון שלי הוא להוביל אתכם בשביל החיים שיהפוך את תהליך ההתבגרות והריפוי למסע של צמיחה, מתוך הבנה שכל שלב בחיים הוא הזדמנות להתחדשות.
-          </p>
         </motion.div>
       </div>
     </section>
