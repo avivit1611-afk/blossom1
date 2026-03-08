@@ -280,7 +280,7 @@ const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
 
   const categories = [
-    { label: "אסתטיקה הוליסטית", range: [3, 6] },
+    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [3, 6] },
     { label: "גוף וסאונד הילינג", range: [0, 3] },
     { label: "ליווי תודעתי ורוחני", range: [6, 10] },
     { label: "מומחיות קלינית ו-Longevity", range: [10, 12] },
