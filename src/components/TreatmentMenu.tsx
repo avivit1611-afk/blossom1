@@ -425,7 +425,7 @@ const TreatmentMenu = () => {
                 <div className="text-xs text-muted-foreground mt-1">במקום ₪2,700</div>
               </div>
             </motion.div>
-          </div>
+
 
             {/* Series 3 - Japanese Head Spa */}
             <motion.div
