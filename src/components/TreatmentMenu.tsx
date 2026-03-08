@@ -39,9 +39,8 @@ const treatments: Treatment[] = [
     description: "חוויה מרגיעה עמוקה ושחרור לחצים דרך עיסוי ממוקד בקרקפת, פנים וצוואר בטכניקה יפנית מסורתית.",
     benefits: ["שחרור מתחים בראש ובצוואר", "שיפור מחזור הדם בקרקפת", "הרגעה עמוקה ושינה טובה", "חיזוק שורשי השיער"],
     priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 180 },
-      { duration: "45 דק׳", minutes: 45, price: 260 },
-      { duration: "60 דק׳", minutes: 60, price: 320 },
+      { duration: "45 דק׳", minutes: 45, price: 350 },
+      { duration: "60 דק׳", minutes: 60, price: 400 },
     ],
     accent: "gold",
   },
