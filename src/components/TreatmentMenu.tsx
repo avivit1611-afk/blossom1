@@ -109,6 +109,16 @@ const treatments: Treatment[] = [
     ],
     accent: "gold",
   },
+  {
+    name: "טיפולים משלימים",
+    description: "טיפולים משלימים להעצמת חוויית הטיפול. כדורי מסאג׳ לשחרור שרירים עמוק ואבנים חמות להרפיה ואיזון אנרגטי.",
+    benefits: ["כדורי מסאג׳ – שחרור נקודות מתח", "אבנים חמות – הרפיה עמוקה", "שיפור זרימת הדם", "השלמה אידיאלית לכל טיפול"],
+    priceTiers: [
+      { duration: "כדורי מסאג׳ 15 דק׳", minutes: 15, price: 100 },
+      { duration: "אבנים חמות 15 דק׳", minutes: 15, price: 100 },
+    ],
+    accent: "sage",
+  },
   // === ליווי תודעתי ורוחני ===
   {
     name: "NLP ואימון אינטגרטיבי",
@@ -118,40 +128,35 @@ const treatments: Treatment[] = [
     priceTiers: [
       { duration: "45 דק׳", minutes: 45, price: 300 },
       { duration: "60 דק׳", minutes: 60, price: 400 },
-      { duration: "90 דק׳", minutes: 90, price: 550 },
     ],
     accent: "gold",
   },
   {
-    name: "אבחון ״רנטגן לנפש״ וטארוט",
-    priceLocked: true,
-    description: "קבלת תובנות עמוקות ודיוק הדרך באמצעות כלי אבחון ייחודיים שחושפים את מה שמתחת לפני השטח.",
-    benefits: ["תובנות עמוקות על המצב הנוכחי", "בהירות לגבי כיוון החיים", "חשיפת חסמים נסתרים", "הכוונה לצעדים הבאים"],
+    name: "שחרור חסמים בעופרת",
+    description: "שיטה עתיקה לזיהוי ושחרור חסמים רגשיים ואנרגטיים. תהליך אינטואיטיבי של הקשבה פנימית וניקוי.",
+    benefits: ["זיהוי חסמים נסתרים", "שחרור מטענים רגשיים", "תחושת קלות והתחדשות", "בהירות ומיקוד"],
     priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 200 },
-      { duration: "45 דק׳", minutes: 45, price: 280 },
-      { duration: "60 דק׳", minutes: 60, price: 350 },
+      { duration: "45 דק׳", minutes: 45, price: 250 },
     ],
     accent: "sage",
   },
   {
-    name: "שחרור חסמים בעופרת",
-    description: "טכניקה מסורתית עתיקה לניקוי אנרגיות כבדות ועין הרע, המשלבת ידע עממי עם אינטואיציה מפותחת.",
-    benefits: ["ניקוי אנרגיות כבדות", "שחרור עין הרע", "תחושת קלות והתחדשות", "פתיחת חסמים אנרגטיים"],
+    name: "קריאה בקלפי טארוט",
+    description: "קריאה אינטואיטיבית בקלפי טארוט כמראה לנפש. כלי להבנה עמוקה של מצבים, אתגרים וכיוונים בחיים.",
+    benefits: ["מבט חדש על מצבים קיימים", "חיבור לאינטואיציה", "בהירות בקבלת החלטות", "הכוונה רוחנית"],
     priceTiers: [
-      { duration: "45 דק׳", minutes: 45, price: 250 },
+      { duration: "30 דק׳", minutes: 30, price: 150 },
+      { duration: "60 דק׳", minutes: 60, price: 300 },
     ],
     accent: "gold",
   },
   {
-    name: "אבחון וטיפול מרחוק",
-    priceLocked: true,
-    description: "פתרונות נגישים לכל מי שלא נמצא פיזית בקליניקה — אותה איכות טיפולית, מכל מקום בעולם.",
-    benefits: ["נגישות מכל מקום", "גמישות בקביעת מועדים", "איכות טיפולית מלאה", "מעקב ותמיכה מתמשכים"],
+    name: "הנחיית מדיטציה",
+    description: "מדיטציה מודרכת המותאמת אישית לצרכים שלך. שילוב טכניקות נשימה, דמיון מודרך והרפיה עמוקה.",
+    benefits: ["הרגעת מערכת העצבים", "שיפור מיקוד וריכוז", "הפחתת חרדה ומתח", "חיבור פנימי עמוק"],
     priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 180 },
-      { duration: "45 דק׳", minutes: 45, price: 260 },
-      { duration: "60 דק׳", minutes: 60, price: 320 },
+      { duration: "30 דק׳", minutes: 30, price: 150 },
+      { duration: "60 דק׳", minutes: 60, price: 300 },
     ],
     accent: "sage",
   },
@@ -184,118 +189,104 @@ const treatments: Treatment[] = [
 
 const TreatmentCard = ({ 
   treatment, 
-  index,
+  index, 
   onOpenPresentation 
 }: { 
   treatment: Treatment; 
-  index: number;
-  onOpenPresentation?: (name: string) => void;
+  index: number; 
+  onOpenPresentation: (name: string) => void;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const accentBorder = treatment.accent === "gold" ? "border-gold/30" : "border-sage/30";
-  const accentDot = treatment.accent === "gold" ? "bg-primary" : "bg-secondary";
   const hasPresentation = hasTreatmentPresentation(treatment.name);
+  const accentBorder = treatment.accent === "gold" ? "border-gold/30" : "border-sage/30";
+  const accentBg = treatment.accent === "gold" ? "bg-gold-light/50" : "bg-sage-light/50";
 
   return (
     <motion.div
-      className={`rounded-2xl border ${accentBorder} bg-background overflow-hidden hover:shadow-xl transition-all duration-300`}
+      className={`rounded-2xl border ${accentBorder} ${accentBg} overflow-hidden`}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.05 }}
+      transition={{ duration: 0.5, delay: index * 0.08 }}
     >
-      {/* Header - always visible */}
       <button
+        className="w-full text-right p-5 flex items-center justify-between gap-4"
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full p-6 text-right flex items-start justify-between gap-4 hover:bg-accent/30 transition-colors"
       >
         <div className="flex-1">
-          <div className="flex items-center gap-3 mb-2">
-            <div className={`w-2.5 h-2.5 rounded-full ${accentDot} flex-shrink-0`} />
-            <h3 className="text-lg font-bold text-foreground">{treatment.name}</h3>
-            {hasPresentation && (
-              <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
-                מצגת
-              </span>
-            )}
-          </div>
-          <p className="text-sm text-muted-foreground leading-relaxed pr-5">
-            {treatment.description}
-          </p>
+          <h4 className="text-lg font-bold text-foreground">{treatment.name}</h4>
+          <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{treatment.description}</p>
         </div>
-        <div className="flex-shrink-0 mt-1 text-muted-foreground">
-          {isOpen ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+        <div className="flex items-center gap-2">
+          {hasPresentation && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-primary hover:text-primary/80"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenPresentation(treatment.name);
+              }}
+            >
+              <Eye className="w-4 h-4" />
+            </Button>
+          )}
+          {isOpen ? (
+            <ChevronUp className="w-5 h-5 text-muted-foreground" />
+          ) : (
+            <ChevronDown className="w-5 h-5 text-muted-foreground" />
+          )}
         </div>
       </button>
 
-      {/* Expandable content */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
+            transition={{ duration: 0.3 }}
             className="overflow-hidden"
           >
-            <div className="px-6 pb-6 border-t border-border">
-              {/* Benefits */}
-              <div className="mt-4 mb-5">
-                <p className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-primary" />
-                  מה תקבלו מהטיפול:
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  {treatment.benefits.map((benefit) => (
-                    <div key={benefit} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <span className="text-primary mt-0.5">✦</span>
-                      {benefit}
+            <div className="px-5 pb-5 space-y-4">
+              {treatment.benefits.length > 0 && (
+                <div>
+                  <h5 className="text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-primary" />
+                    עם מה יוצאים מהטיפול
+                  </h5>
+                  <ul className="grid grid-cols-2 gap-1.5">
+                    {treatment.benefits.map((b) => (
+                      <li key={b} className="text-sm text-muted-foreground flex items-start gap-1.5">
+                        <span className="text-primary mt-0.5">✦</span>
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <div>
+                <h5 className="text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-primary" />
+                  {treatment.priceLocked ? "משך הטיפול" : "משך ומחיר"}
+                </h5>
+                <div className="flex flex-wrap gap-2">
+                  {treatment.priceTiers.map((tier) => (
+                    <div
+                      key={tier.duration}
+                      className="bg-background rounded-xl px-4 py-2.5 text-center border border-border min-w-[100px]"
+                    >
+                      <div className="text-xs text-muted-foreground">{tier.duration}</div>
+                      {!treatment.priceLocked && (
+                        <div className="text-lg font-bold text-foreground">₪{tier.price}</div>
+                      )}
                     </div>
                   ))}
                 </div>
+                {treatment.priceLocked && (
+                  <p className="text-xs text-muted-foreground mt-2">* המחיר נקבע בהתאם לתוכנית הטיפול האישית</p>
+                )}
               </div>
-
-              {/* View presentation button */}
-              {hasPresentation && (
-                <Button
-                  variant="outline"
-                  className="w-full mb-4 border-primary/30 text-primary hover:bg-primary/10"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOpenPresentation?.(treatment.name);
-                  }}
-                >
-                  <Eye className="w-4 h-4 ml-2" />
-                  צפייה במצגת הטיפול
-                </Button>
-              )}
-
-              {/* Price tiers */}
-              {treatment.priceLocked ? (
-                <div className="bg-card rounded-xl p-4 text-center">
-                  <p className="text-sm text-muted-foreground">
-                    לפרטים ומחירים צרו קשר
-                  </p>
-                </div>
-              ) : (
-                <div className="bg-card rounded-xl p-4">
-                  <p className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                    <Clock className="w-4 h-4 text-primary" />
-                    מחירון לפי משך הטיפול:
-                  </p>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    {treatment.priceTiers.map((tier) => (
-                      <div
-                        key={tier.minutes}
-                        className={`text-center p-3 rounded-lg border ${accentBorder} bg-background hover:shadow-md transition-shadow`}
-                      >
-                        <div className="text-xs text-muted-foreground mb-1">{tier.duration}</div>
-                        <div className="text-xl font-bold text-foreground">₪{tier.price}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
           </motion.div>
         )}
@@ -308,10 +299,10 @@ const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
 
   const categories = [
-    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [2, 8] },
     { label: "סאונד הילינג – טיפול תדרים דרך 5 חושים", range: [0, 2] },
-    { label: "ליווי תודעתי ורוחני", range: [8, 12] },
-    { label: "מומחיות קלינית ו-Longevity", range: [12, 14] },
+    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [2, 9] },
+    { label: "ליווי תודעתי ורוחני", range: [9, 13] },
+    { label: "מומחיות קלינית ו-Longevity", range: [13, 15] },
   ];
 
   const handleOpenPresentation = (treatmentName: string) => {
