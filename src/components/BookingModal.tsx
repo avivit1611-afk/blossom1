@@ -28,7 +28,7 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
     setIsSubmitting(true);
 
     // For now, open mailto link - can be replaced with actual email sending
-    const mailtoLink = `mailto:avivit@example.com?subject=בקשה לקביעת תור - ${formData.treatment || "טיפול"}&body=שם: ${formData.name}%0Aטלפון: ${formData.phone}%0Aמייל: ${formData.email}%0A%0Aהודעה:%0A${formData.message}`;
+    const mailtoLink = `mailto:avivit1611@gmail.com?subject=בקשה לקביעת תור - ${formData.treatment || "טיפול"}&body=שם: ${formData.name}%0Aטלפון: ${formData.phone}%0Aמייל: ${formData.email}%0A%0Aהודעה:%0A${formData.message}`;
     
     window.open(mailtoLink, "_blank");
 
