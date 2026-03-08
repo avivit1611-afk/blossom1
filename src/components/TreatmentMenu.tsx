@@ -354,7 +354,7 @@ const TreatmentMenu = () => {
               {cat.label}
             </motion.h3>
             <div className="grid gap-4">
-              {treatments.slice(cat.range[0], cat.range[1]).filter(t => !t.hidden).map((treatment, i) => (
+              {treatments.slice(cat.range[0], cat.range[1]).map((treatment, i) => (
                 <TreatmentCard
                   key={treatment.name}
                   treatment={treatment}
