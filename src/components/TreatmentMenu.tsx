@@ -130,7 +130,6 @@ const treatments: Treatment[] = [
     description: "טכניקה מסורתית עתיקה לניקוי אנרגיות כבדות ועין הרע, המשלבת ידע עממי עם אינטואיציה מפותחת.",
     benefits: ["ניקוי אנרגיות כבדות", "שחרור עין הרע", "תחושת קלות והתחדשות", "פתיחת חסמים אנרגטיים"],
     priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 180 },
       { duration: "45 דק׳", minutes: 45, price: 250 },
     ],
     accent: "gold",
