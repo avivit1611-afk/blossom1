@@ -14,6 +14,7 @@ const Index = () => {
       <AboutClinic />
       <CertificatesSection />
       <TreatmentMenu />
+      <TestimonialsSection />
       <ContactSection />
       <Footer />
     </div>
