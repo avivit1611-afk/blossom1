@@ -18,6 +18,7 @@ interface Treatment {
   priceTiers: PriceTier[];
   accent: "gold" | "sage";
   hidden?: boolean;
+  priceLocked?: boolean;
 }
 
 const treatments: Treatment[] = [
