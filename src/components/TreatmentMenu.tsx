@@ -35,6 +35,15 @@ const treatments: Treatment[] = [
     ],
     accent: "sage",
   },
+  {
+    name: "סאונד הילינג קבוצתי",
+    description: "חוויית ריפוי קבוצתית בתדרי קערות טיבטיות וקולנים. מרחב משותף של הרפיה עמוקה ואיזון אנרגטי.",
+    benefits: ["חוויה קבוצתית מעצימה", "הרפיה עמוקה", "איזון אנרגטי", "מחיר נגיש"],
+    priceTiers: [
+      { duration: "60 דק׳", minutes: 60, price: 180 },
+    ],
+    accent: "sage",
+  },
   // === אסתטיקה הוליסטית וטיפולי גוף ===
   {
     name: "ספא ראש יפני",
@@ -299,10 +308,10 @@ const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
 
   const categories = [
-    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [1, 7] },
-    { label: "סאונד הילינג – טיפול תדרים דרך 5 חושים", range: [0, 1] },
-    { label: "ליווי תודעתי ורוחני", range: [7, 11] },
-    { label: "מומחיות קלינית ו-Longevity", range: [11, 13] },
+    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [2, 8] },
+    { label: "סאונד הילינג – טיפול תדרים דרך 5 חושים", range: [0, 2] },
+    { label: "ליווי תודעתי ורוחני", range: [8, 12] },
+    { label: "מומחיות קלינית ו-Longevity", range: [12, 14] },
   ];
 
   const handleOpenPresentation = (treatmentName: string) => {
