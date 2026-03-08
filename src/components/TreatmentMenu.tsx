@@ -405,24 +405,24 @@ const TreatmentMenu = () => {
               <div className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-xs font-bold px-3 py-1 rounded-full">
                 פרימיום
               </div>
-              <h4 className="text-xl font-bold text-foreground mb-2">סדרת מיצוק</h4>
+              <h4 className="text-xl font-bold text-foreground mb-2">סדרת סאונד הילינג</h4>
               <p className="text-muted-foreground text-sm mb-4">
-                סדרת מיצוק מתקדמת הכוללת שילוב טיפול ידני עם מכשור מתקדם
+                סדרה של 6 טיפולי סאונד הילינג לאיזון עמוק ושחרור מתחים
               </p>
               <div className="space-y-2 mb-5">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <span className="text-primary">✦</span>
-                  4 טיפולים
+                  6 טיפולים
                 </div>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Clock className="w-4 h-4 text-primary" />
-                  60 דקות לטיפול + מכשור
+                  60 דקות לטיפול
                 </div>
               </div>
               <div className="bg-background rounded-xl p-4 text-center border border-sage/20">
                 <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
-                <div className="text-3xl font-bold text-foreground">₪2,200</div>
-                <div className="text-xs text-muted-foreground mt-1">כולל מכשור מתקדם</div>
+                <div className="text-3xl font-bold text-foreground">₪2,000</div>
+                <div className="text-xs text-muted-foreground mt-1">במקום ₪2,700</div>
               </div>
             </motion.div>
           </div>
