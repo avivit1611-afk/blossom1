@@ -36,6 +36,27 @@ const testimonials = [
   },
 ];
 
+const LetterImage = () => {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <div
+      className={`cursor-pointer transition-all duration-300 ${expanded ? "" : "max-h-80 overflow-hidden rounded-xl relative"}`}
+      onClick={() => setExpanded(!expanded)}
+    >
+      <img
+        src={testimonialLetter}
+        alt="מכתב תודה והערכה מסימה שרויטמן ושרית פיינשטיין"
+        className="w-full rounded-xl"
+      />
+      {!expanded && (
+        <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-card to-transparent flex items-end justify-center pb-3">
+          <span className="text-xs text-primary font-semibold">לחצי להרחבה</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const TestimonialsSection = () => {
   return (
     <section id="testimonials" className="py-20 bg-accent/30" dir="rtl">
