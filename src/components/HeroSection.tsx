@@ -43,7 +43,7 @@ const HeroSection = () => {
           >
             <img src={logo} alt="אביבית פדלון - רפואה אינטגרטיבית" className="w-24 h-24 mx-auto lg:mx-0 lg:mr-0 mb-4 rounded-lg shadow-md object-contain bg-cream" />
             <p className="text-lg md:text-xl text-secondary font-semibold mb-2">
-              הילינג ספא אינטגרטיבי: חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
+              הילינג ספא אינטגרטיבי חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
             </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-3">
               מרחב שקט ומעוצב שמאפשר לגוף להרפות, למתח להתפוגג ולאנרגיה להתחדש.
