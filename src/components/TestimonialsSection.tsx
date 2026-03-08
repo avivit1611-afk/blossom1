@@ -76,6 +76,26 @@ const TestimonialsSection = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Thank-you letter */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-12"
+        >
+          <div className="bg-card rounded-2xl p-7 shadow-sm border border-border/50 max-w-2xl mx-auto text-center">
+            <FileText className="w-8 h-8 text-secondary/60 mx-auto mb-3" />
+            <h3 className="text-lg font-bold text-primary mb-2 font-heebo">
+              מכתב תודה והערכה מרגשת
+            </h3>
+            <p className="text-muted-foreground text-sm mb-5">
+              מכתב תודה שנשלח לקופת חולים כללית — סימה שרויטמן ושרית פיינשטיין (הבת)
+            </p>
+            <LetterImage />
+          </div>
+        </motion.div>
       </div>
     </section>
   );
