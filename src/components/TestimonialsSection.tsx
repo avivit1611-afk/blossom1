@@ -1,5 +1,5 @@
-import { Quote, FileText } from "lucide-react";
-import { motion } from "framer-motion";
+import { Quote, FileText, ChevronDown } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import testimonialLetter from "@/assets/testimonial-letter.jpeg";
 
