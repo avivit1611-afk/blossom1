@@ -1,6 +1,5 @@
 import { Heart, Sparkles, Brain, Activity } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
-import OptimalAgingSection from "@/components/OptimalAgingSection";
 import AboutClinic from "@/components/AboutClinic";
 import CertificatesSection from "@/components/CertificatesSection";
 import TreatmentMenu from "@/components/TreatmentMenu";
@@ -12,7 +11,6 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <HeroSection />
-      <OptimalAgingSection />
       <AboutClinic />
       <TreatmentMenu />
       <CertificatesSection />
