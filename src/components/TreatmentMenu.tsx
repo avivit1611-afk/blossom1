@@ -263,23 +263,31 @@ const TreatmentCard = ({
               )}
 
               {/* Price tiers */}
-              <div className="bg-card rounded-xl p-4">
-                <p className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-primary" />
-                  מחירון לפי משך הטיפול:
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {treatment.priceTiers.map((tier) => (
-                    <div
-                      key={tier.minutes}
-                      className={`text-center p-3 rounded-lg border ${accentBorder} bg-background hover:shadow-md transition-shadow`}
-                    >
-                      <div className="text-xs text-muted-foreground mb-1">{tier.duration}</div>
-                      <div className="text-xl font-bold text-foreground">₪{tier.price}</div>
-                    </div>
-                  ))}
+              {treatment.priceLocked ? (
+                <div className="bg-card rounded-xl p-4 text-center">
+                  <p className="text-sm text-muted-foreground">
+                    לפרטים ומחירים צרו קשר
+                  </p>
                 </div>
-              </div>
+              ) : (
+                <div className="bg-card rounded-xl p-4">
+                  <p className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-primary" />
+                    מחירון לפי משך הטיפול:
+                  </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {treatment.priceTiers.map((tier) => (
+                      <div
+                        key={tier.minutes}
+                        className={`text-center p-3 rounded-lg border ${accentBorder} bg-background hover:shadow-md transition-shadow`}
+                      >
+                        <div className="text-xs text-muted-foreground mb-1">{tier.duration}</div>
+                        <div className="text-xl font-bold text-foreground">₪{tier.price}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </motion.div>
         )}
