@@ -162,10 +162,19 @@ const treatments: Treatment[] = [
   },
 ];
 
-const TreatmentCard = ({ treatment, index }: { treatment: Treatment; index: number }) => {
+const TreatmentCard = ({ 
+  treatment, 
+  index,
+  onOpenPresentation 
+}: { 
+  treatment: Treatment; 
+  index: number;
+  onOpenPresentation?: (name: string) => void;
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const accentBorder = treatment.accent === "gold" ? "border-gold/30" : "border-sage/30";
   const accentDot = treatment.accent === "gold" ? "bg-primary" : "bg-secondary";
+  const hasPresentation = hasTreatmentPresentation(treatment.name);
 
   return (
     <motion.div
@@ -184,6 +193,11 @@ const TreatmentCard = ({ treatment, index }: { treatment: Treatment; index: numb
           <div className="flex items-center gap-3 mb-2">
             <div className={`w-2.5 h-2.5 rounded-full ${accentDot} flex-shrink-0`} />
             <h3 className="text-lg font-bold text-foreground">{treatment.name}</h3>
+            {hasPresentation && (
+              <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
+                מצגת
+              </span>
+            )}
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed pr-5">
             {treatment.description}
@@ -220,6 +234,21 @@ const TreatmentCard = ({ treatment, index }: { treatment: Treatment; index: numb
                   ))}
                 </div>
               </div>
+
+              {/* View presentation button */}
+              {hasPresentation && (
+                <Button
+                  variant="outline"
+                  className="w-full mb-4 border-primary/30 text-primary hover:bg-primary/10"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenPresentation?.(treatment.name);
+                  }}
+                >
+                  <Eye className="w-4 h-4 ml-2" />
+                  צפייה במצגת הטיפול
+                </Button>
+              )}
 
               {/* Price tiers */}
               <div className="bg-card rounded-xl p-4">
