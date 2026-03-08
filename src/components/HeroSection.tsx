@@ -45,9 +45,6 @@ const HeroSection = () => {
             <p className="text-lg md:text-xl text-secondary font-semibold mb-2">
               הילינג ספא אינטגרטיבי: חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
             </p>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heebo font-bold text-navy mb-1 leading-tight">
-              אביבית פדלון
-            </h1>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-3">
               מרחב שקט ומעוצב שמאפשר לגוף להרפות, למתח להתפוגג ולאנרגיה להתחדש.
             </p>
