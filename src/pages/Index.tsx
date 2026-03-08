@@ -1,6 +1,7 @@
 import { Heart, Sparkles, Brain, Activity } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
 import AboutClinic from "@/components/AboutClinic";
+import CertificatesSection from "@/components/CertificatesSection";
 import TreatmentMenu from "@/components/TreatmentMenu";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
