@@ -373,9 +373,9 @@ const TreatmentMenu = () => {
               <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full">
                 חיסכון!
               </div>
-              <h4 className="text-xl font-bold text-foreground mb-2">סדרת חיטוב</h4>
+              <h4 className="text-xl font-bold text-foreground mb-2">סדרת טיפולי גוף</h4>
               <p className="text-muted-foreground text-sm mb-4">
-                סדרה של 6 טיפולי חיטוב ממוקדים לעיצוב ומיצוק הגוף
+                עיסוי לימפטי / טיפול ארומטאצ׳ – סדרה של 6 טיפולים
               </p>
               <div className="space-y-2 mb-5">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -384,13 +384,13 @@ const TreatmentMenu = () => {
                 </div>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Clock className="w-4 h-4 text-primary" />
-                  30 דקות לטיפול
+                  60 דקות לטיפול
                 </div>
               </div>
               <div className="bg-background rounded-xl p-4 text-center border border-gold/20">
                 <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
-                <div className="text-3xl font-bold text-foreground">₪1,500</div>
-                <div className="text-xs text-muted-foreground mt-1">במקום ₪1,800</div>
+                <div className="text-3xl font-bold text-foreground">₪1,800</div>
+                <div className="text-xs text-muted-foreground mt-1">במקום ₪2,100</div>
               </div>
             </motion.div>
 
