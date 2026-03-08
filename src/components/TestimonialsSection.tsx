@@ -1,0 +1,82 @@
+import { Quote } from "lucide-react";
+import { motion } from "framer-motion";
+
+const testimonials = [
+  {
+    text: `הגעתי לאביבית עם נפיחות וכבדות ברגליים שהקשו עליי בתפקוד היום-יומי. הטיפול התחיל באמבטיה פושרת לכפות הרגלים, בחרתי בטקס ארומתרפי ריח שליווה אותי לאורך הטיפול. העיסוי הלימפטי שלה היה פשוט הצלה.\n\nמעבר לידע הרפואי המרגיע שלה כקלינאית, הטיפול עצמו היה עדין אך עוצמתי בצורה בלתי רגילה.\n\nיצאתי מהקליניקה עם תחושת קלילות שלא הרגשתי שנים.\n\nאביבית יודעת בדיוק מה הגוף צריך.`,
+    title: "הנפיחות ברגליים פשוט נעלמה",
+    author: "מרים ל.",
+  },
+  {
+    text: `הטיפול בקערות הטיבטיות קולנים ותדרי האור אצל אביבית הוא חוויה שקשה להסביר במילים. הצלילים והתנודות שהקערות מפיקות פשוט 'מסדרים' את הגוף מחדש. הרגשתי איך כל המתח שנאגר בתוכי פשוט נמס לתוך התדרים. השילוב עם עבודה של תדרי אור הוסיף בהירות ושקט שנשאר איתי ימים ארוכים.`,
+    title: "איזון ושקט פנימי עמוק",
+    author: "רונית א.",
+  },
+  {
+    text: `סאונד הילינג עם אביבית זה הרבה מעבר להאזנה לצלילים. כמי שמגיעה מרקע קליני עשיר, אביבית משתמשת בסאונד בצורה מדויקת כדי להרגיע את מערכת העצבים. הרגשתי איך דפיקות הלב מאטות והשרירים משתחררים. זו מתנה מדהימה לכל מי שחווה סטרס וזקוק להטענה מחדש.`,
+    title: "ריפוי אמיתי לגוף ולנפש",
+    author: "אילנה ש.",
+  },
+  {
+    text: `הסאונד הילינג אצל אביבית לקח אותי למסע פנימי עמוק מלווה בדמיון מודרך והקשבה עמוקה לגוף. הכלים המיוחדים שהיא משתמשת בהם יוצרים מעטפת של צלילים שחודרת ישר ללב. הרגשתי מוגנת, עטופה ומחוברת לעצמי בצורה שלא חוויתי קודם. השילוב של ארומתרפיה יחד עם הריפוי בצליל הופך את הטיפול למשהו שלם וייחודי.`,
+    title: "מסע מרגש של חיבור לעצמי",
+    author: "דנה כ.",
+  },
+  {
+    text: `הגעתי לאביבית לספא ראש ולא ידעתי למה לצפות. זו הייתה אחת החוויות הכי מרגיעות שעברתי. העיסוי המדויק בקרקפת ועיסוי קצוות, השילוב של השמנים האתריים וריח המדויק לי עם הידיים המיומנות של אביבית פשוט שחררו ממני מתח של שבועות. הרגשתי שכל זרימת הדם לראש משתפרת והמחשבות פשוט נרגעו.\n\nזה הרבה מעבר לטיפול — עברתי מסע מדהים שמעניק שקט נפשי אמיתי.`,
+    title: "ספא ראש — חוויה מרגיעה מעבר לדמיון",
+    author: "סיגל ו.",
+  },
+  {
+    text: `ספא הראש אצל אביבית הוא חוויה רב-חושית מדהימה. השילוב של המגע המדויק בקרקפת יחד עם ריחות הארומתרפיה והצלילים המרפאים ברקע יצרו אצלי תחושת ניתוק מוחלט מהרעש שבחוץ. כאחת שמגיעה עם רקע רפואי, אביבית משרה ביטחון ורוגע שאין לאף אחת אחרת. יצאתי מהטיפול עם תחושת קלילות ורעננות מופלאה. מומלץ בחום!`,
+    title: "חוויה רב-חושית מדהימה",
+    author: "מיכל ר.",
+  },
+];
+
+const TestimonialsSection = () => {
+  return (
+    <section id="testimonials" className="py-20 bg-accent/30" dir="rtl">
+      <div className="max-w-6xl mx-auto px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-14"
+        >
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground font-heebo mb-3">
+            מה אומרות המטופלות
+          </h2>
+          <div className="w-20 h-1 bg-secondary mx-auto rounded-full" />
+        </motion.div>
+
+        <div className="grid md:grid-cols-2 gap-8">
+          {testimonials.map((t, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className="bg-card rounded-2xl p-7 shadow-sm border border-border/50 relative"
+            >
+              <Quote className="absolute top-5 left-5 w-8 h-8 text-secondary/30 rotate-180" />
+              <h3 className="text-lg font-bold text-primary mb-3 font-heebo">
+                "{t.title}"
+              </h3>
+              <p className="text-muted-foreground leading-relaxed text-sm whitespace-pre-line mb-4">
+                {t.text}
+              </p>
+              <p className="text-secondary font-semibold text-sm">
+                — {t.author}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default TestimonialsSection;
