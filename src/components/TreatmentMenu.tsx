@@ -403,7 +403,7 @@ const TreatmentMenu = () => {
               transition={{ duration: 0.5, delay: 0.1 }}
             >
               <div className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-xs font-bold px-3 py-1 rounded-full">
-                פרימיום
+                חיסכון!
               </div>
               <h4 className="text-xl font-bold text-foreground mb-2">סדרת סאונד הילינג</h4>
               <p className="text-muted-foreground text-sm mb-4">
