@@ -1,5 +1,7 @@
-import { Quote } from "lucide-react";
+import { Quote, FileText } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState } from "react";
+import testimonialLetter from "@/assets/testimonial-letter.jpeg";
 
 const testimonials = [
   {
@@ -33,6 +35,27 @@ const testimonials = [
     author: "מיכל ר.",
   },
 ];
+
+const LetterImage = () => {
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <div
+      className={`cursor-pointer transition-all duration-300 ${expanded ? "" : "max-h-80 overflow-hidden rounded-xl relative"}`}
+      onClick={() => setExpanded(!expanded)}
+    >
+      <img
+        src={testimonialLetter}
+        alt="מכתב תודה והערכה מסימה שרויטמן ושרית פיינשטיין"
+        className="w-full rounded-xl"
+      />
+      {!expanded && (
+        <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-card to-transparent flex items-end justify-center pb-3">
+          <span className="text-xs text-primary font-semibold">לחצי להרחבה</span>
+        </div>
+      )}
+    </div>
+  );
+};
 
 const TestimonialsSection = () => {
   return (
@@ -74,6 +97,26 @@ const TestimonialsSection = () => {
             </motion.div>
           ))}
         </div>
+
+        {/* Thank-you letter */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mt-12"
+        >
+          <div className="bg-card rounded-2xl p-7 shadow-sm border border-border/50 max-w-2xl mx-auto text-center">
+            <FileText className="w-8 h-8 text-secondary/60 mx-auto mb-3" />
+            <h3 className="text-lg font-bold text-primary mb-2 font-heebo">
+              מכתב תודה והערכה מרגשת
+            </h3>
+            <p className="text-muted-foreground text-sm mb-5">
+              מכתב תודה שנשלח לקופת חולים כללית — סימה שרויטמן ושרית פיינשטיין (הבת)
+            </p>
+            <LetterImage />
+          </div>
+        </motion.div>
       </div>
     </section>
   );
