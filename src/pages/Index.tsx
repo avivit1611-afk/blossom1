@@ -13,16 +13,6 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <HeroSection />
       <AboutClinic />
-
-      {/* Vision Statement */}
-      <section className="py-16 bg-muted/30" dir="rtl">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <p className="text-lg md:text-xl text-foreground leading-relaxed">
-            החזון שלי הוא להוביל אתכם בשביל החיים שיהפוך את תהליך ההתבגרות והריפוי למסע של צמיחה, מתוך הבנה שכל שלב בחיים הוא הזדמנות להתחדשות.
-          </p>
-        </div>
-      </section>
-
       <OptimalAgingSection />
       <CertificatesSection />
       <TreatmentMenu />
