@@ -1,6 +1,9 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { Clock, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
+import { Clock, ChevronDown, ChevronUp, Sparkles, Eye } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import TreatmentDetailModal from "./TreatmentDetailModal";
+import { hasTreatmentPresentation, getTreatmentPresentation } from "@/data/treatmentPresentations";
 
 interface PriceTier {
   duration: string;
@@ -159,10 +162,19 @@ const treatments: Treatment[] = [
   },
 ];
 
-const TreatmentCard = ({ treatment, index }: { treatment: Treatment; index: number }) => {
+const TreatmentCard = ({ 
+  treatment, 
+  index,
+  onOpenPresentation 
+}: { 
+  treatment: Treatment; 
+  index: number;
+  onOpenPresentation?: (name: string) => void;
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const accentBorder = treatment.accent === "gold" ? "border-gold/30" : "border-sage/30";
   const accentDot = treatment.accent === "gold" ? "bg-primary" : "bg-secondary";
+  const hasPresentation = hasTreatmentPresentation(treatment.name);
 
   return (
     <motion.div
@@ -181,6 +193,11 @@ const TreatmentCard = ({ treatment, index }: { treatment: Treatment; index: numb
           <div className="flex items-center gap-3 mb-2">
             <div className={`w-2.5 h-2.5 rounded-full ${accentDot} flex-shrink-0`} />
             <h3 className="text-lg font-bold text-foreground">{treatment.name}</h3>
+            {hasPresentation && (
+              <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
+                מצגת
+              </span>
+            )}
           </div>
           <p className="text-sm text-muted-foreground leading-relaxed pr-5">
             {treatment.description}
@@ -218,6 +235,21 @@ const TreatmentCard = ({ treatment, index }: { treatment: Treatment; index: numb
                 </div>
               </div>
 
+              {/* View presentation button */}
+              {hasPresentation && (
+                <Button
+                  variant="outline"
+                  className="w-full mb-4 border-primary/30 text-primary hover:bg-primary/10"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenPresentation?.(treatment.name);
+                  }}
+                >
+                  <Eye className="w-4 h-4 ml-2" />
+                  צפייה במצגת הטיפול
+                </Button>
+              )}
+
               {/* Price tiers */}
               <div className="bg-card rounded-xl p-4">
                 <p className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
@@ -245,6 +277,8 @@ const TreatmentCard = ({ treatment, index }: { treatment: Treatment; index: numb
 };
 
 const TreatmentMenu = () => {
+  const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
+
   const categories = [
     { label: "גוף וסאונד הילינג", range: [0, 4] },
     { label: "אסתטיקה הוליסטית", range: [4, 6] },
@@ -252,8 +286,23 @@ const TreatmentMenu = () => {
     { label: "מומחיות קלינית ו-Longevity", range: [10, 12] },
   ];
 
+  const handleOpenPresentation = (treatmentName: string) => {
+    setSelectedPresentation(treatmentName);
+  };
+
+  const handleClosePresentation = () => {
+    setSelectedPresentation(null);
+  };
+
   return (
     <section id="treatments" className="py-20 md:py-28 bg-background" dir="rtl">
+      {/* Treatment Detail Modal */}
+      <TreatmentDetailModal
+        isOpen={!!selectedPresentation}
+        onClose={handleClosePresentation}
+        presentation={selectedPresentation ? getTreatmentPresentation(selectedPresentation) : null}
+      />
+
       <div className="max-w-5xl mx-auto px-6">
         <motion.div
           className="text-center mb-14"
@@ -290,6 +339,7 @@ const TreatmentMenu = () => {
                   key={treatment.name}
                   treatment={treatment}
                   index={i}
+                  onOpenPresentation={handleOpenPresentation}
                 />
               ))}
             </div>
