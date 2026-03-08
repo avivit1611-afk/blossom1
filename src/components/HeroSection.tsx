@@ -54,8 +54,14 @@ const HeroSection = () => {
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
               שמי אביבית פדלון, אחות אקדמית מומחית קלינית בגריאטריה, בעלת וותק של 30 שנה ומעלה בתחום. במשך שלושה עשורים ראיתי אלפי מטופלים. למדתי שרפואה מצוינת יודעת להציל חיים, אבל רפואה אינטגרטיבית יודעת להעניק איכות לחיים האלו.
             </p>
-            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-8">
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
               היום, כשאנחנו מדברים על Longevity (אריכות ימים), אנחנו מבינים שהערכת Healthspan, "תוחלת הבריאות", על איך להישאר חיוניים, חדים, בריאים ומשמעותיים בכל גיל. המדע המודרני מוכיח שמה שקורה בנפש שלנו, בנשימה שלנו ובתדרים שאנחנו סופגים, משנה באופן ישיר את ביטוי הגנים שלנו ומוריד דלקת בגוף.
+            </p>
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
+              ידעת שגוף האדם מתחיל את תהליכי ההזדקנות שלו כבר בגיל 20?
+            </p>
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-8">
+              הזדקנות מיטבית (Optimal Aging) היא לא עניין של גנטיקה בלבד – היא בחירה מודעת. כחוקרת ומרצה בתחום הגריאטריה והלונגיבטי, אני יודעת שטיפול מניעתי ותמיכה בתאים הם המפתח לחיים מלאי חיוניות וזוהר בכל גיל. בקליניקה שלי, אני רותמת את הידע הרפואי המעמיק ביותר כדי להאט את השעון הביולוגי שלך ולהחזיר לגוף ולנפש את האיזון שהם מבקשים.
             </p>
             <motion.a
               href="#about-clinic"
