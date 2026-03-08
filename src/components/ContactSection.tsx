@@ -41,7 +41,7 @@ const ContactSection = () => {
             </button>
 
             <a
-              href="https://wa.me/972501234567"
+              href="https://wa.me/972527295559"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-secondary text-secondary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-secondary/90 transition-colors shadow-md"
