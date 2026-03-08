@@ -54,7 +54,7 @@ const HeroSection = () => {
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
               הזדקנות מיטבית (Optimal Aging) היא לא עניין של גנטיקה בלבד – היא בחירה מודעת. כחוקרת ומרצה בתחום הגריאטריה והלונגיבטי, אני יודעת שטיפול מניעתי ותמיכה בתאים הם המפתח לחיים מלאי חיוניות וזוהר בכל גיל. בקליניקה שלי, אני רותמת את הידע הרפואי המעמיק ביותר כדי להאט את השעון הביולוגי שלך ולהחזיר לגוף ולנפש את האיזון שהם מבקשים.
             </p>
-            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
+            <p className="text-lg md:text-xl font-bold text-secondary max-w-xl leading-relaxed mb-4">
               בין אם אתן בנות 20 שמחפשות פסק זמן מהסטרס, או בנות 90+ שרוצות לשמור על חיוניות – תנו לגוף מתנה בטיפול מותאם אישית לצרכים שלכן.
             </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-8">
