@@ -61,12 +61,12 @@ const HeroSection = () => {
               היום, כשאנחנו מדברים על Longevity (אריכות ימים), אנחנו מבינים שהערכת Healthspan, "תוחלת הבריאות", על איך להישאר חיוניים, חדים, בריאים ומשמעותיים בכל גיל. המדע המודרני מוכיח שמה שקורה בנפש שלנו, בנשימה שלנו ובתדרים שאנחנו סופגים, משנה באופן ישיר את ביטוי הגנים שלנו ומוריד דלקת בגוף.
             </p>
             <motion.a
-              href="#about-clinic"
+              href="#treatments"
               className="inline-block bg-primary text-primary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-primary/90 transition-colors shadow-lg"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.98 }}
             >
-              גלו את הקליניקה
+              גלו את מעטפת הטיפולים
             </motion.a>
           </motion.div>
         </div>
