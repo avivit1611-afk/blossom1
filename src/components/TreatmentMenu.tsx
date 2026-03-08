@@ -281,7 +281,7 @@ const TreatmentMenu = () => {
 
   const categories = [
     { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [3, 6] },
-    { label: "גוף וסאונד הילינג", range: [0, 3] },
+    { label: "סאונד הילינג – טיפול תדרים דרך 5 חושים", range: [0, 3] },
     { label: "ליווי תודעתי ורוחני", range: [6, 10] },
     { label: "מומחיות קלינית ו-Longevity", range: [10, 12] },
   ];
