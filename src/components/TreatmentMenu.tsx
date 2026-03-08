@@ -92,6 +92,17 @@ const treatments: Treatment[] = [
     ],
     accent: "sage",
   },
+  {
+    name: "עיסוי קצוות",
+    description: "עיסוי ממוקד בקצוות הגוף – ידיים, כפות רגליים וראש. טיפול מרגיע ומאזן שמשפר את זרימת הדם ומפחית מתחים.",
+    benefits: ["שיפור זרימת הדם בקצוות", "הרפיה עמוקה", "הפחתת מתחים ולחצים", "איזון אנרגטי כללי"],
+    priceTiers: [
+      { duration: "45 דק׳", minutes: 45, price: 350 },
+      { duration: "60 דק׳", minutes: 60, price: 450 },
+      { duration: "90 דק׳", minutes: 90, price: 500 },
+    ],
+    accent: "gold",
+  },
   // === ליווי תודעתי ורוחני ===
   {
     name: "NLP ואימון אינטגרטיבי",
