@@ -1,5 +1,7 @@
-import { Quote } from "lucide-react";
+import { Quote, FileText } from "lucide-react";
 import { motion } from "framer-motion";
+import { useState } from "react";
+import testimonialLetter from "@/assets/testimonial-letter.jpeg";
 
 const testimonials = [
   {
