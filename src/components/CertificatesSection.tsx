@@ -15,6 +15,7 @@ import cert9 from "@/assets/certificates/cert-9.jpg";
 import cert10 from "@/assets/certificates/cert-10.jpg";
 
 const certificates = [
+  { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
   { src: cert1, title: "התמחות באימון ובניהול לייזר בשיטת דרייב" },
   { src: cert2, title: "Laser Coaching and Management of Drive Method" },
   { src: cert3, title: 'מאמנת מוסמכת בשיטת "מאסטר-פיס"' },
@@ -23,7 +24,6 @@ const certificates = [
   { src: cert6, title: "Face Master - Faceclub Diploma" },
   { src: cert7, title: "Sound Healing Therapy - Waves of Healing" },
   { src: cert8, title: 'שיחת הצלול - ריפוי טבעי, צליל ונשימה' },
-  { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
   { src: cert10, title: "תעודת רישום - אחות מוסמכת בסיעוד" },
 ];
 
