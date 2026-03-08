@@ -47,13 +47,13 @@ const HeroSection = () => {
             </h1>
             <p className="text-sm text-muted-foreground mb-4 tracking-wide">MSN-NP</p>
             <p className="text-xl md:text-2xl text-primary font-medium mb-6 font-playfair">
-              מומחית קלינית, מאמנת ומלווה לצמיחה ובריאות אינטגרטיבית
+              אחות מומחית עם 30 שנות ניסיון במערכת הבריאות, במחקר ובאקדמיה
+            </p>
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
+              במשך שלושה עשורים ראיתי אלפי מטופלים. למדתי ש<strong className="text-foreground">רפואה מצוינת יודעת להציל חיים, אבל רפואה אינטגרטיבית יודעת להעניק איכות לחיים האלו.</strong>
             </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-8">
-              נעים מאוד, אני אביבית. אני מגיעה מעולם הרפואה עם למעלה מ-30 שנות ניסיון
-              כאחות מומחית קלינית בגריאטריה, חוקרת ומרצה. לאורך הקריירה שלי ליוויתי אלפי
-              מטופלים ומשפחות ברגעים המאתגרים ביותר של החיים, ושם למדתי את השיעור החשוב
-              מכל: <strong className="text-foreground">ריפוי אמיתי מתרחש כשמסתכלים על האדם כולו – גוף, נפש ותודעה.</strong>
+              היום, כשאנחנו מדברים על <strong className="text-foreground">Longevity</strong> (אריכות ימים), אנחנו כבר לא מדברים רק על 'איך לחיות יותר שנים' – אלא על איך להישאר חיוניים, חדים ובריאים בכל גיל. המדע המודרני מוכיח שמה שקורה בנפש שלנו, בנשימה שלנו ובתדרים שאנחנו סופגים, משנה באופן ישיר את ביטוי הגנים שלנו ומוריד דלקת בגוף.
             </p>
             <motion.a
               href="#about-clinic"
