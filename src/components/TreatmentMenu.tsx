@@ -17,6 +17,7 @@ interface Treatment {
   benefits: string[];
   priceTiers: PriceTier[];
   accent: "gold" | "sage";
+  hidden?: boolean;
 }
 
 const treatments: Treatment[] = [
@@ -101,6 +102,7 @@ const treatments: Treatment[] = [
   // === ליווי תודעתי ורוחני ===
   {
     name: "NLP ואימון אינטגרטיבי",
+    hidden: true,
     description: "שינוי דפוסי חשיבה מגבילים וקידום תהליכי צמיחה אישית באמצעות כלי NLP ואימון מקצועי.",
     benefits: ["שבירת דפוסים מגבילים", "בניית ביטחון עצמי", "בהירות בקבלת החלטות", "קידום צמיחה אישית"],
     priceTiers: [
@@ -112,6 +114,7 @@ const treatments: Treatment[] = [
   },
   {
     name: "אבחון ״רנטגן לנפש״ וטארוט",
+    hidden: true,
     description: "קבלת תובנות עמוקות ודיוק הדרך באמצעות כלי אבחון ייחודיים שחושפים את מה שמתחת לפני השטח.",
     benefits: ["תובנות עמוקות על המצב הנוכחי", "בהירות לגבי כיוון החיים", "חשיפת חסמים נסתרים", "הכוונה לצעדים הבאים"],
     priceTiers: [
@@ -133,6 +136,7 @@ const treatments: Treatment[] = [
   },
   {
     name: "אבחון וטיפול מרחוק",
+    hidden: true,
     description: "פתרונות נגישים לכל מי שלא נמצא פיזית בקליניקה — אותה איכות טיפולית, מכל מקום בעולם.",
     benefits: ["נגישות מכל מקום", "גמישות בקביעת מועדים", "איכות טיפולית מלאה", "מעקב ותמיכה מתמשכים"],
     priceTiers: [
@@ -145,6 +149,7 @@ const treatments: Treatment[] = [
   // === מומחיות קלינית ===
   {
     name: "ליווי רפואי מקצועי",
+    hidden: true,
     description: "ייעוץ מבוסס ידע קליני רחב של אחות מומחית עם שנים של ניסיון במערכות בריאות מובילות.",
     benefits: ["הערכה מקצועית מקיפה", "תוכנית טיפול מותאמת אישית", "ליווי צמוד לאורך הדרך", "חיבור בין רפואה ורוח"],
     priceTiers: [
@@ -156,6 +161,7 @@ const treatments: Treatment[] = [
   },
   {
     name: "Longevity Consulting",
+    hidden: true,
     description: "ייעוץ לבריאות ארוכת טווח והזדקנות מיטבית (Optimal Aging). תוכנית אישית לחיים ארוכים ובריאים.",
     benefits: ["תוכנית בריאות ארוכת טווח", "מניעת מחלות הזדקנות", "שיפור איכות החיים", "ייעוץ תזונתי ואורח חיים"],
     priceTiers: [
@@ -339,7 +345,7 @@ const TreatmentMenu = () => {
               {cat.label}
             </motion.h3>
             <div className="grid gap-4">
-              {treatments.slice(cat.range[0], cat.range[1]).map((treatment, i) => (
+              {treatments.slice(cat.range[0], cat.range[1]).filter(t => !t.hidden).map((treatment, i) => (
                 <TreatmentCard
                   key={treatment.name}
                   treatment={treatment}
