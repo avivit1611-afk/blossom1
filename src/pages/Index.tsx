@@ -1,5 +1,6 @@
 import { Heart, Sparkles, Brain, Activity } from "lucide-react";
 import HeroSection from "@/components/HeroSection";
+import AboutClinic from "@/components/AboutClinic";
 import TreatmentCategory from "@/components/TreatmentCategory";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -91,6 +92,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       <HeroSection />
+      <AboutClinic />
       <div id="treatments">
         {treatmentCategories.map((cat, i) => (
           <TreatmentCategory key={cat.title} {...cat} index={i} />
