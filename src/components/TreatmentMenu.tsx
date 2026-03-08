@@ -449,7 +449,7 @@ const TreatmentMenu = () => {
                 </div>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Clock className="w-4 h-4 text-primary" />
-                  60 דקות לטיפול
+                  45 דקות לטיפול
                 </div>
               </div>
               <div className="bg-background rounded-xl p-4 text-center border border-gold/20">
