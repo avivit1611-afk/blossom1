@@ -41,7 +41,7 @@ const ContactSection = () => {
             </button>
 
             <a
-              href="https://wa.me/972501234567"
+              href="https://wa.me/972527295559"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-secondary text-secondary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-secondary/90 transition-colors shadow-md"
@@ -50,7 +50,7 @@ const ContactSection = () => {
               שלחו הודעה בוואטסאפ
             </a>
             <a
-              href="tel:+972501234567"
+              href="tel:+972527295559"
               className="inline-flex items-center gap-3 border-2 border-primary text-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-primary hover:text-primary-foreground transition-colors"
             >
               <Phone className="w-5 h-5" />
