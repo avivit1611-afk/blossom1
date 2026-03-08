@@ -69,46 +69,6 @@ const HeroSection = () => {
         </div>
 
         {/* Value pillars */}
-        <motion.div
-          className="mt-20 grid md:grid-cols-3 gap-6"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
-        >
-          {[
-            {
-              icon: <Award className="w-6 h-6 text-primary" />,
-              title: "ניסיון קליני עשיר",
-              text: "סמכות מקצועית בלתי מתפשרת שמבוססת על עשורים של עבודה במערכות הבריאות.",
-            },
-            {
-              icon: <Eye className="w-6 h-6 text-secondary" />,
-              title: "ראייה הוליסטית",
-              text: "שימוש בכלים מעולם התדרים, הארומתרפיה והנומרולוגיה לצד טיפול רפואי מתקדם.",
-            },
-            {
-              icon: <Heart className="w-6 h-6 text-primary" />,
-              title: "ליווי אישי ומעצים",
-              text: 'כמאמנת וכמומחית ל"זקנה מיטבית" (Optimal Aging), אני עוזרת למצוא חוסן, בהירות ואיזון.',
-            },
-          ].map((item, i) => (
-            <motion.div
-              key={item.title}
-              className="flex gap-4 p-5 rounded-xl bg-card border border-border"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.8 + i * 0.1 }}
-            >
-              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-accent flex items-center justify-center">
-                {item.icon}
-              </div>
-              <div>
-                <h3 className="font-bold text-foreground mb-1">{item.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.text}</p>
-              </div>
-            </motion.div>
-          ))}
-        </motion.div>
       </div>
 
       {/* Scroll indicator */}
