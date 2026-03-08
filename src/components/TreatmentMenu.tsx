@@ -161,6 +161,7 @@ const treatments: Treatment[] = [
   },
   {
     name: "Longevity Consulting",
+    hidden: true,
     description: "ייעוץ לבריאות ארוכת טווח והזדקנות מיטבית (Optimal Aging). תוכנית אישית לחיים ארוכים ובריאים.",
     benefits: ["תוכנית בריאות ארוכת טווח", "מניעת מחלות הזדקנות", "שיפור איכות החיים", "ייעוץ תזונתי ואורח חיים"],
     priceTiers: [
