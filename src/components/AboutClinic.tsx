@@ -1,5 +1,23 @@
 import { motion } from "framer-motion";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Stethoscope, Eye, HeartHandshake, Sprout } from "lucide-react";
+
+const highlights = [
+  {
+    icon: Stethoscope,
+    title: "ניסיון קליני עשיר",
+    text: "סמכות מקצועית בלתי מתפשרת שמבוססת על עשורים של עבודה במערכות הבריאות.",
+  },
+  {
+    icon: Eye,
+    title: "ראייה הוליסטית",
+    text: "שימוש בכלים מעולם התדרים, הארומתרפיה והנומרולוגיה לצד טיפול רפואי מתקדם.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "ליווי אישי ומעצים",
+    text: 'כמאמנת וכמומחית ל"זקנה מיטבית" (Optimal Aging), אני עוזרת לכם ולבני משפחותיכם למצוא חוסן, בהירות ואיזון גם בתוך שינויי הגיל והבריאות.',
+  },
+];
 
 const AboutClinic = () => {
   return (
@@ -23,6 +41,48 @@ const AboutClinic = () => {
             אני מחברת בין הידע הרפואי המעמיק שלי לבין עולמות הריפוי המשלימים 
             והאימון האישי (Laser & Masterpiece Coaching).
           </p>
+        </motion.div>
+
+        {/* What I bring */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="mt-14"
+        >
+          <h3 className="text-2xl font-heebo font-bold text-foreground text-center mb-10">
+            מה אני מביאה איתי למפגש איתכם?
+          </h3>
+          <div className="grid md:grid-cols-3 gap-6">
+            {highlights.map((h, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.1 * i }}
+                className="bg-background rounded-2xl p-6 text-center border border-border/50 shadow-sm"
+              >
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-accent mb-4">
+                  <h.icon className="w-6 h-6 text-primary" />
+                </div>
+                <h4 className="text-base font-bold text-foreground font-heebo mb-2">{h.title}</h4>
+                <p className="text-sm text-muted-foreground leading-relaxed">{h.text}</p>
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Vision */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="mt-12 text-center bg-accent/40 rounded-2xl p-8 border border-border/30"
+        >
+          <Sprout className="w-7 h-7 text-secondary mx-auto mb-3" />
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             החזון שלי הוא להפוך את תהליך ההתבגרות והריפוי למסע של צמיחה, 
             מתוך הבנה ש<strong className="text-foreground">כל שלב בחיים הוא הזדמנות להתחדשות</strong>.
