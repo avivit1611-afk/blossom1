@@ -1,0 +1,193 @@
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, ChevronRight, ChevronLeft, ZoomIn, ZoomOut } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  type CarouselApi,
+} from "@/components/ui/carousel";
+import { cn } from "@/lib/utils";
+
+export interface PresentationSlide {
+  type: "image" | "text";
+  src?: string;
+  title?: string;
+  content?: string;
+}
+
+export interface TreatmentPresentation {
+  id: string;
+  name: string;
+  slides: PresentationSlide[];
+}
+
+interface TreatmentDetailModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  presentation: TreatmentPresentation | null;
+}
+
+const TreatmentDetailModal = ({
+  isOpen,
+  onClose,
+  presentation,
+}: TreatmentDetailModalProps) => {
+  const [api, setApi] = useState<CarouselApi>();
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isZoomed, setIsZoomed] = useState(false);
+
+  // Update current slide when carousel changes
+  useState(() => {
+    if (!api) return;
+    
+    api.on("select", () => {
+      setCurrentSlide(api.selectedScrollSnap());
+    });
+  });
+
+  if (!presentation) return null;
+
+  const totalSlides = presentation.slides.length;
+
+  const goToSlide = (index: number) => {
+    api?.scrollTo(index);
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
+      <DialogContent 
+        className={cn(
+          "max-w-[95vw] md:max-w-[85vw] lg:max-w-[75vw] h-[90vh] p-0 gap-0 overflow-hidden",
+          "bg-background border-none shadow-2xl"
+        )}
+        dir="rtl"
+      >
+        {/* Header */}
+        <DialogHeader className="px-6 py-4 border-b border-border bg-card">
+          <div className="flex items-center justify-between">
+            <DialogTitle className="text-xl md:text-2xl font-bold text-foreground">
+              {presentation.name}
+            </DialogTitle>
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-muted-foreground">
+                {currentSlide + 1} / {totalSlides}
+              </span>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => setIsZoomed(!isZoomed)}
+                className="hidden md:flex"
+              >
+                {isZoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
+              </Button>
+            </div>
+          </div>
+        </DialogHeader>
+
+        {/* Carousel Content */}
+        <div className="flex-1 overflow-hidden relative bg-muted/30">
+          <Carousel
+            setApi={setApi}
+            className="h-full"
+            opts={{
+              direction: "rtl",
+              loop: true,
+            }}
+          >
+            <CarouselContent className="h-full">
+              {presentation.slides.map((slide, index) => (
+                <CarouselItem key={index} className="h-full flex items-center justify-center p-4 md:p-8">
+                  {slide.type === "image" && slide.src ? (
+                    <motion.img
+                      src={slide.src}
+                      alt={`שקף ${index + 1}`}
+                      className={cn(
+                        "max-h-full max-w-full object-contain rounded-lg shadow-lg transition-transform duration-300",
+                        isZoomed ? "scale-110 cursor-zoom-out" : "cursor-zoom-in"
+                      )}
+                      onClick={() => setIsZoomed(!isZoomed)}
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.3 }}
+                    />
+                  ) : (
+                    <motion.div
+                      className="bg-card rounded-2xl p-8 md:p-12 max-w-3xl w-full shadow-lg"
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      {slide.title && (
+                        <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
+                          {slide.title}
+                        </h3>
+                      )}
+                      {slide.content && (
+                        <p className="text-lg text-muted-foreground leading-relaxed whitespace-pre-line">
+                          {slide.content}
+                        </p>
+                      )}
+                    </motion.div>
+                  )}
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+
+            {/* Navigation buttons */}
+            <CarouselPrevious 
+              className="right-4 left-auto h-12 w-12 bg-background/90 backdrop-blur-sm border-border hover:bg-accent"
+            />
+            <CarouselNext 
+              className="left-4 right-auto h-12 w-12 bg-background/90 backdrop-blur-sm border-border hover:bg-accent"
+            />
+          </Carousel>
+        </div>
+
+        {/* Thumbnail strip / Dots */}
+        <div className="px-4 py-3 border-t border-border bg-card overflow-x-auto">
+          <div className="flex items-center justify-center gap-2">
+            {presentation.slides.map((slide, index) => (
+              <button
+                key={index}
+                onClick={() => goToSlide(index)}
+                className={cn(
+                  "transition-all duration-200 rounded-md overflow-hidden flex-shrink-0",
+                  currentSlide === index
+                    ? "ring-2 ring-primary ring-offset-2 ring-offset-background"
+                    : "opacity-60 hover:opacity-100"
+                )}
+              >
+                {slide.type === "image" && slide.src ? (
+                  <img
+                    src={slide.src}
+                    alt={`תצוגה מקדימה ${index + 1}`}
+                    className="w-12 h-9 md:w-16 md:h-12 object-cover"
+                  />
+                ) : (
+                  <div className={cn(
+                    "w-12 h-9 md:w-16 md:h-12 flex items-center justify-center text-xs font-semibold",
+                    currentSlide === index ? "bg-primary text-primary-foreground" : "bg-accent text-accent-foreground"
+                  )}>
+                    {index + 1}
+                  </div>
+                )}
+              </button>
+            ))}
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default TreatmentDetailModal;
