@@ -89,8 +89,7 @@ const AboutClinic = () => {
         >
           <Sprout className="w-7 h-7 text-secondary mx-auto mb-3" />
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            החזון שלי הוא להפוך את תהליך ההתבגרות והריפוי למסע של צמיחה, 
-            מתוך הבנה ש<strong className="text-foreground">כל שלב בחיים הוא הזדמנות להתחדשות</strong>.
+            החזון שלי הוא להוביל אתכם בשביל החיים שיהפוך את תהליך ההתבגרות והריפוי למסע של צמיחה, מתוך הבנה שכל שלב בחיים הוא הזדמנות להתחדשות.
           </p>
         </motion.div>
       </div>
