@@ -51,9 +51,9 @@ const treatments: Treatment[] = [
     benefits: ["ניקוז רעלים מהגוף", "הפחתת נפיחויות ובצקות", "חיזוק המערכת החיסונית", "שיפור מחזור הדם"],
     priceTiers: [
       { duration: "30 דק׳", minutes: 30, price: 200 },
-      { duration: "45 דק׳", minutes: 45, price: 280 },
-      { duration: "60 דק׳", minutes: 60, price: 350 },
-      { duration: "90 דק׳", minutes: 90, price: 480 },
+      { duration: "45 דק׳", minutes: 45, price: 350 },
+      { duration: "60 דק׳", minutes: 60, price: 400 },
+      { duration: "90 דק׳", minutes: 90, price: 500 },
     ],
     accent: "gold",
   },
