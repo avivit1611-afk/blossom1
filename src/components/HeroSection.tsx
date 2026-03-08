@@ -49,7 +49,7 @@ const HeroSection = () => {
               מרחב שקט ומעוצב שמאפשר לגוף להרפות, למתח להתפוגג ולאנרגיה להתחדש.
             </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
-              בין אם אתם בני 20 שמחפשים פסק זמן מהסטרס, או בני 90+ שרוצים לשמור על חיוניות – <strong className="text-foreground">תנו לגוף מתנה</strong> בטיפול מותאם אישית לצרכים שלכם.
+              בין אם אתם בני 20 שמחפשים פסק זמן מהסטרס, או בני 90+ שרוצים לשמור על חיוניות – תנו לגוף מתנה בטיפול מותאם אישית לצרכים שלכם.
             </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
               שמי אביבית פדלון, אחות אקדמית מומחית קלינית בגריאטריה, בעלת וותק של 30 שנה ומעלה בתחום. במשך שלושה עשורים ראיתי אלפי מטופלים. למדתי ש<strong className="text-foreground">רפואה מצוינת יודעת להציל חיים, אבל רפואה אינטגרטיבית יודעת להעניק איכות לחיים האלו.</strong>
