@@ -34,7 +34,7 @@ const AboutClinic = () => {
             <Sparkles className="w-7 h-7 text-primary" />
           </div>
           <h2 className="text-3xl md:text-4xl font-heebo font-bold text-foreground mb-6">
-            הקליניקה שלי
+            הקליניקה שלי ואני
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-4">
             בעסק שלי, <strong className="text-foreground">״אביבית פדלון – רפואה אינטגרטיבית״</strong>, 
