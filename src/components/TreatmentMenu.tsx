@@ -277,6 +277,8 @@ const TreatmentCard = ({
 };
 
 const TreatmentMenu = () => {
+  const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
+
   const categories = [
     { label: "גוף וסאונד הילינג", range: [0, 4] },
     { label: "אסתטיקה הוליסטית", range: [4, 6] },
@@ -284,8 +286,23 @@ const TreatmentMenu = () => {
     { label: "מומחיות קלינית ו-Longevity", range: [10, 12] },
   ];
 
+  const handleOpenPresentation = (treatmentName: string) => {
+    setSelectedPresentation(treatmentName);
+  };
+
+  const handleClosePresentation = () => {
+    setSelectedPresentation(null);
+  };
+
   return (
     <section id="treatments" className="py-20 md:py-28 bg-background" dir="rtl">
+      {/* Treatment Detail Modal */}
+      <TreatmentDetailModal
+        isOpen={!!selectedPresentation}
+        onClose={handleClosePresentation}
+        presentation={selectedPresentation ? getTreatmentPresentation(selectedPresentation) : null}
+      />
+
       <div className="max-w-5xl mx-auto px-6">
         <motion.div
           className="text-center mb-14"
@@ -322,6 +339,7 @@ const TreatmentMenu = () => {
                   key={treatment.name}
                   treatment={treatment}
                   index={i}
+                  onOpenPresentation={handleOpenPresentation}
                 />
               ))}
             </div>
