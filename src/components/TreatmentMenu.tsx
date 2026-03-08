@@ -18,6 +18,7 @@ interface Treatment {
   priceTiers: PriceTier[];
   accent: "gold" | "sage";
   hidden?: boolean;
+  priceLocked?: boolean;
 }
 
 const treatments: Treatment[] = [
@@ -102,7 +103,7 @@ const treatments: Treatment[] = [
   // === ליווי תודעתי ורוחני ===
   {
     name: "NLP ואימון אינטגרטיבי",
-    hidden: true,
+    priceLocked: true,
     description: "שינוי דפוסי חשיבה מגבילים וקידום תהליכי צמיחה אישית באמצעות כלי NLP ואימון מקצועי.",
     benefits: ["שבירת דפוסים מגבילים", "בניית ביטחון עצמי", "בהירות בקבלת החלטות", "קידום צמיחה אישית"],
     priceTiers: [
@@ -114,7 +115,7 @@ const treatments: Treatment[] = [
   },
   {
     name: "אבחון ״רנטגן לנפש״ וטארוט",
-    hidden: true,
+    priceLocked: true,
     description: "קבלת תובנות עמוקות ודיוק הדרך באמצעות כלי אבחון ייחודיים שחושפים את מה שמתחת לפני השטח.",
     benefits: ["תובנות עמוקות על המצב הנוכחי", "בהירות לגבי כיוון החיים", "חשיפת חסמים נסתרים", "הכוונה לצעדים הבאים"],
     priceTiers: [
@@ -136,7 +137,7 @@ const treatments: Treatment[] = [
   },
   {
     name: "אבחון וטיפול מרחוק",
-    hidden: true,
+    priceLocked: true,
     description: "פתרונות נגישים לכל מי שלא נמצא פיזית בקליניקה — אותה איכות טיפולית, מכל מקום בעולם.",
     benefits: ["נגישות מכל מקום", "גמישות בקביעת מועדים", "איכות טיפולית מלאה", "מעקב ותמיכה מתמשכים"],
     priceTiers: [
@@ -149,7 +150,7 @@ const treatments: Treatment[] = [
   // === מומחיות קלינית ===
   {
     name: "ליווי רפואי מקצועי",
-    hidden: true,
+    priceLocked: true,
     description: "ייעוץ מבוסס ידע קליני רחב של אחות מומחית עם שנים של ניסיון במערכות בריאות מובילות.",
     benefits: ["הערכה מקצועית מקיפה", "תוכנית טיפול מותאמת אישית", "ליווי צמוד לאורך הדרך", "חיבור בין רפואה ורוח"],
     priceTiers: [
@@ -161,7 +162,7 @@ const treatments: Treatment[] = [
   },
   {
     name: "Longevity Consulting",
-    hidden: true,
+    priceLocked: true,
     description: "ייעוץ לבריאות ארוכת טווח והזדקנות מיטבית (Optimal Aging). תוכנית אישית לחיים ארוכים ובריאים.",
     benefits: ["תוכנית בריאות ארוכת טווח", "מניעת מחלות הזדקנות", "שיפור איכות החיים", "ייעוץ תזונתי ואורח חיים"],
     priceTiers: [
@@ -262,23 +263,31 @@ const TreatmentCard = ({
               )}
 
               {/* Price tiers */}
-              <div className="bg-card rounded-xl p-4">
-                <p className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-primary" />
-                  מחירון לפי משך הטיפול:
-                </p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  {treatment.priceTiers.map((tier) => (
-                    <div
-                      key={tier.minutes}
-                      className={`text-center p-3 rounded-lg border ${accentBorder} bg-background hover:shadow-md transition-shadow`}
-                    >
-                      <div className="text-xs text-muted-foreground mb-1">{tier.duration}</div>
-                      <div className="text-xl font-bold text-foreground">₪{tier.price}</div>
-                    </div>
-                  ))}
+              {treatment.priceLocked ? (
+                <div className="bg-card rounded-xl p-4 text-center">
+                  <p className="text-sm text-muted-foreground">
+                    לפרטים ומחירים צרו קשר
+                  </p>
                 </div>
-              </div>
+              ) : (
+                <div className="bg-card rounded-xl p-4">
+                  <p className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-primary" />
+                    מחירון לפי משך הטיפול:
+                  </p>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {treatment.priceTiers.map((tier) => (
+                      <div
+                        key={tier.minutes}
+                        className={`text-center p-3 rounded-lg border ${accentBorder} bg-background hover:shadow-md transition-shadow`}
+                      >
+                        <div className="text-xs text-muted-foreground mb-1">{tier.duration}</div>
+                        <div className="text-xl font-bold text-foreground">₪{tier.price}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </motion.div>
         )}
@@ -345,7 +354,7 @@ const TreatmentMenu = () => {
               {cat.label}
             </motion.h3>
             <div className="grid gap-4">
-              {treatments.slice(cat.range[0], cat.range[1]).filter(t => !t.hidden).map((treatment, i) => (
+              {treatments.slice(cat.range[0], cat.range[1]).map((treatment, i) => (
                 <TreatmentCard
                   key={treatment.name}
                   treatment={treatment}
