@@ -280,10 +280,10 @@ const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
 
   const categories = [
-    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [3, 6] },
-    { label: "סאונד הילינג – טיפול תדרים דרך 5 חושים", range: [0, 3] },
-    { label: "ליווי תודעתי ורוחני", range: [6, 10] },
-    { label: "מומחיות קלינית ו-Longevity", range: [10, 12] },
+    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [1, 7] },
+    { label: "סאונד הילינג – טיפול תדרים דרך 5 חושים", range: [0, 1] },
+    { label: "ליווי תודעתי ורוחני", range: [7, 11] },
+    { label: "מומחיות קלינית ו-Longevity", range: [11, 13] },
   ];
 
   const handleOpenPresentation = (treatmentName: string) => {
