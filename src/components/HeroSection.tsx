@@ -52,6 +52,12 @@ const HeroSection = () => {
             <p className="text-xl md:text-2xl text-primary font-medium mb-6 font-playfair">
               אחות מומחית עם 30 שנות ניסיון במערכת הבריאות, במחקר ובאקדמיה
             </p>
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-3">
+              מרחב שקט ומעוצב שמאפשר לגוף להרפות, למתח להתפוגג ולאנרגיה להתחדש.
+            </p>
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
+              בין אם אתם בני 20 שמחפשים פסק זמן מהסטרס, או בני 90+ שרוצים לשמור על חיוניות – <strong className="text-foreground">תנו לגוף מתנה</strong> בטיפול מותאם אישית לצרכים שלכם.
+            </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
               במשך שלושה עשורים ראיתי אלפי מטופלים. למדתי ש<strong className="text-foreground">רפואה מצוינת יודעת להציל חיים, אבל רפואה אינטגרטיבית יודעת להעניק איכות לחיים האלו.</strong>
             </p>
