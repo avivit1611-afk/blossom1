@@ -1,6 +1,9 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { Clock, ChevronDown, ChevronUp, Sparkles } from "lucide-react";
+import { Clock, ChevronDown, ChevronUp, Sparkles, Eye } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import TreatmentDetailModal from "./TreatmentDetailModal";
+import { hasTreatmentPresentation, getTreatmentPresentation } from "@/data/treatmentPresentations";
 
 interface PriceTier {
   duration: string;
