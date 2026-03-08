@@ -13,6 +13,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <HeroSection />
       <AboutClinic />
+      <OptimalAgingSection />
       <CertificatesSection />
       <TreatmentMenu />
       <TestimonialsSection />
