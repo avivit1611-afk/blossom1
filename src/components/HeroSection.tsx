@@ -48,10 +48,6 @@ const HeroSection = () => {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-heebo font-bold text-navy mb-1 leading-tight">
               אביבית פדלון
             </h1>
-            <p className="text-sm text-muted-foreground mb-4 tracking-wide">MSN-NP</p>
-            <p className="text-xl md:text-2xl text-primary font-medium mb-6 font-playfair">
-              אחות מומחית עם 30 שנות ניסיון במערכת הבריאות, במחקר ובאקדמיה
-            </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-3">
               מרחב שקט ומעוצב שמאפשר לגוף להרפות, למתח להתפוגג ולאנרגיה להתחדש.
             </p>
