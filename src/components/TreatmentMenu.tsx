@@ -187,6 +187,114 @@ const treatments: Treatment[] = [
   },
 ];
 
+const TreatmentCard = ({ 
+  treatment, 
+  index, 
+  onOpenPresentation 
+}: { 
+  treatment: Treatment; 
+  index: number; 
+  onOpenPresentation: (name: string) => void;
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const hasPresentation = hasTreatmentPresentation(treatment.name);
+  const accentBorder = treatment.accent === "gold" ? "border-gold/30" : "border-sage/30";
+  const accentBg = treatment.accent === "gold" ? "bg-gold-light/50" : "bg-sage-light/50";
+
+  return (
+    <motion.div
+      className={`rounded-2xl border ${accentBorder} ${accentBg} overflow-hidden`}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.08 }}
+    >
+      <button
+        className="w-full text-right p-5 flex items-center justify-between gap-4"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <div className="flex-1">
+          <h4 className="text-lg font-bold text-foreground">{treatment.name}</h4>
+          <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{treatment.description}</p>
+        </div>
+        <div className="flex items-center gap-2">
+          {hasPresentation && (
+            <Button
+              variant="ghost"
+              size="sm"
+              className="text-primary hover:text-primary/80"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpenPresentation(treatment.name);
+              }}
+            >
+              <Eye className="w-4 h-4" />
+            </Button>
+          )}
+          {isOpen ? (
+            <ChevronUp className="w-5 h-5 text-muted-foreground" />
+          ) : (
+            <ChevronDown className="w-5 h-5 text-muted-foreground" />
+          )}
+        </div>
+      </button>
+
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="overflow-hidden"
+          >
+            <div className="px-5 pb-5 space-y-4">
+              {treatment.benefits.length > 0 && (
+                <div>
+                  <h5 className="text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-primary" />
+                    עם מה יוצאים מהטיפול
+                  </h5>
+                  <ul className="grid grid-cols-2 gap-1.5">
+                    {treatment.benefits.map((b) => (
+                      <li key={b} className="text-sm text-muted-foreground flex items-start gap-1.5">
+                        <span className="text-primary mt-0.5">✦</span>
+                        {b}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              <div>
+                <h5 className="text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
+                  <Clock className="w-4 h-4 text-primary" />
+                  {treatment.priceLocked ? "משך הטיפול" : "משך ומחיר"}
+                </h5>
+                <div className="flex flex-wrap gap-2">
+                  {treatment.priceTiers.map((tier) => (
+                    <div
+                      key={tier.duration}
+                      className="bg-background rounded-xl px-4 py-2.5 text-center border border-border min-w-[100px]"
+                    >
+                      <div className="text-xs text-muted-foreground">{tier.duration}</div>
+                      {!treatment.priceLocked && (
+                        <div className="text-lg font-bold text-foreground">₪{tier.price}</div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+                {treatment.priceLocked && (
+                  <p className="text-xs text-muted-foreground mt-2">* המחיר נקבע בהתאם לתוכנית הטיפול האישית</p>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
+
 const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
 
