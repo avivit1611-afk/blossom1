@@ -37,6 +37,9 @@ const AboutClinic = () => {
             הקליניקה שלי ואני
           </h2>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-4">
+            שמי אביבית פדלון, אחות אקדמית מומחית קלינית בגריאטריה, בעלת וותק של 30 שנה ומעלה בתחום. במשך שלושה עשורים ראיתי אלפי מטופלים. למדתי שרפואה מצוינת יודעת להציל חיים, אבל רפואה אינטגרטיבית יודעת להעניק איכות לחיים האלו.
+          </p>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-4">
             בעסק שלי, <strong className="text-foreground">״אביבית פדלון – רפואה אינטגרטיבית״</strong>, 
             אני מחברת בין הידע הרפואי המעמיק שלי לבין עולמות הריפוי המשלימים 
             והאימון האישי (Laser & Masterpiece Coaching).
