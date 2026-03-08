@@ -42,12 +42,21 @@ const HeroSection = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             <img src={logo} alt="אביבית פדלון - רפואה אינטגרטיבית" className="w-24 h-24 mx-auto lg:mx-0 lg:mr-0 mb-4 rounded-lg shadow-md object-contain bg-cream" />
+            <p className="text-lg md:text-xl text-secondary font-semibold mb-2">
+              הילינג ספא אינטגרטיבי: חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
+            </p>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-heebo font-bold text-navy mb-1 leading-tight">
               אביבית פדלון
             </h1>
             <p className="text-sm text-muted-foreground mb-4 tracking-wide">MSN-NP</p>
             <p className="text-xl md:text-2xl text-primary font-medium mb-6 font-playfair">
               אחות מומחית עם 30 שנות ניסיון במערכת הבריאות, במחקר ובאקדמיה
+            </p>
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-3">
+              מרחב שקט ומעוצב שמאפשר לגוף להרפות, למתח להתפוגג ולאנרגיה להתחדש.
+            </p>
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
+              בין אם אתם בני 20 שמחפשים פסק זמן מהסטרס, או בני 90+ שרוצים לשמור על חיוניות – <strong className="text-foreground">תנו לגוף מתנה</strong> בטיפול מותאם אישית לצרכים שלכם.
             </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
               במשך שלושה עשורים ראיתי אלפי מטופלים. למדתי ש<strong className="text-foreground">רפואה מצוינת יודעת להציל חיים, אבל רפואה אינטגרטיבית יודעת להעניק איכות לחיים האלו.</strong>
