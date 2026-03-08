@@ -62,10 +62,9 @@ const treatments: Treatment[] = [
     description: "פיסול פנים טבעי וחיזוק שרירי הפנים במגע עמוק ומדויק. טכניקה שמעניקה מראה צעיר ומוצק ללא ניתוח.",
     benefits: ["פיסול והרמת קווי הפנים", "חיזוק שרירי הפנים", "שיפור גמישות העור", "מראה צעיר וזוהר"],
     priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 220 },
-      { duration: "45 דק׳", minutes: 45, price: 320 },
+      { duration: "45 דק׳", minutes: 45, price: 350 },
       { duration: "60 דק׳", minutes: 60, price: 400 },
-      { duration: "90 דק׳", minutes: 90, price: 550 },
+      { duration: "75 דק׳", minutes: 75, price: 450 },
     ],
     accent: "sage",
   },
