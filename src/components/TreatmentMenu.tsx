@@ -83,10 +83,7 @@ const treatments: Treatment[] = [
     description: "טכניקת מגע ייחודית המשלבת 8 שמנים אתריים טהורים של dōTERRA לאיזון הגוף והנפש בפרוטוקול מובנה.",
     benefits: ["איזון מערכתי של הגוף", "הפחתת מתח ולחץ", "חיזוק המערכת החיסונית", "שיפור מצב הרוח"],
     priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 200 },
-      { duration: "45 דק׳", minutes: 45, price: 280 },
       { duration: "60 דק׳", minutes: 60, price: 350 },
-      { duration: "90 דק׳", minutes: 90, price: 480 },
     ],
     accent: "sage",
   },
