@@ -36,6 +36,11 @@ const AboutClinic = () => {
           <h2 className="text-3xl md:text-4xl font-heebo font-bold text-foreground mb-6">
             הקליניקה שלי
           </h2>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-4">
+            אני מביאה אליך <strong className="text-foreground">סטנדרט חדש של טיפול הוליסטי</strong>. 
+            הקליניקה שלי היא הגשר בין העולם הקליני-אקדמי לבין עולמות הריפוי והתדרים. 
+            כאן, הידע הרפואי שלי על הגוף המזדקן הופך לאומנות של ריפוי ושימור החיוניות.
+          </p>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-6">
             בעסק שלי, <strong className="text-foreground">״אביבית פדלון – רפואה אינטגרטיבית״</strong>, 
             אני מחברת בין הידע הרפואי המעמיק שלי לבין עולמות הריפוי המשלימים 
