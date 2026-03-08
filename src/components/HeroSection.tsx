@@ -48,7 +48,7 @@ const HeroSection = () => {
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-3">
               מרחב שקט ומעוצב שמאפשר לגוף להרפות, למתח להתפוגג ולאנרגיה להתחדש.
             </p>
-            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
+            <p className="text-lg md:text-xl font-bold text-primary max-w-xl leading-relaxed mb-4">
               ידעת שגוף האדם מתחיל את תהליכי ההזדקנות שלו כבר בגיל 20?
             </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
