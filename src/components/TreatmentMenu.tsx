@@ -20,7 +20,7 @@ interface Treatment {
 }
 
 const treatments: Treatment[] = [
-  // === גוף וסאונד הילינג ===
+  // === סאונד הילינג ===
   {
     name: "טיפול בקערות טיבטיות וקולנים",
     description: "ריפוי בתדרים שחודרים לעומק הרקמות ומאזנים את מרכזי האנרגיה בגוף. הצלילים יוצרים תהודה עמוקה שמשחררת מתחים.",
@@ -33,31 +33,7 @@ const treatments: Treatment[] = [
     ],
     accent: "sage",
   },
-  {
-    name: "כוסות רוח וטייפינג",
-    description: "שיטות מסורתיות מוכחות לטיפול בכאב ושיפור זרימת הדם. שילוב של כוסות רוח עם טייפינג לתוצאות מיטביות.",
-    benefits: ["הקלה בכאבי שרירים ומפרקים", "שיפור זרימת הדם", "שחרור שרירים תפוסים", "הפחתת דלקות"],
-    priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 180 },
-      { duration: "45 דק׳", minutes: 45, price: 250 },
-      { duration: "60 דק׳", minutes: 60, price: 300 },
-      { duration: "90 דק׳", minutes: 90, price: 420 },
-    ],
-    accent: "gold",
-  },
-  {
-    name: "AromaTouch dōTERRA",
-    description: "טכניקת מגע ייחודית המשלבת 8 שמנים אתריים טהורים של dōTERRA לאיזון הגוף והנפש בפרוטוקול מובנה.",
-    benefits: ["איזון מערכתי של הגוף", "הפחתת מתח ולחץ", "חיזוק המערכת החיסונית", "שיפור מצב הרוח"],
-    priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 200 },
-      { duration: "45 דק׳", minutes: 45, price: 280 },
-      { duration: "60 דק׳", minutes: 60, price: 350 },
-      { duration: "90 דק׳", minutes: 90, price: 480 },
-    ],
-    accent: "sage",
-  },
-  // === אסתטיקה הוליסטית ===
+  // === אסתטיקה הוליסטית וטיפולי גוף ===
   {
     name: "ספא ראש יפני",
     description: "חוויה מרגיעה עמוקה ושחרור לחצים דרך עיסוי ממוקד בקרקפת, פנים וצוואר בטכניקה יפנית מסורתית.",
@@ -90,6 +66,30 @@ const treatments: Treatment[] = [
       { duration: "45 דק׳", minutes: 45, price: 320 },
       { duration: "60 דק׳", minutes: 60, price: 400 },
       { duration: "90 דק׳", minutes: 90, price: 550 },
+    ],
+    accent: "sage",
+  },
+  {
+    name: "כוסות רוח וטייפינג",
+    description: "שיטות מסורתיות מוכחות לטיפול בכאב ושיפור זרימת הדם. שילוב של כוסות רוח עם טייפינג לתוצאות מיטביות.",
+    benefits: ["הקלה בכאבי שרירים ומפרקים", "שיפור זרימת הדם", "שחרור שרירים תפוסים", "הפחתת דלקות"],
+    priceTiers: [
+      { duration: "30 דק׳", minutes: 30, price: 180 },
+      { duration: "45 דק׳", minutes: 45, price: 250 },
+      { duration: "60 דק׳", minutes: 60, price: 300 },
+      { duration: "90 דק׳", minutes: 90, price: 420 },
+    ],
+    accent: "gold",
+  },
+  {
+    name: "AromaTouch dōTERRA",
+    description: "טכניקת מגע ייחודית המשלבת 8 שמנים אתריים טהורים של dōTERRA לאיזון הגוף והנפש בפרוטוקול מובנה.",
+    benefits: ["איזון מערכתי של הגוף", "הפחתת מתח ולחץ", "חיזוק המערכת החיסונית", "שיפור מצב הרוח"],
+    priceTiers: [
+      { duration: "30 דק׳", minutes: 30, price: 200 },
+      { duration: "45 דק׳", minutes: 45, price: 280 },
+      { duration: "60 דק׳", minutes: 60, price: 350 },
+      { duration: "90 דק׳", minutes: 90, price: 480 },
     ],
     accent: "sage",
   },
@@ -280,10 +280,10 @@ const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
 
   const categories = [
-    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [3, 6] },
-    { label: "סאונד הילינג – טיפול תדרים דרך 5 חושים", range: [0, 3] },
-    { label: "ליווי תודעתי ורוחני", range: [6, 10] },
-    { label: "מומחיות קלינית ו-Longevity", range: [10, 12] },
+    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [1, 7] },
+    { label: "סאונד הילינג – טיפול תדרים דרך 5 חושים", range: [0, 1] },
+    { label: "ליווי תודעתי ורוחני", range: [7, 11] },
+    { label: "מומחיות קלינית ו-Longevity", range: [11, 13] },
   ];
 
   const handleOpenPresentation = (treatmentName: string) => {
