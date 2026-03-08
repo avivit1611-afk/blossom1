@@ -295,6 +295,88 @@ const TreatmentMenu = () => {
             </div>
           </div>
         ))}
+
+        {/* Treatment Series */}
+        <div className="mb-12">
+          <motion.h3
+            className="text-xl md:text-2xl font-bold text-foreground mb-5 flex items-center gap-3"
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+          >
+            <span className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold text-primary">
+              ★
+            </span>
+            סדרות טיפולים
+          </motion.h3>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {/* Series 1 - Contouring */}
+            <motion.div
+              className="rounded-2xl border-2 border-gold/40 bg-gradient-to-br from-gold-light/50 to-background p-6 relative overflow-hidden"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full">
+                חיסכון!
+              </div>
+              <h4 className="text-xl font-bold text-foreground mb-2">סדרת חיטוב</h4>
+              <p className="text-muted-foreground text-sm mb-4">
+                סדרה של 6 טיפולי חיטוב ממוקדים לעיצוב ומיצוק הגוף
+              </p>
+              <div className="space-y-2 mb-5">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <span className="text-primary">✦</span>
+                  6 טיפולים
+                </div>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Clock className="w-4 h-4 text-primary" />
+                  30 דקות לטיפול
+                </div>
+              </div>
+              <div className="bg-background rounded-xl p-4 text-center border border-gold/20">
+                <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
+                <div className="text-3xl font-bold text-foreground">₪1,500</div>
+                <div className="text-xs text-muted-foreground mt-1">במקום ₪1,800</div>
+              </div>
+            </motion.div>
+
+            {/* Series 2 - Firming */}
+            <motion.div
+              className="rounded-2xl border-2 border-sage/40 bg-gradient-to-br from-sage-light/50 to-background p-6 relative overflow-hidden"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+            >
+              <div className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-xs font-bold px-3 py-1 rounded-full">
+                פרימיום
+              </div>
+              <h4 className="text-xl font-bold text-foreground mb-2">סדרת מיצוק</h4>
+              <p className="text-muted-foreground text-sm mb-4">
+                סדרת מיצוק מתקדמת הכוללת שילוב טיפול ידני עם מכשור מתקדם
+              </p>
+              <div className="space-y-2 mb-5">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <span className="text-primary">✦</span>
+                  4 טיפולים
+                </div>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Clock className="w-4 h-4 text-primary" />
+                  60 דקות לטיפול + מכשור
+                </div>
+              </div>
+              <div className="bg-background rounded-xl p-4 text-center border border-sage/20">
+                <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
+                <div className="text-3xl font-bold text-foreground">₪2,200</div>
+                <div className="text-xs text-muted-foreground mt-1">כולל מכשור מתקדם</div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
       </div>
     </section>
   );
