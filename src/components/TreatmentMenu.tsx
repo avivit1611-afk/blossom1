@@ -311,21 +311,11 @@ const TreatmentMenu = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl md:text-5xl font-heebo font-bold text-foreground mb-2">
+          <h2 className="text-3xl md:text-5xl font-heebo font-bold text-foreground mb-4">
             מעטפת הטיפולים
           </h2>
-          <p className="text-xl text-secondary font-semibold mb-4">
-            הילינג ספא אינטגרטיבי: חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
-          </p>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-3">
-            מרחב שקט ומעוצב שמאפשר לגוף להרפות, למתח להתפוגג ולאנרגיה להתחדש.
-          </p>
-          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-4">
-            בין אם אתם בני 20 שמחפשים פסק זמן מהסטרס, או בני 90+ שרוצים לשמור על חיוניות – 
-            <strong className="text-foreground">תנו לגוף מתנה</strong> בטיפול מותאם אישית לצרכים שלכם.
-          </p>
-          <p className="text-sm text-muted-foreground max-w-2xl mx-auto">
-            לחצו על הטיפול לפרטים מלאים ומחירון.
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            כל טיפול מותאם אישית. לחצו על הטיפול לפרטים מלאים ומחירון.
           </p>
         </motion.div>
 
