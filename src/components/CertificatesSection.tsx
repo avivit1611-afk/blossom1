@@ -15,16 +15,16 @@ import cert9 from "@/assets/certificates/cert-9.jpg";
 import cert10 from "@/assets/certificates/cert-10.jpg";
 
 const certificates = [
-  { src: cert1, title: "תעודת סיום לימודים" },
-  { src: cert2, title: "Laser Coaching - Drive Institute" },
-  { src: cert3, title: "הסמכה בנומרולוגיה קבלית" },
-  { src: cert4, title: "טכניקת הבוז'ה" },
-  { src: cert5, title: "ThetaHealing® Basic DNA" },
-  { src: cert6, title: "Face Master - Faceclub" },
-  { src: cert7, title: "Sound Healing Therapy" },
-  { src: cert8, title: "הסמכה באסתטיקה רפואית" },
-  { src: cert9, title: "רישיון אחות מוסמכת" },
-  { src: cert10, title: "רישיון מקצועי" },
+  { src: cert1, title: "התמחות באימון ובניהול לייזר בשיטת דרייב" },
+  { src: cert2, title: "Laser Coaching and Management of Drive Method" },
+  { src: cert3, title: 'מאמנת מוסמכת בשיטת "מאסטר-פיס"' },
+  { src: cert4, title: "עיסוי לימפטי בשיטת בוייה - The Boja Technique" },
+  { src: cert5, title: "ThetaHealing® Basic DNA Certification" },
+  { src: cert6, title: "Face Master - Faceclub Diploma" },
+  { src: cert7, title: "Sound Healing Therapy - Waves of Healing" },
+  { src: cert8, title: 'שיחת הצלול - ריפוי טבעי, צליל ונשימה' },
+  { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
+  { src: cert10, title: "תעודת רישום - אחות מוסמכת בסיעוד" },
 ];
 
 const CertificatesSection = () => {
