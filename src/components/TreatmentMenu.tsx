@@ -426,6 +426,71 @@ const TreatmentMenu = () => {
               </div>
             </motion.div>
           </div>
+
+            {/* Series 3 - Japanese Head Spa */}
+            <motion.div
+              className="rounded-2xl border-2 border-gold/40 bg-gradient-to-br from-gold-light/50 to-background p-6 relative overflow-hidden"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+            >
+              <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full">
+                חיסכון!
+              </div>
+              <h4 className="text-xl font-bold text-foreground mb-2">סדרת ספא ראש יפני</h4>
+              <p className="text-muted-foreground text-sm mb-4">
+                סדרה של 4 טיפולי ספא ראש יפני לשחרור מתחים עמוק
+              </p>
+              <div className="space-y-2 mb-5">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <span className="text-primary">✦</span>
+                  4 טיפולים
+                </div>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Clock className="w-4 h-4 text-primary" />
+                  60 דקות לטיפול
+                </div>
+              </div>
+              <div className="bg-background rounded-xl p-4 text-center border border-gold/20">
+                <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
+                <div className="text-3xl font-bold text-foreground">₪1,200</div>
+                <div className="text-xs text-muted-foreground mt-1">במקום ₪1,400</div>
+              </div>
+            </motion.div>
+
+            {/* Series 4 - Sculptural Massage */}
+            <motion.div
+              className="rounded-2xl border-2 border-sage/40 bg-gradient-to-br from-sage-light/50 to-background p-6 relative overflow-hidden"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+            >
+              <div className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-xs font-bold px-3 py-1 rounded-full">
+                חיסכון!
+              </div>
+              <h4 className="text-xl font-bold text-foreground mb-2">סדרת Sculptural Massage</h4>
+              <p className="text-muted-foreground text-sm mb-4">
+                סדרה של 4 טיפולי פיסול פנים לחיזוק ומיצוק
+              </p>
+              <div className="space-y-2 mb-5">
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <span className="text-primary">✦</span>
+                  4 טיפולים
+                </div>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Clock className="w-4 h-4 text-primary" />
+                  60 דקות לטיפול
+                </div>
+              </div>
+              <div className="bg-background rounded-xl p-4 text-center border border-sage/20">
+                <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
+                <div className="text-3xl font-bold text-foreground">₪1,200</div>
+                <div className="text-xs text-muted-foreground mt-1">במקום ₪1,400</div>
+              </div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
