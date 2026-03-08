@@ -1,5 +1,5 @@
-import { Quote, FileText } from "lucide-react";
-import { motion } from "framer-motion";
+import { Quote, FileText, ChevronDown } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import testimonialLetter from "@/assets/testimonial-letter.jpeg";
 
@@ -58,6 +58,8 @@ const LetterImage = () => {
 };
 
 const TestimonialsSection = () => {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
     <section id="testimonials" className="py-20 bg-accent/30" dir="rtl">
       <div className="max-w-6xl mx-auto px-6">
@@ -66,7 +68,7 @@ const TestimonialsSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          className="text-center mb-8"
         >
           <h2 className="text-3xl md:text-4xl font-bold text-foreground font-heebo mb-3">
             מה אומרות המטופלות
@@ -74,49 +76,66 @@ const TestimonialsSection = () => {
           <div className="w-20 h-1 bg-secondary mx-auto rounded-full" />
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
-          {testimonials.map((t, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-card rounded-2xl p-7 shadow-sm border border-border/50 relative"
-            >
-              <Quote className="absolute top-5 left-5 w-8 h-8 text-secondary/30 rotate-180" />
-              <h3 className="text-lg font-bold text-primary mb-3 font-heebo">
-                "{t.title}"
-              </h3>
-              <p className="text-muted-foreground leading-relaxed text-sm whitespace-pre-line mb-4">
-                {t.text}
-              </p>
-              <p className="text-secondary font-semibold text-sm">
-                — {t.author}
-              </p>
-            </motion.div>
-          ))}
+        <div className="flex justify-center mb-6">
+          <button
+            onClick={() => setIsOpen(!isOpen)}
+            className="flex items-center gap-2 bg-card border border-border/50 rounded-full px-6 py-3 shadow-sm hover:shadow-md transition-all duration-300 text-primary font-semibold font-heebo"
+          >
+            <span>{isOpen ? "סגירת ההמלצות" : "לחצי לקריאת ההמלצות"}</span>
+            <ChevronDown
+              className={`w-5 h-5 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+            />
+          </button>
         </div>
 
-        {/* Thank-you letter */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mt-12"
-        >
-          <div className="bg-card rounded-2xl p-7 shadow-sm border border-border/50 max-w-2xl mx-auto text-center">
-            <FileText className="w-8 h-8 text-secondary/60 mx-auto mb-3" />
-            <h3 className="text-lg font-bold text-primary mb-2 font-heebo">
-              מכתב תודה והערכה מרגשת
-            </h3>
-            <p className="text-muted-foreground text-sm mb-5">
-              מכתב תודה שנשלח לקופת חולים כללית — סימה שרויטמן ושרית פיינשטיין (הבת)
-            </p>
-            <LetterImage />
-          </div>
-        </motion.div>
+        <AnimatePresence>
+          {isOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.5, ease: "easeInOut" }}
+              className="overflow-hidden"
+            >
+              <div className="grid md:grid-cols-2 gap-8 pt-4">
+                {testimonials.map((t, i) => (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                    className="bg-card rounded-2xl p-7 shadow-sm border border-border/50 relative"
+                  >
+                    <Quote className="absolute top-5 left-5 w-8 h-8 text-secondary/30 rotate-180" />
+                    <h3 className="text-lg font-bold text-primary mb-3 font-heebo">
+                      "{t.title}"
+                    </h3>
+                    <p className="text-muted-foreground leading-relaxed text-sm whitespace-pre-line mb-4">
+                      {t.text}
+                    </p>
+                    <p className="text-secondary font-semibold text-sm">
+                      — {t.author}
+                    </p>
+                  </motion.div>
+                ))}
+              </div>
+
+              {/* Thank-you letter */}
+              <div className="mt-12">
+                <div className="bg-card rounded-2xl p-7 shadow-sm border border-border/50 max-w-2xl mx-auto text-center">
+                  <FileText className="w-8 h-8 text-secondary/60 mx-auto mb-3" />
+                  <h3 className="text-lg font-bold text-primary mb-2 font-heebo">
+                    מכתב תודה והערכה מרגשת
+                  </h3>
+                  <p className="text-muted-foreground text-sm mb-5">
+                    מכתב תודה שנשלח לקופת חולים כללית — סימה שרויטמן ושרית פיינשטיין (הבת)
+                  </p>
+                  <LetterImage />
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </section>
   );
