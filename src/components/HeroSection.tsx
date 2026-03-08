@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import profileImg from "@/assets/avivit-profile.jpg";
-import logo from "@/assets/logo.png";
+import logo from "@/assets/logo.jpg";
 import { Award, Eye, Heart } from "lucide-react";
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden bg-background" dir="rtl">
       {/* Subtle decorative background */}
-      <div className="absolute inset-0 opacity-[0.03]">
+      <div className="absolute inset-0 opacity-[0.04]">
         <div className="absolute top-20 right-20 w-96 h-96 rounded-full bg-primary blur-3xl" />
         <div className="absolute bottom-20 left-20 w-80 h-80 rounded-full bg-secondary blur-3xl" />
       </div>
@@ -41,8 +41,8 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            <img src={logo} alt="" className="w-14 h-14 mx-auto lg:mx-0 lg:mr-0 mb-4 opacity-80" />
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heebo font-bold text-foreground mb-1 leading-tight">
+            <img src={logo} alt="אביבית פדלון - רפואה אינטגרטיבית" className="w-24 h-24 mx-auto lg:mx-0 lg:mr-0 mb-4 rounded-lg shadow-md object-contain bg-cream" />
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heebo font-bold text-navy mb-1 leading-tight">
               אביבית פדלון
             </h1>
             <p className="text-sm text-muted-foreground mb-4 tracking-wide">MSN-NP</p>
