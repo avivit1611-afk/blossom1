@@ -58,7 +58,7 @@ const treatments: Treatment[] = [
     accent: "gold",
   },
   {
-    name: "סקיולפטור מסאז׳ (Sculptural Massage)",
+    name: "Sculptural Massage",
     description: "פיסול פנים טבעי וחיזוק שרירי הפנים במגע עמוק ומדויק. טכניקה שמעניקה מראה צעיר ומוצק ללא ניתוח.",
     benefits: ["פיסול והרמת קווי הפנים", "חיזוק שרירי הפנים", "שיפור גמישות העור", "מראה צעיר וזוהר"],
     priceTiers: [
