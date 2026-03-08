@@ -128,6 +128,74 @@ const treatments: Treatment[] = [
     priceTiers: [
       { duration: "45 דק׳", minutes: 45, price: 300 },
       { duration: "60 דק׳", minutes: 60, price: 400 },
+    ],
+    accent: "gold",
+  },
+  {
+    name: "שחרור חסמים בעופרת",
+    description: "שיטה עתיקה לזיהוי ושחרור חסמים רגשיים ואנרגטיים. תהליך אינטואיטיבי של הקשבה פנימית וניקוי.",
+    benefits: ["זיהוי חסמים נסתרים", "שחרור מטענים רגשיים", "תחושת קלות והתחדשות", "בהירות ומיקוד"],
+    priceTiers: [
+      { duration: "45 דק׳", minutes: 45, price: 250 },
+    ],
+    accent: "sage",
+  },
+  {
+    name: "קריאה בקלפי טארוט",
+    description: "קריאה אינטואיטיבית בקלפי טארוט כמראה לנפש. כלי להבנה עמוקה של מצבים, אתגרים וכיוונים בחיים.",
+    benefits: ["מבט חדש על מצבים קיימים", "חיבור לאינטואיציה", "בהירות בקבלת החלטות", "הכוונה רוחנית"],
+    priceTiers: [
+      { duration: "30 דק׳", minutes: 30, price: 150 },
+      { duration: "60 דק׳", minutes: 60, price: 300 },
+    ],
+    accent: "gold",
+  },
+  {
+    name: "הנחיית מדיטציה",
+    description: "מדיטציה מודרכת המותאמת אישית לצרכים שלך. שילוב טכניקות נשימה, דמיון מודרך והרפיה עמוקה.",
+    benefits: ["הרגעת מערכת העצבים", "שיפור מיקוד וריכוז", "הפחתת חרדה ומתח", "חיבור פנימי עמוק"],
+    priceTiers: [
+      { duration: "30 דק׳", minutes: 30, price: 150 },
+      { duration: "60 דק׳", minutes: 60, price: 300 },
+    ],
+    accent: "sage",
+  },
+  // === מומחיות קלינית ===
+  {
+    name: "ליווי רפואי מקצועי",
+    priceLocked: true,
+    description: "ייעוץ מבוסס ידע קליני רחב של אחות מומחית עם שנים של ניסיון במערכות בריאות מובילות.",
+    benefits: ["הערכה מקצועית מקיפה", "תוכנית טיפול מותאמת אישית", "ליווי צמוד לאורך הדרך", "חיבור בין רפואה ורוח"],
+    priceTiers: [
+      { duration: "45 דק׳", minutes: 45, price: 350 },
+      { duration: "60 דק׳", minutes: 60, price: 450 },
+      { duration: "90 דק׳", minutes: 90, price: 600 },
+    ],
+    accent: "gold",
+  },
+  {
+    name: "Longevity Consulting",
+    priceLocked: true,
+    description: "ייעוץ לבריאות ארוכת טווח והזדקנות מיטבית (Optimal Aging). תוכנית אישית לחיים ארוכים ובריאים.",
+    benefits: ["תוכנית בריאות ארוכת טווח", "מניעת מחלות הזדקנות", "שיפור איכות החיים", "ייעוץ תזונתי ואורח חיים"],
+    priceTiers: [
+      { duration: "45 דק׳", minutes: 45, price: 350 },
+      { duration: "60 דק׳", minutes: 60, price: 450 },
+      { duration: "90 דק׳", minutes: 90, price: 600 },
+    ],
+    accent: "sage",
+  },
+];
+
+const TreatmentMenu = () => {
+  const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
+
+  const categories = [
+    { label: "סאונד הילינג – טיפול תדרים דרך 5 חושים", range: [0, 2] },
+    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [2, 9] },
+    { label: "ליווי תודעתי ורוחני", range: [9, 13] },
+    { label: "מומחיות קלינית ו-Longevity", range: [13, 15] },
+  ];
 
   const handleOpenPresentation = (treatmentName: string) => {
     setSelectedPresentation(treatmentName);
