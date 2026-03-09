@@ -34,8 +34,7 @@ const CertificatesSection = () => {
 
   return (
     <section id="certificates" className="relative py-20 bg-accent/30" dir="rtl">
-      <FloatingDragonfly className="top-10 left-6" size="md" opacity={0.15} delay={0.5} rotate={-10} floatDuration={10} />
-      <FloatingDragonfly className="bottom-10 right-8" size="sm" opacity={0.12} delay={1.5} rotate={20} floatDuration={12} />
+      <FloatingDragonfly className="bottom-10 left-1/2 -translate-x-1/2" size="md" opacity={0.15} delay={0.5} rotate={-10} floatDuration={10} />
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
           className="text-center"
