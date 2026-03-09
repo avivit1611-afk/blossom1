@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
 import profileImg from "@/assets/avivit-profile.jpg";
-import logo from "@/assets/logo.jpg";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
 
 const HeroSection = () => {
@@ -48,7 +47,7 @@ const HeroSection = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            <img src={logo} alt="אביבית פדלון - רפואה אינטגרטיבית" className="w-24 h-24 mx-auto lg:mx-0 lg:mr-0 mb-4 rounded-lg shadow-md object-contain bg-cream" />
+            
             <p className="text-lg md:text-xl text-secondary font-semibold mb-2">
               הילינג ספא אינטגרטיבי חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
             </p>
