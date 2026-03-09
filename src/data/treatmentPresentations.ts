@@ -10,6 +10,7 @@ import headSpaImg3 from "@/assets/head-spa-infographic-3.png";
 import headSpaImg4 from "@/assets/head-spa-infographic-4.png";
 import geriatricImg from "@/assets/geriatric-infographic.jpeg";
 import sculptorMassageImg from "@/assets/sculptor-massage-infographic.jpeg";
+import cuppingImg from "@/assets/cupping-infographic.jpeg";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
@@ -204,6 +205,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       {
         type: "image",
         src: sculptorMassageImg,
+      },
+    ],
+  },
+  "כוסות רוח וטייפינג": {
+    id: "cupping",
+    name: "טיפול בכוסות רוח: אנרגיה של ריפוי עתיק",
+    slides: [
+      {
+        type: "image",
+        src: cuppingImg,
       },
     ],
   },
