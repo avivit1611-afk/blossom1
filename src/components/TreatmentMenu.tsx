@@ -273,7 +273,7 @@ const TreatmentCard = ({
                   </ul>
                 </div>
               )}
-              <div>
+              {treatment.priceTiers.length > 0 && <div>
                 <h5 className="text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
                   <Clock className="w-4 h-4 text-primary" />
                   {treatment.priceLocked ? "משך הטיפול" : "משך ומחיר"}
@@ -294,7 +294,8 @@ const TreatmentCard = ({
                 {treatment.priceLocked && (
                   <p className="text-xs text-muted-foreground mt-2">* המחיר נקבע בהתאם לתוכנית הטיפול האישית</p>
                 )}
-              </div>
+              </div>}
+
             </div>
           </motion.div>
         )}
