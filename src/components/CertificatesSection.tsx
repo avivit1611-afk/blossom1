@@ -84,13 +84,13 @@ const CertificatesSection = () => {
                 {certificates.map((cert, i) => (
                   <motion.div
                     key={i}
-                    className={`group cursor-pointer rounded-xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-lg transition-shadow ${cert.landscape ? 'col-span-2' : ''}`}
+                    className="group cursor-pointer rounded-xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-lg transition-shadow"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: i * 0.05 }}
                     onClick={() => setSelectedCert(cert.src)}
                   >
-                    <div className={`${cert.landscape ? 'aspect-[4/3]' : 'aspect-[3/4]'} overflow-hidden`}>
+                    <div className="aspect-[3/4] overflow-hidden">
                       <img
                         src={cert.src}
                         alt={cert.title}
