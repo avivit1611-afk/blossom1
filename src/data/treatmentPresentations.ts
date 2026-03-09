@@ -273,6 +273,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "NLP ואימון אינטגרטיבי": {
+    id: "nlp",
+    name: "NLP ואימון אינטגרטיבי - התיישרות עם הזרימה",
+    slides: [
+      {
+        type: "image",
+        src: nlpImg,
+      },
+    ],
+  },
 };
 
 // Helper function to check if a treatment has a presentation
