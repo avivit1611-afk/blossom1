@@ -13,7 +13,7 @@ const Index = () => {
       {/* Floating dragonflies throughout the page */}
       <div className="absolute top-[120vh] left-8 z-10">
         <FloatingDragonfly className="relative" size="md" opacity={0.2} delay={1} rotate={-15} floatDuration={10} />
-        <svg viewBox="0 0 200 100" className="w-48 md:w-72 mx-auto -mt-4" dir="rtl">
+        <svg viewBox="0 0 200 100" className="w-48 md:w-72 mx-auto -mt-4">
           <defs>
             <path id="curve" d="M 20,10 Q 100,80 180,10" fill="none" />
           </defs>
