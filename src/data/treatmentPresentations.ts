@@ -208,6 +208,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "כוסות רוח וטייפינג": {
+    id: "cupping",
+    name: "טיפול בכוסות רוח: אנרגיה של ריפוי עתיק",
+    slides: [
+      {
+        type: "image",
+        src: cuppingImg,
+      },
+    ],
+  },
 };
 
 // Helper function to check if a treatment has a presentation
