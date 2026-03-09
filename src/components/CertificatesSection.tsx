@@ -33,7 +33,7 @@ const CertificatesSection = () => {
   const [selectedCert, setSelectedCert] = useState<string | null>(null);
 
   return (
-    <section id="certificates" className="relative py-20 bg-accent/30" dir="rtl">
+    <section id="certificates" className="relative py-14 bg-accent/30" dir="rtl">
       <FloatingDragonfly className="bottom-10 left-1/2 -translate-x-1/2" size="md" opacity={0.15} delay={0.5} rotate={-10} floatDuration={10} />
       <div className="max-w-6xl mx-auto px-6">
         <motion.div

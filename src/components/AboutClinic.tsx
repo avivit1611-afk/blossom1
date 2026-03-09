@@ -21,7 +21,7 @@ const highlights = [
 
 const AboutClinic = () => {
   return (
-    <section id="about-clinic" className="py-20 md:py-28 bg-card" dir="rtl">
+    <section id="about-clinic" className="py-14 md:py-20 bg-card" dir="rtl">
       <div className="max-w-4xl mx-auto px-6">
         <motion.div
           className="text-center"
