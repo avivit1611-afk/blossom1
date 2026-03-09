@@ -1,5 +1,7 @@
 import { TreatmentPresentation } from "@/components/TreatmentDetailModal";
 import leadHealingImg from "@/assets/lead-healing-infographic.jpeg";
+import inversionTableImg from "@/assets/inversion-table-infographic.jpeg";
+import singingBowlsImg from "@/assets/singing-bowls-infographic.jpeg";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
@@ -91,6 +93,26 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
 • מתח ולחץ מתמשכים
 • חיזוק המערכת החיסונית
 • שיפור מראה העור`,
+      },
+    ],
+  },
+  "טיפול מיטת היפוך (Inversion Table)": {
+    id: "inversion-table",
+    name: "טיפול במיטת היפוך - המדריך המקצועי להפחתת עומסים",
+    slides: [
+      {
+        type: "image",
+        src: inversionTableImg,
+      },
+    ],
+  },
+  "טיפול בקערות טיבטיות וקולנים": {
+    id: "singing-bowls",
+    name: "ריפוי בצלילים - הכוח המדעי של קערות טיבטיות",
+    slides: [
+      {
+        type: "image",
+        src: singingBowlsImg,
       },
     ],
   },
