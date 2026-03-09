@@ -574,9 +574,6 @@ const TreatmentMenu = () => {
               </div>
             </motion.div>
           </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
       </div>
     </section>
