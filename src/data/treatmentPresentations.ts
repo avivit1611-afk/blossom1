@@ -13,6 +13,9 @@ import sculptorMassageImg from "@/assets/sculptor-massage-infographic.jpeg";
 import cuppingImg from "@/assets/cupping-infographic.jpeg";
 import longevityImg from "@/assets/longevity-infographic.jpeg";
 import aromatouchImg from "@/assets/aromatouch-infographic.jpeg";
+import herbalBallImg1 from "@/assets/herbal-ball-infographic-1.png";
+import herbalBallImg2 from "@/assets/herbal-ball-infographic-2.png";
+import herbalBallImg3 from "@/assets/herbal-ball-infographic-3.png";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
