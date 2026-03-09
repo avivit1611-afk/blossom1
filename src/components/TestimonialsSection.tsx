@@ -2,6 +2,7 @@ import { Quote, FileText, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import testimonialLetter from "@/assets/testimonial-letter.jpeg";
+import FloatingDragonfly from "@/components/FloatingDragonfly";
 
 const testimonials = [
   {
