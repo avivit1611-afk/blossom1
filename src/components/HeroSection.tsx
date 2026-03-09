@@ -18,18 +18,18 @@ const HeroSection = () => {
         src={dragonflyBg}
         alt=""
         aria-hidden="true"
-        className="absolute top-10 left-10 w-64 h-64 md:w-96 md:h-96 opacity-[0.08] pointer-events-none select-none"
+        className="absolute top-10 left-10 w-64 h-64 md:w-96 md:h-96 opacity-20 pointer-events-none select-none"
         initial={{ opacity: 0, rotate: -10 }}
-        animate={{ opacity: 0.08, rotate: 0 }}
+        animate={{ opacity: 0.2, rotate: 0 }}
         transition={{ duration: 2, ease: "easeOut" }}
       />
       <motion.img
         src={dragonflyBg}
         alt=""
         aria-hidden="true"
-        className="absolute bottom-20 right-10 w-48 h-48 md:w-72 md:h-72 opacity-[0.05] pointer-events-none select-none rotate-45"
+        className="absolute bottom-20 right-10 w-48 h-48 md:w-72 md:h-72 opacity-15 pointer-events-none select-none rotate-45"
         initial={{ opacity: 0, rotate: 35 }}
-        animate={{ opacity: 0.05, rotate: 45 }}
+        animate={{ opacity: 0.15, rotate: 45 }}
         transition={{ duration: 2.5, ease: "easeOut", delay: 0.5 }}
       />
 
