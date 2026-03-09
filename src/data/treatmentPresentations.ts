@@ -112,6 +112,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "סאונד הילינג קבוצתי": {
+    id: "sound-healing",
+    name: "צליל: התדר שמעצב את המציאות",
+    slides: [
+      {
+        type: "image",
+        src: soundHealingImg,
+      },
+    ],
+  },
   "טיפול בקערות טיבטיות וקולנים": {
     id: "singing-bowls",
     name: "מדיטציית קערות טיבטיות: המדריך לרוגע עמוק ואיזון",
