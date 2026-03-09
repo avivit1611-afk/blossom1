@@ -295,6 +295,75 @@ const TreatmentCard = ({
   );
 };
 
+interface SeriesCardProps {
+  title: string;
+  desc: string;
+  count: string;
+  duration: string;
+  price: string;
+  oldPrice: string;
+  accent: "gold" | "sage";
+  delay: number;
+}
+
+const SeriesCard = ({ title, desc, count, duration, price, oldPrice, accent, delay }: SeriesCardProps) => {
+  const [showPrice, setShowPrice] = useState(false);
+  const borderClass = accent === "gold" ? "border-gold/40" : "border-sage/40";
+  const gradientClass = accent === "gold" ? "from-gold-light/50" : "from-sage-light/50";
+  const badgeBg = accent === "gold" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground";
+  const priceBorder = accent === "gold" ? "border-gold/20" : "border-sage/20";
+
+  return (
+    <motion.div
+      className={`rounded-2xl border-2 ${borderClass} bg-gradient-to-br ${gradientClass} to-background p-6 relative overflow-hidden`}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay }}
+    >
+      <div className={`absolute top-3 left-3 ${badgeBg} text-xs font-bold px-3 py-1 rounded-full`}>
+        חיסכון!
+      </div>
+      <h4 className="text-xl font-bold text-foreground mb-2">{title}</h4>
+      <p className="text-muted-foreground text-sm mb-4">{desc}</p>
+      <div className="space-y-2 mb-5">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <span className="text-primary">✦</span>
+          {count}
+        </div>
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Clock className="w-4 h-4 text-primary" />
+          {duration}
+        </div>
+      </div>
+      
+      <AnimatePresence>
+        {showPrice ? (
+          <motion.div
+            className={`bg-background rounded-xl p-4 text-center border ${priceBorder}`}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
+            <div className="text-3xl font-bold text-foreground">{price}</div>
+            <div className="text-xs text-muted-foreground mt-1">{oldPrice}</div>
+          </motion.div>
+        ) : (
+          <button
+            onClick={() => setShowPrice(true)}
+            className="w-full py-3 rounded-xl border border-primary/30 text-primary font-semibold text-sm hover:bg-primary/5 transition-colors flex items-center justify-center gap-2"
+          >
+            <Eye className="w-4 h-4" />
+            לחצו לצפייה במחיר
+          </button>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
+
 const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
 
