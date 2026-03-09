@@ -140,7 +140,7 @@ const TestimonialsSection = () => {
         </AnimatePresence>
         <div className="mt-10 text-center">
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            בקליניקה שלי, אנחנו לומדים מהשפירית: להסתכל על החיים ב-360 מעלות, להשתנות באומץ ולשמור על החיוניות בכל גיל.
+            בואו נלמד מהשפירית להשתנות באומץ ולשמור על החיוניות בכל גיל.
           </p>
         </div>
       </div>
