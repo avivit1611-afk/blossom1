@@ -345,29 +345,45 @@ const TreatmentMenu = () => {
         </motion.div>
 
         {categories.map((cat, catIdx) => (
-          <div key={cat.label} className="mb-12">
-            <motion.h3
-              className="text-xl md:text-2xl font-bold text-foreground mb-5 flex items-center gap-3"
+          <div key={cat.label} className="mb-8">
+            <motion.button
+              className="w-full text-xl md:text-2xl font-bold text-foreground flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity py-3"
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
+              onClick={() => toggleCategory(catIdx)}
             >
               <span className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold text-primary">
                 {catIdx + 1}
               </span>
               {cat.label}
-            </motion.h3>
-            <div className="grid gap-4">
-              {treatments.slice(cat.range[0], cat.range[1]).map((treatment, i) => (
-                <TreatmentCard
-                  key={treatment.name}
-                  treatment={treatment}
-                  index={i}
-                  onOpenPresentation={handleOpenPresentation}
-                />
-              ))}
-            </div>
+              {openCategories[catIdx] ? (
+                <ChevronUp className="w-5 h-5 text-muted-foreground mr-auto" />
+              ) : (
+                <ChevronDown className="w-5 h-5 text-muted-foreground mr-auto" />
+              )}
+            </motion.button>
+            <AnimatePresence>
+              {openCategories[catIdx] && (
+                <motion.div
+                  className="grid gap-4 mt-4"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {treatments.slice(cat.range[0], cat.range[1]).map((treatment, i) => (
+                    <TreatmentCard
+                      key={treatment.name}
+                      treatment={treatment}
+                      index={i}
+                      onOpenPresentation={handleOpenPresentation}
+                    />
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         ))}
 
