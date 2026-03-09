@@ -460,7 +460,7 @@ const TreatmentMenu = () => {
         ))}
 
         {/* Treatment Series */}
-        <div className="mb-12">
+        <div id="treatment-series" className="mb-12">
           <motion.h3
             className="text-xl md:text-2xl font-bold text-foreground mb-5 flex items-center gap-3"
             initial={{ opacity: 0, x: 20 }}
