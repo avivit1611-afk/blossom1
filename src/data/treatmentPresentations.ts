@@ -96,6 +96,26 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "טיפול מיטת היפוך (Inversion Table)": {
+    id: "inversion-table",
+    name: "טיפול במיטת היפוך - המדריך המקצועי להפחתת עומסים",
+    slides: [
+      {
+        type: "image",
+        src: inversionTableImg,
+      },
+    ],
+  },
+  "טיפול בקערות טיבטיות וקולנים": {
+    id: "singing-bowls",
+    name: "ריפוי בצלילים - הכוח המדעי של קערות טיבטיות",
+    slides: [
+      {
+        type: "image",
+        src: singingBowlsImg,
+      },
+    ],
+  },
   "ליווי רפואי מקצועי": {
     id: "geriatric",
     name: "ליווי בגיל השלישי - הערכה גריאטרית אינטגרטיבית",
