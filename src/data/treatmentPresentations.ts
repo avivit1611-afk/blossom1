@@ -10,6 +10,7 @@ import headSpaImg3 from "@/assets/head-spa-infographic-3.png";
 import headSpaImg4 from "@/assets/head-spa-infographic-4.png";
 import geriatricImg from "@/assets/geriatric-infographic.jpeg";
 import sculptorMassageImg from "@/assets/sculptor-massage-infographic.jpeg";
+import cuppingImg from "@/assets/cupping-infographic.jpeg";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
