@@ -243,6 +243,25 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  },
+  "טיפולים משלימים": {
+    id: "herbal-ball",
+    name: "טיפול ב-Herbal Ball - מדריך מקצועי",
+    slides: [
+      {
+        type: "image",
+        src: herbalBallImg1,
+      },
+      {
+        type: "image",
+        src: herbalBallImg2,
+      },
+      {
+        type: "image",
+        src: herbalBallImg3,
+      },
+    ],
+  },
 };
 
 // Helper function to check if a treatment has a presentation
