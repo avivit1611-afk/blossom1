@@ -314,7 +314,7 @@ const TreatmentMenu = () => {
   };
 
   return (
-    <section id="treatments" className="py-20 md:py-28 bg-background" dir="rtl">
+    <section id="treatments" className="py-14 md:py-20 bg-background" dir="rtl">
       {/* Treatment Detail Modal */}
       <TreatmentDetailModal
         isOpen={!!selectedPresentation}

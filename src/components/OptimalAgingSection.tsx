@@ -3,7 +3,7 @@ import { Clock, Leaf } from "lucide-react";
 
 const OptimalAgingSection = () => {
   return (
-    <section className="py-20 md:py-28 bg-background" dir="rtl">
+    <section className="py-14 md:py-20 bg-background" dir="rtl">
       <div className="max-w-4xl mx-auto px-6">
         <motion.div
           className="text-center"
