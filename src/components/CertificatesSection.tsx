@@ -17,17 +17,17 @@ import cert10 from "@/assets/certificates/cert-10.jpg";
 import cert11 from "@/assets/certificates/cert-11.jpg";
 
 const certificates = [
-  { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה", landscape: false },
-  { src: cert1, title: "התמחות באימון ובניהול לייזר בשיטת דרייב", landscape: false },
-  { src: cert2, title: "Laser Coaching and Management of Drive Method", landscape: false },
-  { src: cert3, title: 'מאמנת מוסמכת בשיטת "מאסטר-פיס"', landscape: false },
-  { src: cert4, title: "עיסוי לימפטי בשיטת בוייה - The Boja Technique", landscape: false },
-  { src: cert5, title: "ThetaHealing® Basic DNA Certification", landscape: false },
-  { src: cert6, title: "Face Master - Faceclub Diploma", landscape: false },
-  { src: cert7, title: "Sound Healing Therapy - Waves of Healing", landscape: false },
-  { src: cert8, title: 'שיחת הצלול - ריפוי טבעי, צליל ונשימה', landscape: false },
-  { src: cert10, title: "תעודת רישום - אחות מוסמכת בסיעוד", landscape: false },
-  { src: cert11, title: "סיום קורס רוקחות טבעית - קוסמטיקה טבעית מעשית", landscape: true },
+  { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
+  { src: cert1, title: "התמחות באימון ובניהול לייזר בשיטת דרייב" },
+  { src: cert2, title: "Laser Coaching and Management of Drive Method" },
+  { src: cert3, title: 'מאמנת מוסמכת בשיטת "מאסטר-פיס"' },
+  { src: cert4, title: "עיסוי לימפטי בשיטת בוייה - The Boja Technique" },
+  { src: cert5, title: "ThetaHealing® Basic DNA Certification" },
+  { src: cert6, title: "Face Master - Faceclub Diploma" },
+  { src: cert7, title: "Sound Healing Therapy - Waves of Healing" },
+  { src: cert8, title: 'שיחת הצלול - ריפוי טבעי, צליל ונשימה' },
+  { src: cert10, title: "תעודת רישום - אחות מוסמכת בסיעוד" },
+  { src: cert11, title: "סיום קורס רוקחות טבעית - קוסמטיקה טבעית מעשית" },
 ];
 
 const CertificatesSection = () => {
@@ -84,13 +84,13 @@ const CertificatesSection = () => {
                 {certificates.map((cert, i) => (
                   <motion.div
                     key={i}
-                    className={`group cursor-pointer rounded-xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-lg transition-shadow ${cert.landscape ? 'col-span-2' : ''}`}
+                    className="group cursor-pointer rounded-xl overflow-hidden border border-border bg-card shadow-sm hover:shadow-lg transition-shadow"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: i * 0.05 }}
                     onClick={() => setSelectedCert(cert.src)}
                   >
-                    <div className={`${cert.landscape ? 'aspect-[4/3]' : 'aspect-[3/4]'} overflow-hidden`}>
+                    <div className="aspect-[3/4] overflow-hidden">
                       <img
                         src={cert.src}
                         alt={cert.title}
