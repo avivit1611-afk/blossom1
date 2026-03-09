@@ -45,7 +45,7 @@ const AboutClinic = () => {
             והאימון האישי (Laser & Masterpiece Coaching).
           </p>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-6">
-            אני מביאה אליך <strong className="text-foreground">סטנדרט חדש של טיפול הוליסטי</strong>. 
+            אני מביאה אליך סטנדרט חדש של טיפול הוליסטי. 
             הקליניקה שלי היא הגשר בין העולם הקליני-אקדמי לבין עולמות הריפוי והתדרים. 
             כאן, הידע הרפואי שלי על הגוף המזדקן הופך לאומנות של ריפוי ושימור החיוניות.
           </p>
