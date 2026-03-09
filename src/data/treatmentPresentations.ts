@@ -12,6 +12,7 @@ import geriatricImg from "@/assets/geriatric-infographic.jpeg";
 import sculptorMassageImg from "@/assets/sculptor-massage-infographic.jpeg";
 import cuppingImg from "@/assets/cupping-infographic.jpeg";
 import longevityImg from "@/assets/longevity-infographic.jpeg";
+import aromatouchImg from "@/assets/aromatouch-infographic.jpeg";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
@@ -226,6 +227,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       {
         type: "image",
         src: longevityImg,
+      },
+    ],
+  },
+  "AromaTouch dōTERRA": {
+    id: "aromatouch",
+    name: "מגע, ריח ואיזון: הכוח של טכניקת AromaTouch",
+    slides: [
+      {
+        type: "image",
+        src: aromatouchImg,
       },
     ],
   },
