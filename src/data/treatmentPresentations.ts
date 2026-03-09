@@ -2,7 +2,7 @@ import { TreatmentPresentation } from "@/components/TreatmentDetailModal";
 import leadHealingImg from "@/assets/lead-healing-infographic.jpeg";
 import inversionTableImg from "@/assets/inversion-table-infographic.jpeg";
 import singingBowlsImg from "@/assets/singing-bowls-infographic.jpeg";
-import bojaImg from "@/assets/boja-infographic.png";
+import bojaImg from "@/assets/boja-infographic.jpeg";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
@@ -66,6 +66,10 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
     id: "bowen",
     name: "שיטת בויה - עיסוי לימפטי בהזרמה ידנית",
     slides: [
+      {
+        type: "image",
+        src: bojaImg,
+      },
       {
         type: "text",
         title: "מהי שיטת בויה?",
