@@ -31,6 +31,7 @@ const certificates = [
   { src: cert10, title: "תעודת רישום - אחות מוסמכת בסיעוד" },
   { src: cert11, title: "סיום קורס רוקחות טבעית - קוסמטיקה טבעית מעשית" },
   { src: cert12, title: "תעודת הוקרה והערכה - משרד הבריאות מנהל האחיות" },
+  { src: cert13, title: "AromaTouch Technique Online Course - doTERRA" },
 ];
 
 const CertificatesSection = () => {
