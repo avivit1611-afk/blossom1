@@ -39,8 +39,13 @@ const AboutClinic = () => {
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-4">
             שמי אביבית פדלון, אחות מומחית קלינית בגריאטריה, בעלת וותק של 30 שנה ומעלה בתחום. במשך שלושה עשורים ראיתי אלפי מטופלים. למדתי שרפואה מצוינת יודעת להציל חיים, אבל רפואה אינטגרטיבית יודעת להעניק איכות לחיים האלו.
           </p>
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-1">
+            בקליניקה שלי,
+          </p>
+          <p className="text-lg max-w-3xl mx-auto leading-relaxed mb-1">
+            <span className="text-[#006400] font-bold">״אביבית פדלון – רפואה אינטגרטיבית״</span>
+          </p>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-4">
-            בקליניקה שלי, <span className="text-[#006400] font-bold">״אביבית פדלון – רפואה אינטגרטיבית״</span>, 
             אני מחברת בין הידע הרפואי המעמיק שלי לבין עולמות הריפוי המשלימים 
             והאימון האישי (Laser & Masterpiece Coaching).
           </p>
