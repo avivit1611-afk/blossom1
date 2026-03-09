@@ -416,6 +416,7 @@ const TreatmentMenu = () => {
                 exit={{ opacity: 0, height: 0 }}
                 transition={{ duration: 0.3 }}
               >
+          <div className="grid md:grid-cols-2 gap-6 mt-4">
             {/* Series 1 - Contouring */}
             <motion.div
               className="rounded-2xl border-2 border-gold/40 bg-gradient-to-br from-gold-light/50 to-background p-6 relative overflow-hidden"
