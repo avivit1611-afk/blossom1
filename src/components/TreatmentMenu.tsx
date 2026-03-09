@@ -294,7 +294,8 @@ const TreatmentCard = ({
                 {treatment.priceLocked && (
                   <p className="text-xs text-muted-foreground mt-2">* המחיר נקבע בהתאם לתוכנית הטיפול האישית</p>
                 )}
-              </div>
+              </div>}
+
             </div>
           </motion.div>
         )}
