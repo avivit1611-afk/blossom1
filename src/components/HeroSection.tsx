@@ -32,6 +32,13 @@ const HeroSection = () => {
               <div className="absolute -inset-3 rounded-full border-2 border-primary/20 pointer-events-none" />
               <div className="absolute -inset-6 rounded-full border border-sage/10 pointer-events-none" />
             </div>
+            {/* Dragonfly below profile image */}
+            <FloatingDragonfly 
+              className="relative mx-auto -mt-4" 
+              size="sm" 
+              opacity={0.25} 
+              floatDuration={6}
+            />
           </motion.div>
 
           {/* Text Content */}
