@@ -297,6 +297,12 @@ const TreatmentCard = ({
 
 const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
+  const [openCategories, setOpenCategories] = useState<Record<number, boolean>>({});
+  const [seriesOpen, setSeriesOpen] = useState(false);
+
+  const toggleCategory = (idx: number) => {
+    setOpenCategories(prev => ({ ...prev, [idx]: !prev[idx] }));
+  };
 
   const categories = [
     { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [2, 9] },
@@ -339,48 +345,78 @@ const TreatmentMenu = () => {
         </motion.div>
 
         {categories.map((cat, catIdx) => (
-          <div key={cat.label} className="mb-12">
-            <motion.h3
-              className="text-xl md:text-2xl font-bold text-foreground mb-5 flex items-center gap-3"
+          <div key={cat.label} className="mb-8">
+            <motion.button
+              className="w-full text-xl md:text-2xl font-bold text-foreground flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity py-3"
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
+              onClick={() => toggleCategory(catIdx)}
             >
               <span className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold text-primary">
                 {catIdx + 1}
               </span>
               {cat.label}
-            </motion.h3>
-            <div className="grid gap-4">
-              {treatments.slice(cat.range[0], cat.range[1]).map((treatment, i) => (
-                <TreatmentCard
-                  key={treatment.name}
-                  treatment={treatment}
-                  index={i}
-                  onOpenPresentation={handleOpenPresentation}
-                />
-              ))}
-            </div>
+              {openCategories[catIdx] ? (
+                <ChevronUp className="w-5 h-5 text-muted-foreground mr-auto" />
+              ) : (
+                <ChevronDown className="w-5 h-5 text-muted-foreground mr-auto" />
+              )}
+            </motion.button>
+            <AnimatePresence>
+              {openCategories[catIdx] && (
+                <motion.div
+                  className="grid gap-4 mt-4"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  {treatments.slice(cat.range[0], cat.range[1]).map((treatment, i) => (
+                    <TreatmentCard
+                      key={treatment.name}
+                      treatment={treatment}
+                      index={i}
+                      onOpenPresentation={handleOpenPresentation}
+                    />
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         ))}
 
         {/* Treatment Series */}
-        <div className="mb-12">
-          <motion.h3
-            className="text-xl md:text-2xl font-bold text-foreground mb-5 flex items-center gap-3"
+        <div className="mb-8">
+          <motion.button
+            className="w-full text-xl md:text-2xl font-bold text-foreground flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity py-3"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
+            onClick={() => setSeriesOpen(!seriesOpen)}
           >
             <span className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold text-primary">
               ★
             </span>
             סדרות טיפולים
-          </motion.h3>
+            {seriesOpen ? (
+              <ChevronUp className="w-5 h-5 text-muted-foreground mr-auto" />
+            ) : (
+              <ChevronDown className="w-5 h-5 text-muted-foreground mr-auto" />
+            )}
+          </motion.button>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <AnimatePresence>
+            {seriesOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.3 }}
+              >
+          <div className="grid md:grid-cols-2 gap-6 mt-4">
             {/* Series 1 - Contouring */}
             <motion.div
               className="rounded-2xl border-2 border-gold/40 bg-gradient-to-br from-gold-light/50 to-background p-6 relative overflow-hidden"
@@ -574,6 +610,9 @@ const TreatmentMenu = () => {
               </div>
             </motion.div>
           </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </section>
