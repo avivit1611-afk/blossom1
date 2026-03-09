@@ -243,7 +243,6 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
-  },
   "טיפולים משלימים": {
     id: "herbal-ball",
     name: "טיפול ב-Herbal Ball - מדריך מקצועי",
