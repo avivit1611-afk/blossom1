@@ -106,6 +106,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "טיפול בקערות טיבטיות וקולנים": {
+    id: "singing-bowls",
+    name: "מדיטציית קערות טיבטיות: המדריך לרוגע עמוק ואיזון",
+    slides: [
+      {
+        type: "image",
+        src: singingBowlsImg,
+      },
+    ],
+  },
   "ליווי רפואי מקצועי": {
     id: "geriatric",
     name: "ליווי בגיל השלישי - הערכה גריאטרית אינטגרטיבית",
