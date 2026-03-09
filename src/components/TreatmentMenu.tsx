@@ -113,9 +113,7 @@ const treatments: Treatment[] = [
     name: "טיפול מיטת היפוך (Inversion Table)",
     description: "טיפול באמצעות מיטת היפוך לשחרור לחץ על עמוד השדרה ושיפור זרימת הדם. למועמדים מתאימים בלבד באישור רפואי.",
     benefits: ["שחרור לחץ על עמוד השדרה", "שיפור זרימת הדם", "הקלה בכאבי גב", "מתיחה טבעית של הגוף"],
-    priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 150 },
-    ],
+    priceTiers: [],
     accent: "sage",
     priceLocked: true,
   },
