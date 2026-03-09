@@ -29,6 +29,7 @@ const certificates = [
   { src: cert8, title: 'שיחת הצלול - ריפוי טבעי, צליל ונשימה' },
   { src: cert10, title: "תעודת רישום - אחות מוסמכת בסיעוד" },
   { src: cert11, title: "סיום קורס רוקחות טבעית - קוסמטיקה טבעית מעשית" },
+  { src: cert12, title: "תעודת הוקרה והערכה - משרד הבריאות מנהל האחיות" },
 ];
 
 const CertificatesSection = () => {
