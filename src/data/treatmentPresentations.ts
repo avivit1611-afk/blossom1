@@ -148,6 +148,14 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
         type: "image",
         src: headSpaImg2,
       },
+      {
+        type: "image",
+        src: headSpaImg3,
+      },
+      {
+        type: "image",
+        src: headSpaImg4,
+      },
     ],
   },
   "ליווי רפואי מקצועי": {
