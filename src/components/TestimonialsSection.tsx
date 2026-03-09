@@ -62,7 +62,9 @@ const TestimonialsSection = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <section id="testimonials" className="py-20 bg-accent/30" dir="rtl">
+    <section id="testimonials" className="relative py-20 bg-accent/30" dir="rtl">
+      <FloatingDragonfly className="top-10 right-6" size="md" opacity={0.15} delay={1} rotate={15} floatDuration={11} />
+      <FloatingDragonfly className="bottom-16 left-10" size="sm" opacity={0.12} delay={2} rotate={-20} floatDuration={9} />
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
