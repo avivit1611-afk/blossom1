@@ -76,17 +76,9 @@ const HeroSection = () => {
             <p className="text-lg md:text-xl font-bold text-secondary max-w-xl leading-relaxed mb-4">
               בין אם אתן בנות 20+ שמחפשות פסק זמן מהסטרס, או בנות 90+ שרוצות לשמור על חיוניות – תנו לגוף מתנה בטיפול מותאם אישית לצרכים שלכן.
             </p>
-            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-8">
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed">
               היום, כשאנחנו מדברים על Longevity (אריכות ימים), אנחנו מבינים שהערכת Healthspan, "תוחלת הבריאות", על איך להישאר חיוניים, חדים, בריאים ומשמעותיים בכל גיל. המדע המודרני מוכיח שמה שקורה בנפש שלנו, בנשימה שלנו ובתדרים שאנחנו סופגים, משנה באופן ישיר את ביטוי הגנים שלנו ומוריד דלקת בגוף.
             </p>
-            <motion.a
-              href="#treatments"
-              className="inline-block bg-primary text-primary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-primary/90 transition-colors shadow-lg"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              גלו את מעטפת הטיפולים
-            </motion.a>
           </motion.div>
         </div>
 
