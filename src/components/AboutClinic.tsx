@@ -97,6 +97,18 @@ const AboutClinic = () => {
               </motion.div>
             ))}
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="mt-10 bg-secondary/15 border border-secondary/30 rounded-2xl p-8 text-center"
+          >
+            <p className="text-lg text-foreground max-w-3xl mx-auto leading-relaxed">
+              בקליניקה שלי, אנחנו לומדים מהשפירית: להסתכל על החיים ב-360 מעלות, להשתנות באומץ ולשמור על החיוניות בכל גיל.
+            </p>
+          </motion.div>
         </motion.div>
       </div>
     </section>
