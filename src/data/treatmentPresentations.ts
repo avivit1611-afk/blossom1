@@ -1,4 +1,5 @@
 import { TreatmentPresentation } from "@/components/TreatmentDetailModal";
+import nlpImg from "@/assets/nlp-infographic.jpeg";
 import leadHealingImg from "@/assets/lead-healing-infographic.jpeg";
 import inversionTableImg from "@/assets/inversion-table-infographic.jpeg";
 import singingBowlsImg from "@/assets/singing-bowls-infographic.jpeg";
@@ -269,6 +270,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       {
         type: "image",
         src: extremitiesMassageImg,
+      },
+    ],
+  },
+  "NLP ואימון אינטגרטיבי": {
+    id: "nlp",
+    name: "NLP ואימון אינטגרטיבי - התיישרות עם הזרימה",
+    slides: [
+      {
+        type: "image",
+        src: nlpImg,
       },
     ],
   },
