@@ -164,6 +164,10 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
     name: "ליווי בגיל השלישי - הערכה גריאטרית אינטגרטיבית",
     slides: [
       {
+        type: "image",
+        src: geriatricImg,
+      },
+      {
         type: "text",
         title: "ליווי מקצועי בגיל השלישי",
         content: `כאחות מוסמכת עם ניסיון רב בגריאטריה, אני מציעה מודל טיפולי אינטגרטיבי ייחודי.
