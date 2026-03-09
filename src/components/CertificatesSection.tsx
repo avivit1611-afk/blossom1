@@ -15,6 +15,7 @@ import cert8 from "@/assets/certificates/cert-8.jpg";
 import cert9 from "@/assets/certificates/cert-9.jpg";
 import cert10 from "@/assets/certificates/cert-10.jpg";
 import cert11 from "@/assets/certificates/cert-11.jpg";
+import cert12 from "@/assets/certificates/cert-12.jpg";
 
 const certificates = [
   { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
@@ -28,6 +29,7 @@ const certificates = [
   { src: cert8, title: 'שיחת הצלול - ריפוי טבעי, צליל ונשימה' },
   { src: cert10, title: "תעודת רישום - אחות מוסמכת בסיעוד" },
   { src: cert11, title: "סיום קורס רוקחות טבעית - קוסמטיקה טבעית מעשית" },
+  { src: cert12, title: "תעודת הוקרה והערכה - משרד הבריאות מנהל האחיות" },
 ];
 
 const CertificatesSection = () => {
