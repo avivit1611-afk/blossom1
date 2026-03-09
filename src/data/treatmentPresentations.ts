@@ -6,6 +6,8 @@ import bojaImg from "@/assets/boja-infographic.jpeg";
 import soundHealingImg from "@/assets/sound-healing-infographic.jpeg";
 import headSpaImg1 from "@/assets/head-spa-infographic-1.png";
 import headSpaImg2 from "@/assets/head-spa-infographic-2.png";
+import headSpaImg3 from "@/assets/head-spa-infographic-3.png";
+import headSpaImg4 from "@/assets/head-spa-infographic-4.png";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
