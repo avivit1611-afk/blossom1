@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import profileImg from "@/assets/avivit-profile.jpg";
-import logo from "@/assets/logo.jpg";
+import FloatingDragonfly from "@/components/FloatingDragonfly";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
 
 const HeroSection = () => {
