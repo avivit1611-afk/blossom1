@@ -295,6 +295,75 @@ const TreatmentCard = ({
   );
 };
 
+interface SeriesCardProps {
+  title: string;
+  desc: string;
+  count: string;
+  duration: string;
+  price: string;
+  oldPrice: string;
+  accent: "gold" | "sage";
+  delay: number;
+}
+
+const SeriesCard = ({ title, desc, count, duration, price, oldPrice, accent, delay }: SeriesCardProps) => {
+  const [showPrice, setShowPrice] = useState(false);
+  const borderClass = accent === "gold" ? "border-gold/40" : "border-sage/40";
+  const gradientClass = accent === "gold" ? "from-gold-light/50" : "from-sage-light/50";
+  const badgeBg = accent === "gold" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground";
+  const priceBorder = accent === "gold" ? "border-gold/20" : "border-sage/20";
+
+  return (
+    <motion.div
+      className={`rounded-2xl border-2 ${borderClass} bg-gradient-to-br ${gradientClass} to-background p-6 relative overflow-hidden`}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay }}
+    >
+      <div className={`absolute top-3 left-3 ${badgeBg} text-xs font-bold px-3 py-1 rounded-full`}>
+        חיסכון!
+      </div>
+      <h4 className="text-xl font-bold text-foreground mb-2">{title}</h4>
+      <p className="text-muted-foreground text-sm mb-4">{desc}</p>
+      <div className="space-y-2 mb-5">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <span className="text-primary">✦</span>
+          {count}
+        </div>
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Clock className="w-4 h-4 text-primary" />
+          {duration}
+        </div>
+      </div>
+      
+      <AnimatePresence>
+        {showPrice ? (
+          <motion.div
+            className={`bg-background rounded-xl p-4 text-center border ${priceBorder}`}
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.3 }}
+          >
+            <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
+            <div className="text-3xl font-bold text-foreground">{price}</div>
+            <div className="text-xs text-muted-foreground mt-1">{oldPrice}</div>
+          </motion.div>
+        ) : (
+          <button
+            onClick={() => setShowPrice(true)}
+            className="w-full py-3 rounded-xl border border-primary/30 text-primary font-semibold text-sm hover:bg-primary/5 transition-colors flex items-center justify-center gap-2"
+          >
+            <Eye className="w-4 h-4" />
+            לחצו לצפייה במחיר
+          </button>
+        )}
+      </AnimatePresence>
+    </motion.div>
+  );
+};
+
 const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
 
@@ -381,198 +450,16 @@ const TreatmentMenu = () => {
           </motion.h3>
 
           <div className="grid md:grid-cols-2 gap-6">
-            {/* Series 1 - Contouring */}
-            <motion.div
-              className="rounded-2xl border-2 border-gold/40 bg-gradient-to-br from-gold-light/50 to-background p-6 relative overflow-hidden"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full">
-                חיסכון!
-              </div>
-              <h4 className="text-xl font-bold text-foreground mb-2">סדרת טיפולי גוף</h4>
-              <p className="text-muted-foreground text-sm mb-4">
-                עיסוי לימפטי / טיפול ארומטאצ׳ – סדרה של 6 טיפולים
-              </p>
-              <div className="space-y-2 mb-5">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span className="text-primary">✦</span>
-                  6 טיפולים
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Clock className="w-4 h-4 text-primary" />
-                  60 דקות לטיפול
-                </div>
-              </div>
-              <div className="bg-background rounded-xl p-4 text-center border border-gold/20">
-                <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
-                <div className="text-3xl font-bold text-foreground">₪1,800</div>
-                <div className="text-xs text-muted-foreground mt-1">במקום ₪2,100</div>
-              </div>
-            </motion.div>
-
-            {/* Series 2 - Firming */}
-            <motion.div
-              className="rounded-2xl border-2 border-sage/40 bg-gradient-to-br from-sage-light/50 to-background p-6 relative overflow-hidden"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <div className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-xs font-bold px-3 py-1 rounded-full">
-                חיסכון!
-              </div>
-              <h4 className="text-xl font-bold text-foreground mb-2">סדרת סאונד הילינג</h4>
-              <p className="text-muted-foreground text-sm mb-4">
-                סדרה של 6 טיפולי סאונד הילינג לאיזון עמוק ושחרור מתחים
-              </p>
-              <div className="space-y-2 mb-5">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span className="text-primary">✦</span>
-                  6 טיפולים
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Clock className="w-4 h-4 text-primary" />
-                  60 דקות לטיפול
-                </div>
-              </div>
-              <div className="bg-background rounded-xl p-4 text-center border border-sage/20">
-                <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
-                <div className="text-3xl font-bold text-foreground">₪2,000</div>
-                <div className="text-xs text-muted-foreground mt-1">במקום ₪2,700</div>
-              </div>
-            </motion.div>
-
-
-            {/* Series 3 - Japanese Head Spa */}
-            <motion.div
-              className="rounded-2xl border-2 border-gold/40 bg-gradient-to-br from-gold-light/50 to-background p-6 relative overflow-hidden"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-            >
-              <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full">
-                חיסכון!
-              </div>
-              <h4 className="text-xl font-bold text-foreground mb-2">סדרת ספא ראש יפני</h4>
-              <p className="text-muted-foreground text-sm mb-4">
-                סדרה של 4 טיפולי ספא ראש יפני לשחרור מתחים עמוק
-              </p>
-              <div className="space-y-2 mb-5">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span className="text-primary">✦</span>
-                  4 טיפולים
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Clock className="w-4 h-4 text-primary" />
-                  45 דקות לטיפול
-                </div>
-              </div>
-              <div className="bg-background rounded-xl p-4 text-center border border-gold/20">
-                <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
-                <div className="text-3xl font-bold text-foreground">₪1,200</div>
-                <div className="text-xs text-muted-foreground mt-1">במקום ₪1,400</div>
-              </div>
-            </motion.div>
-
-            {/* Series 4 - Sculptural Massage */}
-            <motion.div
-              className="rounded-2xl border-2 border-sage/40 bg-gradient-to-br from-sage-light/50 to-background p-6 relative overflow-hidden"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-            >
-              <div className="absolute top-3 left-3 bg-secondary text-secondary-foreground text-xs font-bold px-3 py-1 rounded-full">
-                חיסכון!
-              </div>
-              <h4 className="text-xl font-bold text-foreground mb-2">סדרת Sculptural Massage</h4>
-              <p className="text-muted-foreground text-sm mb-4">
-                סדרה של 4 טיפולי פיסול פנים לחיזוק ומיצוק
-              </p>
-              <div className="space-y-2 mb-5">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span className="text-primary">✦</span>
-                  4 טיפולים
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Clock className="w-4 h-4 text-primary" />
-                  45 דקות לטיפול
-                </div>
-              </div>
-              <div className="bg-background rounded-xl p-4 text-center border border-sage/20">
-                <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
-                <div className="text-3xl font-bold text-foreground">₪1,200</div>
-                <div className="text-xs text-muted-foreground mt-1">במקום ₪1,400</div>
-              </div>
-            </motion.div>
-
-            {/* Series 5 - עיסוי קצוות */}
-            <motion.div
-              className="rounded-2xl border-2 border-gold/40 bg-gradient-to-br from-gold-light/50 to-background p-6 relative overflow-hidden"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.4 }}
-            >
-              <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full">
-                חיסכון!
-              </div>
-              <h4 className="text-xl font-bold text-foreground mb-2">סדרת עיסוי קצוות</h4>
-              <p className="text-muted-foreground text-sm mb-4">
-                סדרה של 4 טיפולי עיסוי קצוות לשחרור מתחים עמוק
-              </p>
-              <div className="space-y-2 mb-5">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span className="text-primary">✦</span>
-                  4 טיפולים
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Clock className="w-4 h-4 text-primary" />
-                  45 דקות לטיפול
-                </div>
-              </div>
-              <div className="bg-background rounded-xl p-4 text-center border border-gold/20">
-                <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
-                <div className="text-3xl font-bold text-foreground">₪1,200</div>
-                <div className="text-xs text-muted-foreground mt-1">במקום ₪1,400</div>
-              </div>
-            </motion.div>
-
-            {/* Series 6 - AromaTouch */}
-            <motion.div
-              className="rounded-2xl border-2 border-gold/40 bg-gradient-to-br from-gold-light/50 to-background p-6 relative overflow-hidden"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-            >
-              <div className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full">
-                חיסכון!
-              </div>
-              <h4 className="text-xl font-bold text-foreground mb-2">סדרת AromaTouch</h4>
-              <p className="text-muted-foreground text-sm mb-4">
-                סדרה של 6 טיפולי ארומטאצ׳ לאיזון הגוף והנפש
-              </p>
-              <div className="space-y-2 mb-5">
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <span className="text-primary">✦</span>
-                  6 טיפולים
-                </div>
-                <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                  <Clock className="w-4 h-4 text-primary" />
-                  60 דקות לטיפול
-                </div>
-              </div>
-              <div className="bg-background rounded-xl p-4 text-center border border-gold/20">
-                <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
-                <div className="text-3xl font-bold text-foreground">₪1,800</div>
-                <div className="text-xs text-muted-foreground mt-1">במקום ₪2,100</div>
-              </div>
-            </motion.div>
+            {[
+              { title: "סדרת טיפולי גוף", desc: "עיסוי לימפטי / טיפול ארומטאצ׳ – סדרה של 6 טיפולים", count: "6 טיפולים", duration: "60 דקות לטיפול", price: "₪1,800", oldPrice: "במקום ₪2,100", accent: "gold" as const, delay: 0 },
+              { title: "סדרת סאונד הילינג", desc: "סדרה של 6 טיפולי סאונד הילינג לאיזון עמוק ושחרור מתחים", count: "6 טיפולים", duration: "60 דקות לטיפול", price: "₪2,000", oldPrice: "במקום ₪2,700", accent: "sage" as const, delay: 0.1 },
+              { title: "סדרת ספא ראש יפני", desc: "סדרה של 4 טיפולי ספא ראש יפני לשחרור מתחים עמוק", count: "4 טיפולים", duration: "45 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "gold" as const, delay: 0.2 },
+              { title: "סדרת Sculptural Massage", desc: "סדרה של 4 טיפולי פיסול פנים לחיזוק ומיצוק", count: "4 טיפולים", duration: "45 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "sage" as const, delay: 0.3 },
+              { title: "סדרת עיסוי קצוות", desc: "סדרה של 4 טיפולי עיסוי קצוות לשחרור מתחים עמוק", count: "4 טיפולים", duration: "45 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "gold" as const, delay: 0.4 },
+              { title: "סדרת AromaTouch", desc: "סדרה של 6 טיפולי ארומטאצ׳ לאיזון הגוף והנפש", count: "6 טיפולים", duration: "60 דקות לטיפול", price: "₪1,800", oldPrice: "במקום ₪2,100", accent: "gold" as const, delay: 0.5 },
+            ].map((s) => (
+              <SeriesCard key={s.title} {...s} />
+            ))}
           </div>
         </div>
       </div>
