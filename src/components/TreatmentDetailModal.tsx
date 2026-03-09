@@ -95,7 +95,7 @@ const TreatmentDetailModal = ({
         </DialogHeader>
 
         {/* Carousel Content */}
-        <div className="flex-1 overflow-hidden relative bg-muted/30">
+        <div className="flex-1 overflow-hidden relative bg-muted/30" style={{ minHeight: 0 }}>
           <Carousel
             setApi={setApi}
             className="h-full"
@@ -106,38 +106,42 @@ const TreatmentDetailModal = ({
           >
             <CarouselContent className="h-full">
               {presentation.slides.map((slide, index) => (
-                <CarouselItem key={index} className="h-full flex items-center justify-center p-4 md:p-8">
+                <CarouselItem key={index} className="h-full">
                   {slide.type === "image" && slide.src ? (
-                    <motion.img
-                      src={slide.src}
-                      alt={`שקף ${index + 1}`}
-                      className={cn(
-                        "max-h-full max-w-full object-contain rounded-lg shadow-lg transition-transform duration-300",
-                        isZoomed ? "scale-110 cursor-zoom-out" : "cursor-zoom-in"
-                      )}
-                      onClick={() => setIsZoomed(!isZoomed)}
-                      initial={{ opacity: 0, scale: 0.95 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ duration: 0.3 }}
-                    />
+                    <div className="h-full overflow-auto flex items-start justify-center p-2 md:p-4">
+                      <motion.img
+                        src={slide.src}
+                        alt={`שקף ${index + 1}`}
+                        className={cn(
+                          "w-full max-w-4xl object-contain rounded-lg shadow-lg transition-transform duration-300",
+                          isZoomed ? "scale-125 cursor-zoom-out" : "cursor-zoom-in"
+                        )}
+                        onClick={() => setIsZoomed(!isZoomed)}
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.3 }}
+                      />
+                    </div>
                   ) : (
-                    <motion.div
-                      className="bg-card rounded-2xl p-8 md:p-12 max-w-3xl w-full shadow-lg"
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3 }}
-                    >
-                      {slide.title && (
-                        <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
-                          {slide.title}
-                        </h3>
-                      )}
-                      {slide.content && (
-                        <p className="text-lg text-muted-foreground leading-relaxed whitespace-pre-line">
-                          {slide.content}
-                        </p>
-                      )}
-                    </motion.div>
+                    <div className="h-full overflow-auto flex items-center justify-center p-4 md:p-8">
+                      <motion.div
+                        className="bg-card rounded-2xl p-8 md:p-12 max-w-3xl w-full shadow-lg"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        {slide.title && (
+                          <h3 className="text-2xl md:text-3xl font-bold text-foreground mb-6">
+                            {slide.title}
+                          </h3>
+                        )}
+                        {slide.content && (
+                          <p className="text-lg text-muted-foreground leading-relaxed whitespace-pre-line">
+                            {slide.content}
+                          </p>
+                        )}
+                      </motion.div>
+                    </div>
                   )}
                 </CarouselItem>
               ))}
