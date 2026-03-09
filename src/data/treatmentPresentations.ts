@@ -9,6 +9,7 @@ import headSpaImg2 from "@/assets/head-spa-infographic-2.png";
 import headSpaImg3 from "@/assets/head-spa-infographic-3.png";
 import headSpaImg4 from "@/assets/head-spa-infographic-4.png";
 import geriatricImg from "@/assets/geriatric-infographic.jpeg";
+import sculptorMassageImg from "@/assets/sculptor-massage-infographic.jpeg";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
@@ -193,6 +194,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
 • בני משפחה המחפשים ליווי מקצועי להורים מבוגרים
 • מי שעבר אירוע בריאותי ומחפש תוכנית שיקום
 • מי שמעוניין בייעוץ לגבי הזדקנות מיטבית`,
+      },
+    ],
+  },
+  "Sculptural Massage": {
+    id: "sculptor-massage",
+    name: "Sculptural Massage - פיסול פנים טבעי",
+    slides: [
+      {
+        type: "image",
+        src: sculptorMassageImg,
       },
     ],
   },
