@@ -75,7 +75,10 @@ const TestimonialsSection = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-foreground font-heebo mb-3">
             מה אומרות המטופלות
           </h2>
-          <div className="w-20 h-1 bg-secondary mx-auto rounded-full" />
+          <div className="w-20 h-1 bg-secondary mx-auto rounded-full mb-4" />
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            בקליניקה שלי, אנחנו לומדים מהשפירית: להסתכל על החיים ב-360 מעלות, להשתנות באומץ ולשמור על החיוניות בכל גיל.
+          </p>
         </motion.div>
 
         <div className="flex justify-center mb-6">
