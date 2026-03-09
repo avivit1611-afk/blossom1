@@ -297,6 +297,12 @@ const TreatmentCard = ({
 
 const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
+  const [openCategories, setOpenCategories] = useState<Record<number, boolean>>({});
+  const [seriesOpen, setSeriesOpen] = useState(false);
+
+  const toggleCategory = (idx: number) => {
+    setOpenCategories(prev => ({ ...prev, [idx]: !prev[idx] }));
+  };
 
   const categories = [
     { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [2, 9] },
