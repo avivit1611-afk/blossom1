@@ -230,6 +230,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "AromaTouch dōTERRA": {
+    id: "aromatouch",
+    name: "מגע, ריח ואיזון: הכוח של טכניקת AromaTouch",
+    slides: [
+      {
+        type: "image",
+        src: aromatouchImg,
+      },
+    ],
+  },
 };
 
 // Helper function to check if a treatment has a presentation
