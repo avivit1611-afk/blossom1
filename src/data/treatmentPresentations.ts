@@ -106,16 +106,6 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
-  "טיפול בקערות טיבטיות וקולנים": {
-    id: "singing-bowls",
-    name: "ריפוי בצלילים - הכוח המדעי של קערות טיבטיות",
-    slides: [
-      {
-        type: "image",
-        src: singingBowlsImg,
-      },
-    ],
-  },
   "ליווי רפואי מקצועי": {
     id: "geriatric",
     name: "ליווי בגיל השלישי - הערכה גריאטרית אינטגרטיבית",
