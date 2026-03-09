@@ -388,21 +388,34 @@ const TreatmentMenu = () => {
         ))}
 
         {/* Treatment Series */}
-        <div className="mb-12">
-          <motion.h3
-            className="text-xl md:text-2xl font-bold text-foreground mb-5 flex items-center gap-3"
+        <div className="mb-8">
+          <motion.button
+            className="w-full text-xl md:text-2xl font-bold text-foreground flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity py-3"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
+            onClick={() => setSeriesOpen(!seriesOpen)}
           >
             <span className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold text-primary">
               ★
             </span>
             סדרות טיפולים
-          </motion.h3>
+            {seriesOpen ? (
+              <ChevronUp className="w-5 h-5 text-muted-foreground mr-auto" />
+            ) : (
+              <ChevronDown className="w-5 h-5 text-muted-foreground mr-auto" />
+            )}
+          </motion.button>
 
-          <div className="grid md:grid-cols-2 gap-6">
+          <AnimatePresence>
+            {seriesOpen && (
+              <motion.div
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.3 }}
+              >
             {/* Series 1 - Contouring */}
             <motion.div
               className="rounded-2xl border-2 border-gold/40 bg-gradient-to-br from-gold-light/50 to-background p-6 relative overflow-hidden"
