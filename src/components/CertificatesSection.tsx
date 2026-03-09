@@ -17,6 +17,7 @@ import cert10 from "@/assets/certificates/cert-10.jpg";
 import cert11 from "@/assets/certificates/cert-11.jpg";
 import cert12 from "@/assets/certificates/cert-12.jpg";
 import cert13 from "@/assets/certificates/cert-13.jpg";
+import cert14 from "@/assets/certificates/cert-14.jpg";
 
 const certificates = [
   { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
@@ -32,6 +33,7 @@ const certificates = [
   { src: cert11, title: "סיום קורס רוקחות טבעית - קוסמטיקה טבעית מעשית" },
   { src: cert12, title: "תעודת הוקרה והערכה - משרד הבריאות מנהל האחיות" },
   { src: cert13, title: "AromaTouch Technique Online Course - doTERRA" },
+  { src: cert14, title: "AromaTouch Technique® Certification - doTERRA" },
 ];
 
 const CertificatesSection = () => {
