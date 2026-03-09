@@ -125,7 +125,7 @@ const treatments: Treatment[] = [
       { duration: "כדורי מסאג׳ 15 דק׳", minutes: 15, price: 100 },
       { duration: "אבנים חמות 15 דק׳", minutes: 15, price: 100 },
     ],
-    accent: "sage",
+    accent: "gold",
   },
   // === ליווי תודעתי ורוחני ===
   {
