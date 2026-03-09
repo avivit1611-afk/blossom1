@@ -38,9 +38,9 @@ const HeroSection = () => {
               opacity={0.25} 
               floatDuration={6}
             />
-            <svg viewBox="0 0 200 100" className="w-48 md:w-72 mx-auto -mt-2">
+            <svg viewBox="0 0 200 60" className="w-48 md:w-72 mx-auto -mt-4 -mb-4">
               <defs>
-                <path id="hero-curve" d="M 15,10 Q 100,80 185,10" fill="none" />
+                <path id="hero-curve" d="M 15,5 Q 100,55 185,5" fill="none" />
               </defs>
               <text className="fill-primary text-[11px] font-heebo font-semibold" opacity="0.7">
                 <textPath href="#hero-curve" startOffset="50%" textAnchor="middle">
