@@ -3,6 +3,7 @@ import leadHealingImg from "@/assets/lead-healing-infographic.jpeg";
 import inversionTableImg from "@/assets/inversion-table-infographic.jpeg";
 import singingBowlsImg from "@/assets/singing-bowls-infographic.jpeg";
 import bojaImg from "@/assets/boja-infographic.jpeg";
+import soundHealingImg from "@/assets/sound-healing-infographic.jpeg";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
