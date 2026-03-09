@@ -1,8 +1,7 @@
 import { motion } from "framer-motion";
 import profileImg from "@/assets/avivit-profile.jpg";
 import logo from "@/assets/logo.jpg";
-import dragonflyBg from "@/assets/dragonfly-bg.png";
-import { Award, Eye, Heart } from "lucide-react";
+import FloatingDragonfly from "@/components/FloatingDragonfly";
 
 const HeroSection = () => {
   return (
@@ -12,26 +11,6 @@ const HeroSection = () => {
         <div className="absolute top-20 right-20 w-96 h-96 rounded-full bg-primary blur-3xl" />
         <div className="absolute bottom-20 left-20 w-80 h-80 rounded-full bg-secondary blur-3xl" />
       </div>
-
-      {/* Decorative dragonfly */}
-      <motion.img
-        src={dragonflyBg}
-        alt=""
-        aria-hidden="true"
-        className="absolute top-10 left-10 w-64 h-64 md:w-96 md:h-96 opacity-20 pointer-events-none select-none"
-        initial={{ opacity: 0, rotate: -10 }}
-        animate={{ opacity: 0.2, rotate: 0 }}
-        transition={{ duration: 2, ease: "easeOut" }}
-      />
-      <motion.img
-        src={dragonflyBg}
-        alt=""
-        aria-hidden="true"
-        className="absolute bottom-20 right-10 w-48 h-48 md:w-72 md:h-72 opacity-15 pointer-events-none select-none rotate-45"
-        initial={{ opacity: 0, rotate: 35 }}
-        animate={{ opacity: 0.15, rotate: 45 }}
-        transition={{ duration: 2.5, ease: "easeOut", delay: 0.5 }}
-      />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 py-20 w-full">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
