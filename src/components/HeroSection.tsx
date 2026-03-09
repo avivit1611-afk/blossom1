@@ -34,7 +34,7 @@ const HeroSection = () => {
             {/* Dragonfly below profile image */}
             <FloatingDragonfly 
               className="relative mx-auto -mt-4" 
-              size="sm" 
+              size="lg" 
               opacity={0.25} 
               floatDuration={6}
             />
