@@ -48,8 +48,11 @@ const HeroSection = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             
+            <p className="text-2xl md:text-3xl font-bold mb-2" style={{ color: '#2d5a3d' }}>
+              הילינג ספא אינטגרטיבי
+            </p>
             <p className="text-lg md:text-xl text-secondary font-semibold mb-2">
-              הילינג ספא אינטגרטיבי חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
+              חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
             </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-3">
               מרחב שקט ומעוצב שמאפשר לגוף להרפות, למתח להתפוגג ולאנרגיה להתחדש.
