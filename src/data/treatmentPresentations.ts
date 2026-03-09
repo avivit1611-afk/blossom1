@@ -131,6 +131,8 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       {
         type: "image",
         src: singingBowlsImg,
+      },
+    ],
   },
   "ספא ראש יפני": {
     id: "head-spa",
@@ -144,8 +146,6 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
         type: "image",
         src: headSpaImg2,
       },
-    ],
-  },
     ],
   },
   "ליווי רפואי מקצועי": {
