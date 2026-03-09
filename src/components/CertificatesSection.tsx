@@ -16,6 +16,7 @@ import cert9 from "@/assets/certificates/cert-9.jpg";
 import cert10 from "@/assets/certificates/cert-10.jpg";
 import cert11 from "@/assets/certificates/cert-11.jpg";
 import cert12 from "@/assets/certificates/cert-12.jpg";
+import cert13 from "@/assets/certificates/cert-13.jpg";
 
 const certificates = [
   { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
