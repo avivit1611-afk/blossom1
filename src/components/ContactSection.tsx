@@ -19,7 +19,7 @@ const ContactSection = () => {
             <h2 className="text-3xl md:text-4xl font-heebo font-bold text-foreground mb-4">
               בואו נתחיל את המסע שלכם
             </h2>
-            <p className="text-muted-foreground text-lg mb-10 max-w-xl mx-auto">
+            <p className="text-muted-foreground text-lg mb-6 max-w-xl mx-auto">
               אשמח לשמוע מכם ולהתאים את הטיפול המדויק עבורכם
             </p>
           </motion.div>
