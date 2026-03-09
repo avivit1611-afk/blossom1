@@ -67,10 +67,6 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
     name: "שיטת בויה - עיסוי לימפטי בהזרמה ידנית",
     slides: [
       {
-        type: "image",
-        src: bojaImg,
-      },
-      {
         type: "text",
         title: "מהי שיטת בויה?",
         content: `שיטת בויה היא טכניקת עיסוי עדינה ומדויקת שפותחה באוסטרליה על ידי טום בויה.
