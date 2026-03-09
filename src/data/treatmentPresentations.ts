@@ -262,6 +262,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "עיסוי קצוות": {
+    id: "extremities-massage",
+    name: "עיסוי קצוות: חיבור פנימי דרך המגע החיצוני",
+    slides: [
+      {
+        type: "image",
+        src: extremitiesMassageImg,
+      },
+    ],
+  },
 };
 
 // Helper function to check if a treatment has a presentation
