@@ -219,6 +219,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "Longevity Consulting": {
+    id: "longevity",
+    name: "עולם הלונגיביטי: המדריך המלא להארכת תוחלת החיים הבריאה",
+    slides: [
+      {
+        type: "image",
+        src: longevityImg,
+      },
+    ],
+  },
 };
 
 // Helper function to check if a treatment has a presentation
