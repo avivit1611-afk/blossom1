@@ -47,6 +47,13 @@ const TreatmentDetailModal = ({
   const [isZoomed, setIsZoomed] = useState(false);
   const [fullscreenImage, setFullscreenImage] = useState<string | null>(null);
 
+  // Reset state when presentation changes
+  useEffect(() => {
+    setFullscreenImage(null);
+    setCurrentSlide(0);
+    api?.scrollTo(0);
+  }, [presentation?.id, api]);
+
   // Update current slide when carousel changes
   useEffect(() => {
     if (!api) return;
