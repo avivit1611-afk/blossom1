@@ -131,7 +131,21 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       {
         type: "image",
         src: singingBowlsImg,
+  },
+  "ספא ראש יפני": {
+    id: "head-spa",
+    name: "ספא ראש יפני - חוויה מרגיעה עמוקה",
+    slides: [
+      {
+        type: "image",
+        src: headSpaImg1,
       },
+      {
+        type: "image",
+        src: headSpaImg2,
+      },
+    ],
+  },
     ],
   },
   "ליווי רפואי מקצועי": {
