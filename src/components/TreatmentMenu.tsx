@@ -408,14 +408,24 @@ const TreatmentMenu = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <motion.a
-            href="#treatments"
-            className="inline-block bg-primary text-primary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-primary/90 transition-colors shadow-lg"
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.98 }}
-          >
-            גלו את מעטפת הטיפולים
-          </motion.a>
+          <div className="flex flex-wrap justify-center gap-4">
+            <motion.a
+              href="#treatments"
+              className="inline-block bg-primary text-primary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-primary/90 transition-colors shadow-lg"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              גלו את מעטפת הטיפולים
+            </motion.a>
+            <motion.a
+              href="#treatment-series"
+              className="inline-block bg-secondary text-secondary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-secondary/90 transition-colors shadow-lg"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              סדרות טיפולים
+            </motion.a>
+          </div>
         </motion.div>
         <motion.div
           className="text-center mb-14"
@@ -460,7 +470,7 @@ const TreatmentMenu = () => {
         ))}
 
         {/* Treatment Series */}
-        <div className="mb-12">
+        <div id="treatment-series" className="mb-12">
           <motion.h3
             className="text-xl md:text-2xl font-bold text-foreground mb-5 flex items-center gap-3"
             initial={{ opacity: 0, x: 20 }}
