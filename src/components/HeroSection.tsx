@@ -11,7 +11,7 @@ const HeroSection = () => {
         <div className="absolute bottom-20 left-20 w-80 h-80 rounded-full bg-secondary blur-3xl" />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-10 pb-20 w-full">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-0 pb-20 w-full">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Profile Image */}
           <motion.div
