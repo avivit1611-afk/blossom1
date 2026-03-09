@@ -4,6 +4,8 @@ import inversionTableImg from "@/assets/inversion-table-infographic.jpeg";
 import singingBowlsImg from "@/assets/singing-bowls-infographic.jpeg";
 import bojaImg from "@/assets/boja-infographic.jpeg";
 import soundHealingImg from "@/assets/sound-healing-infographic.jpeg";
+import headSpaImg1 from "@/assets/head-spa-infographic-1.png";
+import headSpaImg2 from "@/assets/head-spa-infographic-2.png";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
@@ -129,6 +131,20 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       {
         type: "image",
         src: singingBowlsImg,
+      },
+    ],
+  },
+  "ספא ראש יפני": {
+    id: "head-spa",
+    name: "ספא ראש יפני - חוויה מרגיעה עמוקה",
+    slides: [
+      {
+        type: "image",
+        src: headSpaImg1,
+      },
+      {
+        type: "image",
+        src: headSpaImg2,
       },
     ],
   },
