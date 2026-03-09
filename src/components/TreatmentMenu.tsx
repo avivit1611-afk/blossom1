@@ -110,6 +110,16 @@ const treatments: Treatment[] = [
     accent: "gold",
   },
   {
+    name: "טיפול מיטת היפוך (Inversion Table)",
+    description: "טיפול באמצעות מיטת היפוך לשחרור לחץ על עמוד השדרה ושיפור זרימת הדם. למועמדים מתאימים בלבד באישור רפואי.",
+    benefits: ["שחרור לחץ על עמוד השדרה", "שיפור זרימת הדם", "הקלה בכאבי גב", "מתיחה טבעית של הגוף"],
+    priceTiers: [
+      { duration: "30 דק׳", minutes: 30, price: 150 },
+    ],
+    accent: "sage",
+    priceLocked: true,
+  },
+  {
     name: "טיפולים משלימים",
     description: "טיפולים משלימים להעצמת חוויית הטיפול. כדורי מסאג׳ לשחרור שרירים עמוק ואבנים חמות להרפיה ואיזון אנרגטי.",
     benefits: ["כדורי מסאג׳ – שחרור נקודות מתח", "אבנים חמות – הרפיה עמוקה", "שיפור זרימת הדם", "השלמה אידיאלית לכל טיפול"],
@@ -368,10 +378,10 @@ const TreatmentMenu = () => {
   const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
 
   const categories = [
-    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [2, 9] },
+    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [2, 10] },
     { label: "סאונד הילינג – טיפול תדרים דרך 5 חושים", range: [0, 2] },
-    { label: "ליווי תודעתי ורוחני", range: [9, 13] },
-    { label: "מומחיות קלינית ו-Longevity", range: [13, 15] },
+    { label: "ליווי תודעתי ורוחני", range: [10, 14] },
+    { label: "מומחיות קלינית ו-Longevity", range: [14, 16] },
   ];
 
   const handleOpenPresentation = (treatmentName: string) => {
