@@ -197,6 +197,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "Sculptural Massage": {
+    id: "sculptor-massage",
+    name: "Sculptural Massage - פיסול פנים טבעי",
+    slides: [
+      {
+        type: "image",
+        src: sculptorMassageImg,
+      },
+    ],
+  },
 };
 
 // Helper function to check if a treatment has a presentation
