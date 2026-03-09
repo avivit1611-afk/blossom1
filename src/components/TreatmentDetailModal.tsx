@@ -67,7 +67,7 @@ const TreatmentDetailModal = ({
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent 
         className={cn(
-          "max-w-[95vw] md:max-w-[85vw] lg:max-w-[75vw] h-[90vh] p-0 gap-0 overflow-hidden",
+          "max-w-[95vw] md:max-w-[70vw] lg:max-w-[55vw] h-[90vh] p-0 gap-0 overflow-hidden",
           "bg-background border-none shadow-2xl"
         )}
         dir="rtl"
