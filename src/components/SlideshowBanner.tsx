@@ -17,8 +17,8 @@ import slide8 from "@/assets/extremities-massage-slide-8.jpg";
 import slide9 from "@/assets/extremities-massage-slide-9.jpg";
 
 const SLIDESHOW_IMAGES: string[] = [
-  slide1, slide2, slide3, slide4, slide5,
-  slide6, slide7, slide8, slide9,
+  slide9, slide8, slide7, slide6, slide5,
+  slide4, slide3, slide2, slide1,
 ];
 
 const SLIDE_INTERVAL = 15000; // 15 שניות
