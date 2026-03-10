@@ -23,8 +23,8 @@ const SLIDESHOW_IMAGES: string[] = [
 
 const SLIDE_INTERVAL = 7000; // 7 שניות
 
-// שקפים שצריכים שיקוף אופקי (אינדקסים מ-0)
-const FLIPPED_SLIDES = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8]); // כל השקפים משוקפים
+// שקפים שהתמונות שלהם הפוכות מה-PDF (אינדקסים מ-0)
+const MIRRORED_SLIDES = new Set([2, 4, 5, 6, 7, 8]); // slides 3,5,6,7,8,9
 
 const SlideshowBanner = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -49,7 +49,7 @@ const SlideshowBanner = () => {
   if (totalSlides === 0) return null;
 
   return (
-    <section className="py-12 bg-card/50" dir="rtl">
+    <section className="py-12 bg-card/50">
       <div className="max-w-4xl mx-auto px-4">
         <h2 className="text-2xl md:text-3xl font-bold text-center text-foreground mb-8">
           גלריית טיפולים
@@ -59,16 +59,20 @@ const SlideshowBanner = () => {
           {/* Slide */}
           <div className="relative w-full flex items-center justify-center min-h-[300px] md:min-h-[500px]">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={currentIndex}
-                src={SLIDESHOW_IMAGES[currentIndex]}
-                alt={`שקף ${currentIndex + 1} מתוך ${totalSlides}`}
-                className={`w-full h-auto max-h-[70vh] object-contain ${FLIPPED_SLIDES.has(currentIndex) ? 'scale-x-[-1]' : ''}`}
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -40 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
                 transition={{ duration: 0.4 }}
-              />
+              >
+                <img
+                  src={SLIDESHOW_IMAGES[currentIndex]}
+                  alt={`שקף ${currentIndex + 1} מתוך ${totalSlides}`}
+                  className="w-full h-auto max-h-[70vh] object-contain"
+                  style={MIRRORED_SLIDES.has(currentIndex) ? { transform: 'scaleX(-1)' } : undefined}
+                />
+              </motion.div>
             </AnimatePresence>
           </div>
 
