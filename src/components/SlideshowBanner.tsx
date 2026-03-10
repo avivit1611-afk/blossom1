@@ -63,10 +63,10 @@ const SlideshowBanner = () => {
                 key={currentIndex}
                 src={SLIDESHOW_IMAGES[currentIndex]}
                 alt={`שקף ${currentIndex + 1} מתוך ${totalSlides}`}
-                className={`w-full h-auto max-h-[70vh] object-contain ${FLIPPED_SLIDES.has(currentIndex) ? 'scale-x-[-1]' : ''}`}
-                initial={{ opacity: 0, x: 40 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -40 }}
+                className="w-full h-auto max-h-[70vh] object-contain"
+                initial={{ opacity: 0, x: 40, scaleX: FLIPPED_SLIDES.has(currentIndex) ? -1 : 1 }}
+                animate={{ opacity: 1, x: 0, scaleX: FLIPPED_SLIDES.has(currentIndex) ? -1 : 1 }}
+                exit={{ opacity: 0, x: -40, scaleX: FLIPPED_SLIDES.has(currentIndex) ? -1 : 1 }}
                 transition={{ duration: 0.4 }}
               />
             </AnimatePresence>
