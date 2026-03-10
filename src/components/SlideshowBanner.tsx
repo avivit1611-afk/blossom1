@@ -23,6 +23,9 @@ const SLIDESHOW_IMAGES: string[] = [
 
 const SLIDE_INTERVAL = 15000; // 15 שניות
 
+// שקפים שצריכים שיקוף אופקי (אינדקסים מ-0)
+const FLIPPED_SLIDES = new Set([2, 4, 5, 6, 7, 8]); // slides 3,5,6,7,8,9
+
 const SlideshowBanner = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -60,7 +63,7 @@ const SlideshowBanner = () => {
                 key={currentIndex}
                 src={SLIDESHOW_IMAGES[currentIndex]}
                 alt={`שקף ${currentIndex + 1} מתוך ${totalSlides}`}
-                className="w-full h-auto max-h-[70vh] object-contain"
+                className={`w-full h-auto max-h-[70vh] object-contain ${FLIPPED_SLIDES.has(currentIndex) ? 'scale-x-[-1]' : ''}`}
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
