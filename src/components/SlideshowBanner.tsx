@@ -78,12 +78,13 @@ const SlideshowBanner = () => {
                   <div 
                     className="absolute flex items-center justify-center"
                     style={{ 
-                      top: '54%', 
+                      top: '52%', 
                       left: '50%', 
                       transform: 'translate(-50%, -50%)',
-                      backgroundColor: 'rgba(255, 255, 255, 0.85)',
-                      padding: '4px 16px',
+                      backgroundColor: 'rgba(245, 242, 235, 0.95)',
+                      padding: '8px 32px',
                       borderRadius: '4px',
+                      width: '70%',
                     }}
                   >
                     <span className="text-[#1a6b5a] font-bold text-lg md:text-2xl" dir="rtl">
