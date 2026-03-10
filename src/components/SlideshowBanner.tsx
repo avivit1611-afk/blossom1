@@ -6,22 +6,19 @@ import { ChevronRight, ChevronLeft, Pause, Play } from "lucide-react";
 // 📌 כאן מגדירים את התמונות למצגת - אפשר לשנות בקלות!
 // פשוט להוסיף או להסיר נתיבי תמונות מהמערך
 // ============================================================
-import herbalBall1 from "@/assets/herbal-ball-infographic-1.png";
-import herbalBall2 from "@/assets/herbal-ball-infographic-2.png";
-import herbalBall3 from "@/assets/herbal-ball-infographic-3.png";
-import headSpa1 from "@/assets/head-spa-infographic-1.png";
-import headSpa2 from "@/assets/head-spa-infographic-2.png";
-import headSpa3 from "@/assets/head-spa-infographic-3.png";
-import headSpa4 from "@/assets/head-spa-infographic-4.png";
+import slide1 from "@/assets/extremities-massage-slide-1.jpg";
+import slide2 from "@/assets/extremities-massage-slide-2.jpg";
+import slide3 from "@/assets/extremities-massage-slide-3.jpg";
+import slide4 from "@/assets/extremities-massage-slide-4.jpg";
+import slide5 from "@/assets/extremities-massage-slide-5.jpg";
+import slide6 from "@/assets/extremities-massage-slide-6.jpg";
+import slide7 from "@/assets/extremities-massage-slide-7.jpg";
+import slide8 from "@/assets/extremities-massage-slide-8.jpg";
+import slide9 from "@/assets/extremities-massage-slide-9.jpg";
 
 const SLIDESHOW_IMAGES: string[] = [
-  herbalBall1,
-  herbalBall2,
-  herbalBall3,
-  headSpa1,
-  headSpa2,
-  headSpa3,
-  headSpa4,
+  slide1, slide2, slide3, slide4, slide5,
+  slide6, slide7, slide8, slide9,
 ];
 
 const SLIDE_INTERVAL = 15000; // 15 שניות
