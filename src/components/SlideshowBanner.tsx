@@ -23,9 +23,6 @@ const SLIDESHOW_IMAGES: string[] = [
 
 const SLIDE_INTERVAL = 7000; // 7 שניות
 
-// שקפים שצריכים שיקוף אופקי (אינדקסים מ-0)
-const FLIPPED_SLIDES = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8]); // כל השקפים משוקפים
-
 const SlideshowBanner = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
