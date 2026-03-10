@@ -17,8 +17,8 @@ import slide8 from "@/assets/extremities-massage-slide-8.jpg";
 import slide9 from "@/assets/extremities-massage-slide-9.jpg";
 
 const SLIDESHOW_IMAGES: string[] = [
-  slide9, slide8, slide7, slide6, slide5,
-  slide4, slide3, slide2, slide1,
+  slide1, slide2, slide3, slide4, slide5,
+  slide6, slide7, slide8, slide9,
 ];
 
 const SLIDE_INTERVAL = 15000; // 15 שניות
@@ -60,7 +60,7 @@ const SlideshowBanner = () => {
                 key={currentIndex}
                 src={SLIDESHOW_IMAGES[currentIndex]}
                 alt={`שקף ${currentIndex + 1} מתוך ${totalSlides}`}
-                className="w-full h-auto max-h-[70vh] object-contain transform scale-x-[-1]"
+                className="w-full h-auto max-h-[70vh] object-contain"
                 initial={{ opacity: 0, x: 40 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
