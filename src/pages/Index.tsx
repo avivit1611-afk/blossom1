@@ -5,6 +5,7 @@ import TreatmentMenu from "@/components/TreatmentMenu";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
+import SlideshowBanner from "@/components/SlideshowBanner";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
 
 const Index = () => {
