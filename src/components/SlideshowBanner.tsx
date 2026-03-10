@@ -59,16 +59,20 @@ const SlideshowBanner = () => {
           {/* Slide */}
           <div className="relative w-full flex items-center justify-center min-h-[300px] md:min-h-[500px]">
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={currentIndex}
-                src={SLIDESHOW_IMAGES[currentIndex]}
-                alt={`שקף ${currentIndex + 1} מתוך ${totalSlides}`}
-                className="w-full h-auto max-h-[70vh] object-contain"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.4 }}
-              />
+              >
+                <img
+                  src={SLIDESHOW_IMAGES[currentIndex]}
+                  alt={`שקף ${currentIndex + 1} מתוך ${totalSlides}`}
+                  className="w-full h-auto max-h-[70vh] object-contain"
+                  style={MIRRORED_SLIDES.has(currentIndex) ? { transform: 'scaleX(-1)' } : undefined}
+                />
+              </motion.div>
             </AnimatePresence>
           </div>
 
