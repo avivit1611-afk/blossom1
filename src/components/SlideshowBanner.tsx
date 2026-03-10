@@ -46,7 +46,7 @@ const SlideshowBanner = () => {
   if (totalSlides === 0) return null;
 
   return (
-    <section className="py-12 bg-card/50" dir="rtl">
+    <section className="py-12 bg-card/50">
       <div className="max-w-4xl mx-auto px-4">
         <h2 className="text-2xl md:text-3xl font-bold text-center text-foreground mb-8">
           גלריית טיפולים
