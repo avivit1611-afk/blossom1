@@ -23,8 +23,8 @@ const SLIDESHOW_IMAGES: string[] = [
 
 const SLIDE_INTERVAL = 7000; // 7 שניות
 
-// שקפים שהתמונות שלהם הפוכות מה-PDF (אינדקסים מ-0)
-const MIRRORED_SLIDES = new Set([2, 4, 5, 6, 7, 8]); // slides 3,5,6,7,8,9
+// שקפים שצריכים סיבוב 180 מעלות (אינדקסים מ-0)
+const ROTATED_SLIDES = new Set([2, 4, 5, 6, 7, 8]); // slides 3,5,6,7,8,9
 
 const SlideshowBanner = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
