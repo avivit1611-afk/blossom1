@@ -61,6 +61,7 @@ const SlideshowBanner = () => {
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentIndex}
+                className="relative"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -72,6 +73,24 @@ const SlideshowBanner = () => {
                   className="w-full h-auto max-h-[70vh] object-contain"
                   style={ROTATED_SLIDES.has(currentIndex) ? { transform: 'rotate(180deg)' } : undefined}
                 />
+                {/* שכבת כיסוי לטלפון בשקף 9 */}
+                {currentIndex === 8 && (
+                  <div 
+                    className="absolute flex items-center justify-center"
+                    style={{ 
+                      top: '54%', 
+                      left: '50%', 
+                      transform: 'translate(-50%, -50%)',
+                      backgroundColor: 'rgba(255, 255, 255, 0.85)',
+                      padding: '4px 16px',
+                      borderRadius: '4px',
+                    }}
+                  >
+                    <span className="text-[#1a6b5a] font-bold text-lg md:text-2xl" dir="rtl">
+                      לקביעת תור וייעוץ: 052-7295559
+                    </span>
+                  </div>
+                )}
               </motion.div>
             </AnimatePresence>
           </div>
