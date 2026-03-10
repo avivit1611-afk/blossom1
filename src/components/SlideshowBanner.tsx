@@ -24,7 +24,7 @@ const SLIDESHOW_IMAGES: string[] = [
   headSpa4,
 ];
 
-const SLIDE_INTERVAL = 30000; // 30 שניות
+const SLIDE_INTERVAL = 15000; // 15 שניות
 
 const SlideshowBanner = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
