@@ -21,7 +21,7 @@ const SLIDESHOW_IMAGES: string[] = [
   slide6, slide7, slide8, slide9,
 ];
 
-const SLIDE_INTERVAL = 15000; // 15 שניות
+const SLIDE_INTERVAL = 7000; // 7 שניות
 
 // שקפים שצריכים שיקוף אופקי (אינדקסים מ-0)
 const FLIPPED_SLIDES = new Set([2, 4, 5, 6, 7, 8]); // slides 3,5,6,7,8,9
