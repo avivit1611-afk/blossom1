@@ -1,0 +1,124 @@
+import { useState, useEffect, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronRight, ChevronLeft, Pause, Play } from "lucide-react";
+
+// ============================================================
+// 📌 כאן מגדירים את התמונות למצגת - אפשר לשנות בקלות!
+// פשוט להוסיף או להסיר נתיבי תמונות מהמערך
+// ============================================================
+import herbalBall1 from "@/assets/herbal-ball-infographic-1.png";
+import herbalBall2 from "@/assets/herbal-ball-infographic-2.png";
+import herbalBall3 from "@/assets/herbal-ball-infographic-3.png";
+import headSpa1 from "@/assets/head-spa-infographic-1.png";
+import headSpa2 from "@/assets/head-spa-infographic-2.png";
+import headSpa3 from "@/assets/head-spa-infographic-3.png";
+import headSpa4 from "@/assets/head-spa-infographic-4.png";
+
+const SLIDESHOW_IMAGES: string[] = [
+  herbalBall1,
+  herbalBall2,
+  herbalBall3,
+  headSpa1,
+  headSpa2,
+  headSpa3,
+  headSpa4,
+];
+
+const SLIDE_INTERVAL = 30000; // 30 שניות
+
+const SlideshowBanner = () => {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const totalSlides = SLIDESHOW_IMAGES.length;
+
+  const goNext = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % totalSlides);
+  }, [totalSlides]);
+
+  const goPrev = useCallback(() => {
+    setCurrentIndex((prev) => (prev - 1 + totalSlides) % totalSlides);
+  }, [totalSlides]);
+
+  useEffect(() => {
+    if (isPaused || totalSlides <= 1) return;
+    const timer = setInterval(goNext, SLIDE_INTERVAL);
+    return () => clearInterval(timer);
+  }, [isPaused, goNext, totalSlides]);
+
+  if (totalSlides === 0) return null;
+
+  return (
+    <section className="py-12 bg-card/50" dir="rtl">
+      <div className="max-w-4xl mx-auto px-4">
+        <h2 className="text-2xl md:text-3xl font-bold text-center text-foreground mb-8">
+          גלריית טיפולים
+        </h2>
+
+        <div className="relative overflow-hidden rounded-2xl shadow-xl bg-background">
+          {/* Slide */}
+          <div className="relative w-full flex items-center justify-center min-h-[300px] md:min-h-[500px]">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={currentIndex}
+                src={SLIDESHOW_IMAGES[currentIndex]}
+                alt={`שקף ${currentIndex + 1} מתוך ${totalSlides}`}
+                className="w-full h-auto max-h-[70vh] object-contain"
+                initial={{ opacity: 0, x: 40 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -40 }}
+                transition={{ duration: 0.4 }}
+              />
+            </AnimatePresence>
+          </div>
+
+          {/* Navigation arrows */}
+          <button
+            onClick={goPrev}
+            className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border flex items-center justify-center hover:bg-accent transition-colors"
+            aria-label="שקף קודם"
+          >
+            <ChevronRight className="w-5 h-5 text-foreground" />
+          </button>
+          <button
+            onClick={goNext}
+            className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-background/80 backdrop-blur-sm border border-border flex items-center justify-center hover:bg-accent transition-colors"
+            aria-label="שקף הבא"
+          >
+            <ChevronLeft className="w-5 h-5 text-foreground" />
+          </button>
+
+          {/* Bottom bar: dots + pause */}
+          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-background/80 backdrop-blur-sm rounded-full px-4 py-2 border border-border">
+            <button
+              onClick={() => setIsPaused(!isPaused)}
+              className="text-foreground/70 hover:text-foreground transition-colors"
+              aria-label={isPaused ? "המשך" : "עצור"}
+            >
+              {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
+            </button>
+            <div className="flex gap-1.5">
+              {SLIDESHOW_IMAGES.map((_, i) => (
+                <button
+                  key={i}
+                  onClick={() => setCurrentIndex(i)}
+                  className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                    i === currentIndex
+                      ? "bg-primary w-5"
+                      : "bg-foreground/30 hover:bg-foreground/50"
+                  }`}
+                  aria-label={`שקף ${i + 1}`}
+                />
+              ))}
+            </div>
+            <span className="text-xs text-muted-foreground">
+              {currentIndex + 1}/{totalSlides}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default SlideshowBanner;
