@@ -70,7 +70,7 @@ const SlideshowBanner = () => {
                   src={SLIDESHOW_IMAGES[currentIndex]}
                   alt={`שקף ${currentIndex + 1} מתוך ${totalSlides}`}
                   className="w-full h-auto max-h-[70vh] object-contain"
-                  style={MIRRORED_SLIDES.has(currentIndex) ? { transform: 'scaleX(-1)' } : undefined}
+                  style={ROTATED_SLIDES.has(currentIndex) ? { transform: 'rotate(180deg)' } : undefined}
                 />
               </motion.div>
             </AnimatePresence>
