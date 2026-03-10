@@ -27,6 +27,7 @@ const Index = () => {
       <CertificatesSection />
       <TestimonialsSection />
       <ContactSection />
+      <SlideshowBanner />
       <Footer />
     </div>
   );
