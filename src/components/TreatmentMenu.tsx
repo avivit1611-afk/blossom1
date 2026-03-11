@@ -173,10 +173,11 @@ const treatments: Treatment[] = [
     name: "ליווי רפואי מקצועי",
     priceLocked: false,
     description: "ייעוץ מבוסס ידע קליני רחב של אחות מומחית עם שנים של ניסיון במערכות בריאות מובילות.",
-    benefits: ["הערכה מקצועית מקיפה", "תוכנית טיפול מותאמת אישית", "ליווי צמוד לאורך הדרך", "חיבור בין רפואה ורוח", "ביקור בית – המחיר תלוי בשאלת ייעוץ וזמן תמיכה"],
+    benefits: ["הערכה מקצועית מקיפה", "תוכנית טיפול מותאמת אישית", "ליווי צמוד לאורך הדרך", "חיבור בין רפואה ורוח"],
     priceTiers: [
       { duration: "ייעוץ בזום – 90 דק׳", minutes: 90, price: 400 },
       { duration: "ייעוץ פרונטלי בקליניקה – 60 דק׳", minutes: 60, price: 400 },
+      { duration: "ביקור בית – לפי שאלת ייעוץ וזמן", minutes: 0, price: 0 },
     ],
     accent: "gold",
   },
@@ -283,8 +284,11 @@ const TreatmentCard = ({
                       className="bg-background rounded-xl px-4 py-2.5 text-center border border-border min-w-[100px]"
                     >
                       <div className="text-xs text-muted-foreground">{tier.duration}</div>
-                      {!treatment.priceLocked && (
+                      {!treatment.priceLocked && tier.price > 0 && (
                         <div className="text-lg font-bold text-foreground">₪{tier.price}</div>
+                      )}
+                      {!treatment.priceLocked && tier.price === 0 && (
+                        <div className="text-xs font-medium text-muted-foreground mt-1">בהתאמה אישית</div>
                       )}
                     </div>
                   ))}
