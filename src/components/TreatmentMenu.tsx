@@ -187,9 +187,8 @@ const treatments: Treatment[] = [
     description: "ייעוץ לבריאות ארוכת טווח והזדקנות מיטבית (Optimal Aging). תוכנית אישית לחיים ארוכים ובריאים.",
     benefits: ["תוכנית בריאות ארוכת טווח", "מניעת מחלות הזדקנות", "שיפור איכות החיים", "ייעוץ תזונתי ואורח חיים"],
     priceTiers: [
-      { duration: "45 דק׳", minutes: 45, price: 350 },
-      { duration: "60 דק׳", minutes: 60, price: 450 },
-      { duration: "90 דק׳", minutes: 90, price: 600 },
+      { duration: "שיחת ייעוץ בזום", minutes: 45, price: 0 },
+      { duration: "שיחה פרונטלית אישית", minutes: 60, price: 0 },
     ],
     accent: "sage",
   },
