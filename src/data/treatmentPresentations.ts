@@ -247,6 +247,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "נשימה מודעת מדיטטיבית": {
+    id: "breathing",
+    name: "נשימה מודעת: המפתח הטבעי שלך לשקט ולריפוי",
+    slides: [
+      {
+        type: "image",
+        src: breathingImg,
+      },
+    ],
+  },
 };
 
 // Helper function to check if a treatment has a presentation
