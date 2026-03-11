@@ -18,6 +18,7 @@ import herbalBallImg1 from "@/assets/herbal-ball-infographic-1.png";
 import herbalBallImg2 from "@/assets/herbal-ball-infographic-2.png";
 import herbalBallImg3 from "@/assets/herbal-ball-infographic-3.png";
 import extremitiesMassageImg from "@/assets/extremities-massage-infographic.jpeg";
+import breathingImg from "@/assets/breathing-infographic.jpeg";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
@@ -243,6 +244,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       {
         type: "image",
         src: nlpImg,
+      },
+    ],
+  },
+  "נשימה מודעת מדיטטיבית": {
+    id: "breathing",
+    name: "נשימה מודעת: המפתח הטבעי שלך לשקט ולריפוי",
+    slides: [
+      {
+        type: "image",
+        src: breathingImg,
       },
     ],
   },
