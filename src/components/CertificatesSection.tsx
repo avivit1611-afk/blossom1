@@ -124,11 +124,24 @@ const CertificatesSection = () => {
       <Dialog open={!!selectedCert} onOpenChange={() => setSelectedCert(null)}>
         <DialogContent className="max-w-3xl p-2 bg-card">
           {selectedCert && (
-            <img
-              src={selectedCert}
-              alt="תעודה מקצועית"
-              className="w-full h-auto rounded-lg"
-            />
+            <div className="relative">
+              <img
+                src={selectedCert.src}
+                alt="תעודה מקצועית"
+                className="w-full h-auto rounded-lg"
+              />
+              {selectedCert.redactId && (
+                <div
+                  className="absolute bg-black"
+                  style={{
+                    top: selectedCert.redactId.top,
+                    left: selectedCert.redactId.left,
+                    width: selectedCert.redactId.width,
+                    height: selectedCert.redactId.height,
+                  }}
+                />
+              )}
+            </div>
           )}
         </DialogContent>
       </Dialog>
