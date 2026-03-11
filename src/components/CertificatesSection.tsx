@@ -98,7 +98,7 @@ const CertificatesSection = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: i * 0.05 }}
-                    onClick={() => setSelectedCert(cert.src)}
+                    onClick={() => setSelectedCert({ src: cert.src, redactId: cert.redactId })}
                   >
                     <div className="aspect-[3/4] overflow-hidden bg-muted/30">
                       <img
