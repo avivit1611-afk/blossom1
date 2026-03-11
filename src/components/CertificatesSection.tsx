@@ -90,7 +90,7 @@ const CertificatesSection = () => {
               transition={{ duration: 0.5, ease: "easeInOut" }}
               className="overflow-hidden"
             >
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 pt-10">
+              <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3 pt-10">
                 {certificates.map((cert, i) => (
                   <motion.div
                     key={i}
