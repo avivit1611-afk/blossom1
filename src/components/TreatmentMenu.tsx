@@ -284,8 +284,11 @@ const TreatmentCard = ({
                       className="bg-background rounded-xl px-4 py-2.5 text-center border border-border min-w-[100px]"
                     >
                       <div className="text-xs text-muted-foreground">{tier.duration}</div>
-                      {!treatment.priceLocked && (
+                      {!treatment.priceLocked && tier.price > 0 && (
                         <div className="text-lg font-bold text-foreground">₪{tier.price}</div>
+                      )}
+                      {!treatment.priceLocked && tier.price === 0 && (
+                        <div className="text-xs font-medium text-muted-foreground mt-1">בהתאמה אישית</div>
                       )}
                     </div>
                   ))}
