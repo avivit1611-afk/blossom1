@@ -21,7 +21,7 @@ import cert14 from "@/assets/certificates/cert-14.jpg";
 import cert15 from "@/assets/certificates/cert-15.jpg";
 import cert16 from "@/assets/certificates/cert-16.jpg";
 
-const certificates = [
+const certificates: { src: string; title: string; redactId?: { top: string; left: string; width: string; height: string } }[] = [
   { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
   { src: cert1, title: "התמחות באימון ובניהול לייזר בשיטת דרייב" },
   { src: cert2, title: "Laser Coaching and Management of Drive Method" },
@@ -36,13 +36,13 @@ const certificates = [
   { src: cert12, title: "תעודת הוקרה והערכה - משרד הבריאות מנהל האחיות" },
   { src: cert13, title: "AromaTouch Technique Online Course - doTERRA" },
   { src: cert14, title: "AromaTouch Technique® Certification - doTERRA" },
-  { src: cert15, title: "Certificate - Japanese Head Spa" },
+  { src: cert15, title: "Certificate - Japanese Head Spa", redactId: { top: "52.5%", left: "30%", width: "35%", height: "4.5%" } },
   { src: cert16, title: "תעודת סיום קורס - עיסוי קצוות הוליסטי" },
 ];
 
 const CertificatesSection = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedCert, setSelectedCert] = useState<string | null>(null);
+  const [selectedCert, setSelectedCert] = useState<{ src: string; redactId?: { top: string; left: string; width: string; height: string } } | null>(null);
 
   return (
     <section id="certificates" className="relative py-14 bg-accent/30" dir="rtl">
@@ -98,15 +98,26 @@ const CertificatesSection = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.4, delay: i * 0.05 }}
-                    onClick={() => setSelectedCert(cert.src)}
+                    onClick={() => setSelectedCert({ src: cert.src, redactId: cert.redactId })}
                   >
-                    <div className="aspect-[3/4] overflow-hidden bg-muted/30">
+                    <div className="aspect-[3/4] overflow-hidden bg-muted/30 relative">
                       <img
                         src={cert.src}
                         alt={cert.title}
                         className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
+                      {cert.redactId && (
+                        <div
+                          className="absolute bg-black"
+                          style={{
+                            top: cert.redactId.top,
+                            left: cert.redactId.left,
+                            width: cert.redactId.width,
+                            height: cert.redactId.height,
+                          }}
+                        />
+                      )}
                     </div>
                     <div className="p-2 text-center">
                       <p className="text-xs text-muted-foreground font-medium truncate">
@@ -124,11 +135,24 @@ const CertificatesSection = () => {
       <Dialog open={!!selectedCert} onOpenChange={() => setSelectedCert(null)}>
         <DialogContent className="max-w-3xl p-2 bg-card">
           {selectedCert && (
-            <img
-              src={selectedCert}
-              alt="תעודה מקצועית"
-              className="w-full h-auto rounded-lg"
-            />
+            <div className="relative">
+              <img
+                src={selectedCert.src}
+                alt="תעודה מקצועית"
+                className="w-full h-auto rounded-lg"
+              />
+              {selectedCert.redactId && (
+                <div
+                  className="absolute bg-black"
+                  style={{
+                    top: selectedCert.redactId.top,
+                    left: selectedCert.redactId.left,
+                    width: selectedCert.redactId.width,
+                    height: selectedCert.redactId.height,
+                  }}
+                />
+              )}
+            </div>
           )}
         </DialogContent>
       </Dialog>
