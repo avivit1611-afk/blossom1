@@ -100,13 +100,24 @@ const CertificatesSection = () => {
                     transition={{ duration: 0.4, delay: i * 0.05 }}
                     onClick={() => setSelectedCert({ src: cert.src, redactId: cert.redactId })}
                   >
-                    <div className="aspect-[3/4] overflow-hidden bg-muted/30">
+                    <div className="aspect-[3/4] overflow-hidden bg-muted/30 relative">
                       <img
                         src={cert.src}
                         alt={cert.title}
                         className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
+                      {cert.redactId && (
+                        <div
+                          className="absolute bg-black"
+                          style={{
+                            top: cert.redactId.top,
+                            left: cert.redactId.left,
+                            width: cert.redactId.width,
+                            height: cert.redactId.height,
+                          }}
+                        />
+                      )}
                     </div>
                     <div className="p-2 text-center">
                       <p className="text-xs text-muted-foreground font-medium truncate">
