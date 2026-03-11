@@ -171,13 +171,12 @@ const treatments: Treatment[] = [
   // === מומחיות קלינית ===
   {
     name: "ליווי רפואי מקצועי",
-    priceLocked: true,
+    priceLocked: false,
     description: "ייעוץ מבוסס ידע קליני רחב של אחות מומחית עם שנים של ניסיון במערכות בריאות מובילות.",
     benefits: ["הערכה מקצועית מקיפה", "תוכנית טיפול מותאמת אישית", "ליווי צמוד לאורך הדרך", "חיבור בין רפואה ורוח"],
     priceTiers: [
-      { duration: "45 דק׳", minutes: 45, price: 350 },
-      { duration: "60 דק׳", minutes: 60, price: 450 },
-      { duration: "90 דק׳", minutes: 90, price: 600 },
+      { duration: "ייעוץ בזום – 90 דק׳", minutes: 90, price: 400 },
+      { duration: "ייעוץ פרונטלי בקליניקה – 60 דק׳", minutes: 60, price: 400 },
     ],
     accent: "gold",
   },
