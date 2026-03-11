@@ -100,11 +100,11 @@ const CertificatesSection = () => {
                     transition={{ duration: 0.4, delay: i * 0.05 }}
                     onClick={() => setSelectedCert(cert.src)}
                   >
-                    <div className="aspect-[3/4] overflow-hidden">
+                    <div className="aspect-[3/4] overflow-hidden bg-muted/30">
                       <img
                         src={cert.src}
                         alt={cert.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
                     </div>
