@@ -36,6 +36,8 @@ const certificates = [
   { src: cert12, title: "תעודת הוקרה והערכה - משרד הבריאות מנהל האחיות" },
   { src: cert13, title: "AromaTouch Technique Online Course - doTERRA" },
   { src: cert14, title: "AromaTouch Technique® Certification - doTERRA" },
+  { src: cert15, title: "Certificate - Japanese Head Spa" },
+  { src: cert16, title: "תעודת סיום קורס - עיסוי קצוות הוליסטי" },
 ];
 
 const CertificatesSection = () => {
