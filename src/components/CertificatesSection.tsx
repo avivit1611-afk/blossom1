@@ -42,7 +42,7 @@ const certificates: { src: string; title: string; redactId?: { top: string; left
 
 const CertificatesSection = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selectedCert, setSelectedCert] = useState<string | null>(null);
+  const [selectedCert, setSelectedCert] = useState<{ src: string; redactId?: { top: string; left: string; width: string; height: string } } | null>(null);
 
   return (
     <section id="certificates" className="relative py-14 bg-accent/30" dir="rtl">
