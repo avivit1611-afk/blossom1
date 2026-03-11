@@ -49,8 +49,8 @@ const treatments: Treatment[] = [
     description: "מדיטציה מודרכת המותאמת אישית לצרכים שלך. שילוב טכניקות נשימה, דמיון מודרך והרפיה עמוקה.",
     benefits: ["הרגעת מערכת העצבים", "שיפור מיקוד וריכוז", "הפחתת חרדה ומתח", "חיבור פנימי עמוק"],
     priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 150 },
-      { duration: "60 דק׳", minutes: 60, price: 300 },
+      { duration: "קבוצתי", minutes: 60, price: 150 },
+      { duration: "פרטני", minutes: 60, price: 250 },
     ],
     accent: "sage",
   },
