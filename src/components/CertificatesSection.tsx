@@ -21,7 +21,7 @@ import cert14 from "@/assets/certificates/cert-14.jpg";
 import cert15 from "@/assets/certificates/cert-15.jpg";
 import cert16 from "@/assets/certificates/cert-16.jpg";
 
-const certificates = [
+const certificates: { src: string; title: string; redactId?: { top: string; left: string; width: string; height: string } }[] = [
   { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
   { src: cert1, title: "התמחות באימון ובניהול לייזר בשיטת דרייב" },
   { src: cert2, title: "Laser Coaching and Management of Drive Method" },
@@ -36,7 +36,7 @@ const certificates = [
   { src: cert12, title: "תעודת הוקרה והערכה - משרד הבריאות מנהל האחיות" },
   { src: cert13, title: "AromaTouch Technique Online Course - doTERRA" },
   { src: cert14, title: "AromaTouch Technique® Certification - doTERRA" },
-  { src: cert15, title: "Certificate - Japanese Head Spa" },
+  { src: cert15, title: "Certificate - Japanese Head Spa", redactId: { top: "52.5%", left: "30%", width: "35%", height: "4.5%" } },
   { src: cert16, title: "תעודת סיום קורס - עיסוי קצוות הוליסטי" },
 ];
 
