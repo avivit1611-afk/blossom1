@@ -18,6 +18,8 @@ import cert11 from "@/assets/certificates/cert-11.jpg";
 import cert12 from "@/assets/certificates/cert-12.jpg";
 import cert13 from "@/assets/certificates/cert-13.jpg";
 import cert14 from "@/assets/certificates/cert-14.jpg";
+import cert15 from "@/assets/certificates/cert-15.jpg";
+import cert16 from "@/assets/certificates/cert-16.jpg";
 
 const certificates = [
   { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
@@ -34,6 +36,8 @@ const certificates = [
   { src: cert12, title: "תעודת הוקרה והערכה - משרד הבריאות מנהל האחיות" },
   { src: cert13, title: "AromaTouch Technique Online Course - doTERRA" },
   { src: cert14, title: "AromaTouch Technique® Certification - doTERRA" },
+  { src: cert15, title: "Certificate - Japanese Head Spa" },
+  { src: cert16, title: "תעודת סיום קורס - עיסוי קצוות הוליסטי" },
 ];
 
 const CertificatesSection = () => {
@@ -86,7 +90,7 @@ const CertificatesSection = () => {
               transition={{ duration: 0.5, ease: "easeInOut" }}
               className="overflow-hidden"
             >
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 pt-10">
+              <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-3 pt-10">
                 {certificates.map((cert, i) => (
                   <motion.div
                     key={i}
