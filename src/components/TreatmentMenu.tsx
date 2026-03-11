@@ -177,7 +177,7 @@ const treatments: Treatment[] = [
     priceTiers: [
       { duration: "ייעוץ בזום – 90 דק׳", minutes: 90, price: 400 },
       { duration: "ייעוץ פרונטלי בקליניקה – 60 דק׳", minutes: 60, price: 400 },
-      { duration: "ביקור בית – לפי שאלת ייעוץ וזמן", minutes: 0, price: 0 },
+      { duration: "ביקור בית – שאלת ייעוץ וזמן תמיכה", minutes: 0, price: 0 },
     ],
     accent: "gold",
   },
