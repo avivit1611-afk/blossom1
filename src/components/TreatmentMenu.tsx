@@ -492,7 +492,7 @@ const TreatmentMenu = () => {
               { title: "סדרת סאונד הילינג", desc: "סדרה של 6 טיפולי סאונד הילינג לאיזון עמוק ושחרור מתחים", count: "6 טיפולים", duration: "60 דקות לטיפול", price: "₪2,000", oldPrice: "במקום ₪2,700", accent: "sage" as const, delay: 0.1 },
               { title: "סדרת ספא ראש יפני", desc: "סדרה של 4 טיפולי ספא ראש יפני לשחרור מתחים עמוק", count: "4 טיפולים", duration: "45 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "gold" as const, delay: 0.2 },
               { title: "סדרת Sculptural Massage", desc: "סדרה של 4 טיפולי פיסול פנים לחיזוק ומיצוק", count: "4 טיפולים", duration: "45 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "sage" as const, delay: 0.3 },
-              { title: "סדרת עיסוי קצוות", desc: "סדרה של 4 טיפולי עיסוי קצוות לשחרור מתחים עמוק", count: "4 טיפולים", duration: "45 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "gold" as const, delay: 0.4 },
+              { title: "סדרת עיסוי קצוות", desc: "סדרה של 4 טיפולי עיסוי קצוות לשחרור מתחים עמוק", count: "4 טיפולים", duration: "60 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "gold" as const, delay: 0.4 },
               { title: "סדרת AromaTouch", desc: "סדרה של 6 טיפולי ארומטאצ׳ לאיזון הגוף והנפש", count: "6 טיפולים", duration: "60 דקות לטיפול", price: "₪1,800", oldPrice: "במקום ₪2,100", accent: "gold" as const, delay: 0.5 },
             ].map((s) => (
               <SeriesCard key={s.title} {...s} />
