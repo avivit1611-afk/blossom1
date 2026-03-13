@@ -71,8 +71,8 @@ const treatments: Treatment[] = [
     description: "עיסוי קצוות: חיבור פנימי דרך המגע החיצוני. טכניקת מגע עדינה המתמקדת בארבעת אזורי הקצוות – פנים, ידיים, כפות רגליים וקרקפת.",
     benefits: ["טכניקות מגע עדינות ותנועות מעגליות", "רפלקסולוגיה ונקודות לחץ", "שיפור מערכות הגוף והחיסון", "איזון עצבי והפחתת סטרס"],
     priceTiers: [
-      { duration: "40 דק׳", minutes: 40, price: 250 },
-      { duration: "50 דק׳", minutes: 50, price: 300 },
+      { duration: "60 דק׳", minutes: 60, price: 300 },
+      { duration: "90 דק׳", minutes: 90, price: 400 },
     ],
     accent: "sage",
   },
