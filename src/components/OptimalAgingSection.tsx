@@ -34,7 +34,7 @@ const OptimalAgingSection = () => {
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             אני יודעת שהזדקנות מיטבית (Optimal Aging) היא לא עניין של גנטיקה בלבד –{" "}
             <strong className="text-foreground">היא בחירה מודעת</strong>.
-            כחוקרת ומרצה בתחום הגריאטריה והלונגיבטי, אני יודעת שטיפול מניעתי
+            כחוקרת ומרצה בתחום הגריאטריה והלונגיבטי, אני מבינה שטיפול מניעתי
             ותמיכה בתאים הם המפתח לחיים מלאי חיוניות וזוהר בכל גיל. בקליניקה
             שלי, אני רותמת את הידע הרפואי המעמיק ביותר כדי{" "}
             <strong className="text-foreground">
