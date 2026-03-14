@@ -46,8 +46,8 @@ const AboutClinic = () => {
             <span className="text-[#006400] font-bold">״אביבית פדלון – רפואה אינטגרטיבית״</span>
           </p>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-4">
-            אני מחברת בין הידע הרפואי המעמיק שלי לבין עולמות הריפוי המשלימים 
-            והאימון האישי (Laser & Masterpiece Coaching).
+             אני מחברת בין הידע הרפואי המעמיק שלי לבין עולמות הריפוי המשלימים 
+             והאימון האישי.
           </p>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-6">
             אני מביאה אליך סטנדרט חדש של טיפול הוליסטי. 
