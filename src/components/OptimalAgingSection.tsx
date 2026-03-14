@@ -19,7 +19,7 @@ const OptimalAgingSection = () => {
             הזדקנות מיטבית – Optimal Aging
           </h2>
           <p className="text-lg text-secondary font-semibold mb-8">
-            ידעת שגוף האדם מתחיל את תהליכי ההזדקנות שלו כבר בגיל 20?
+            מתוך ידיעה שגוף האדם מתחיל תהליך הזדקנות כבר בגיל 20
           </p>
         </motion.div>
 
@@ -32,7 +32,7 @@ const OptimalAgingSection = () => {
         >
           <Leaf className="w-7 h-7 text-secondary mx-auto mb-4" />
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            הזדקנות מיטבית (Optimal Aging) היא לא עניין של גנטיקה בלבד –{" "}
+            אני יודעת שהזדקנות מיטבית (Optimal Aging) היא לא עניין של גנטיקה בלבד –{" "}
             <strong className="text-foreground">היא בחירה מודעת</strong>.
             כחוקרת ומרצה בתחום הגריאטריה והלונגיבטי, אני יודעת שטיפול מניעתי
             ותמיכה בתאים הם המפתח לחיים מלאי חיוניות וזוהר בכל גיל. בקליניקה
