@@ -65,7 +65,7 @@ const HeroSection = () => {
               חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
             </p>
             <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-3">
-              מרחב שקט ומעוצב שמאפשר לגוף להרפות, למתח להתפוגג ולאנרגיה להתחדש.
+              מרחב ריפוי אינטגרטיבי שבו מדע, נשמה ותודעה נפגשים, ומוביל אנשים לצמיחה, בחירה חופשית ויצירה מודעת של חיים בריאים, שקטים ומדויקים.
             </p>
             <p className="text-lg md:text-xl font-bold text-primary max-w-xl leading-relaxed mb-4">
               ידעת שגוף האדם מתחיל את תהליכי ההזדקנות שלו כבר בגיל <span className="text-2xl md:text-3xl">20</span>?
