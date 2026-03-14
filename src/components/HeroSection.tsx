@@ -64,9 +64,27 @@ const HeroSection = () => {
             <p className="text-lg md:text-xl text-secondary font-semibold mb-2">
               חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
             </p>
-            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-3">
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
               מרחב ריפוי אינטגרטיבי שבו מדע, נשמה ותודעה נפגשים, ומוביל אנשים לצמיחה, בחירה חופשית ויצירה מודעת של חיים בריאים, שקטים ומדויקים.
             </p>
+            <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-4">
+              <motion.a
+                href="#treatments"
+                className="inline-block bg-primary text-primary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-primary/90 transition-colors shadow-lg"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                גלו את מעטפת הטיפולים
+              </motion.a>
+              <motion.a
+                href="#treatment-series"
+                className="inline-block bg-secondary text-secondary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-secondary/90 transition-colors shadow-lg"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                סדרות טיפולים
+              </motion.a>
+            </div>
             <p className="text-lg md:text-xl font-bold text-primary max-w-xl leading-relaxed mb-4">
               מתוך ידיעה שגוף האדם מתחיל תהליך הזדקנות כבר בגיל <span className="text-2xl md:text-3xl">20</span>
             </p>
