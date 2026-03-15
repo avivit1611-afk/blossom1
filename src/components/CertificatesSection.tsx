@@ -25,8 +25,8 @@ import cert18 from "@/assets/certificates/cert-18.jpg";
 
 const certificates: { src: string; title: string; redactId?: { top: string; left: string; width: string; height: string } }[] = [
   { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
-  { src: cert17, title: "תואר שני MSN בסיעוד - המרכז האקדמי לב", redactId: { top: "44.5%", left: "32%", width: "30%", height: "3%" } },
-  { src: cert18, title: "תואר ראשון B.A. במינהל מערכות בריאות - אוניברסיטת אריאל", redactId: { top: "30%", left: "25%", width: "40%", height: "3.5%" } },
+  { src: cert17, title: "תואר שני MSN בסיעוד - המרכז האקדמי לב" },
+  { src: cert18, title: "תואר ראשון B.A. במינהל מערכות בריאות - אוניברסיטת אריאל" },
   { src: cert1, title: "התמחות באימון ובניהול לייזר בשיטת דרייב" },
   { src: cert2, title: "Laser Coaching and Management of Drive Method" },
   { src: cert3, title: 'מאמנת מוסמכת בשיטת "מאסטר-פיס"' },
