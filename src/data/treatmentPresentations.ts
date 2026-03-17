@@ -258,6 +258,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "דיקור קוסמטי אנטי איג׳ינג-אקופונקטורה": {
+    id: "cosmetic-acupuncture",
+    name: "דיקור קוסמטי: יופי טבעי ובריאות מהשורש",
+    slides: [
+      {
+        type: "image",
+        src: cosmeticAcupunctureImg,
+      },
+    ],
+  },
 };
 
 // Helper function to check if a treatment has a presentation
