@@ -114,7 +114,6 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="050-1234567"
-                    required
                   />
                 </div>
 
