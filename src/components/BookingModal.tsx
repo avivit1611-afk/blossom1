@@ -128,7 +128,6 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="your@email.com"
-                    required
                   />
                 </div>
 
