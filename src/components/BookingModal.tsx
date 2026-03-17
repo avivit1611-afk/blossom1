@@ -100,7 +100,6 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="הכניסו את שמכם"
-                    required
                   />
                 </div>
 
@@ -115,7 +114,6 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="050-1234567"
-                    required
                   />
                 </div>
 
@@ -130,7 +128,6 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="your@email.com"
-                    required
                   />
                 </div>
 
