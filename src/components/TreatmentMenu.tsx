@@ -473,7 +473,7 @@ const TreatmentMenu = () => {
 
           <div className="grid md:grid-cols-2 gap-6">
             {[
-              { title: "סדרת עיסוי לימפטי", desc: "סדרה של 6 טיפולי עיסוי לימפטי", count: "6 טיפולים", duration: "60 דקות לטיפול", price: "₪1,800", oldPrice: "במקום ₪2,100", accent: "gold" as const, delay: 0 },
+              { title: "סדרת עיסוי לימפטי", desc: "סדרת טיפולי עיסוי לימפטי", count: "6 טיפולים", duration: "60 דקות לטיפול", price: "₪1,800", oldPrice: "במקום ₪2,100", accent: "gold" as const, delay: 0 },
               { title: "סדרת דיקור קוסמטי אנטי אייג׳ינג", desc: "סדרה של 8 טיפולי דיקור קוסמטי אקופונקטורה", count: "8 טיפולים", duration: "90 דקות לטיפול", price: "₪3,200", oldPrice: "במקום ₪4,000", accent: "sage" as const, delay: 0.1 },
               { title: "סדרת ספא ראש יפני", desc: "סדרה של 4 טיפולי ספא ראש יפני לשחרור מתחים עמוק", count: "4 טיפולים", duration: "45 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "gold" as const, delay: 0.2 },
               { title: "סדרת Sculptural Massage", desc: "סדרה של 4 טיפולי פיסול פנים לחיזוק ומיצוק", count: "4 טיפולים", duration: "45 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "sage" as const, delay: 0.3 },
