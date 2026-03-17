@@ -19,6 +19,7 @@ import herbalBallImg2 from "@/assets/herbal-ball-infographic-2.png";
 import herbalBallImg3 from "@/assets/herbal-ball-infographic-3.png";
 import extremitiesMassageImg from "@/assets/extremities-massage-infographic.jpeg";
 import breathingImg from "@/assets/breathing-infographic.jpeg";
+import cosmeticAcupunctureImg from "@/assets/cosmetic-acupuncture-infographic.jpeg";
 
 // Treatment presentations data
 export const treatmentPresentations: Record<string, TreatmentPresentation> = {
@@ -254,6 +255,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       {
         type: "image",
         src: breathingImg,
+      },
+    ],
+  },
+  "דיקור קוסמטי אנטי איג׳ינג-אקופונקטורה": {
+    id: "cosmetic-acupuncture",
+    name: "דיקור קוסמטי: יופי טבעי ובריאות מהשורש",
+    slides: [
+      {
+        type: "image",
+        src: cosmeticAcupunctureImg,
       },
     ],
   },
