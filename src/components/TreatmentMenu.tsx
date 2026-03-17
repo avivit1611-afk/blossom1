@@ -478,6 +478,7 @@ const TreatmentMenu = () => {
               { title: "סדרת Sculptural Massage", desc: "סדרה של 4 טיפולי פיסול פנים לחיזוק ומיצוק", count: "4 טיפולים", duration: "45 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "sage" as const, delay: 0.3 },
               { title: "סדרת עיסוי קצוות", desc: "סדרה של 4 טיפולי עיסוי קצוות לשחרור מתחים עמוק", count: "4 טיפולים", duration: "60 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "gold" as const, delay: 0.4 },
               { title: "סדרת AromaTouch", desc: "סדרה של 6 טיפולי ארומטאצ׳ לאיזון הגוף והנפש", count: "6 טיפולים", duration: "60 דקות לטיפול", price: "₪1,800", oldPrice: "במקום ₪2,100", accent: "gold" as const, delay: 0.5 },
+              { title: "סדרת דיקור קוסמטי אנטי אייג׳ינג", desc: "סדרה של 8 טיפולי דיקור קוסמטי אקופונקטורה – רציפות אחת לשבועיים", count: "8 טיפולים", duration: "90 דקות לטיפול", price: "₪3,200", oldPrice: "במקום ₪4,000", accent: "sage" as const, delay: 0.6 },
             ].map((s) => (
               <SeriesCard key={s.title} {...s} />
             ))}
