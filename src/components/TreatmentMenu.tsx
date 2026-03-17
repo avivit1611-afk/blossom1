@@ -83,6 +83,7 @@ const treatments: Treatment[] = [
     priceTiers: [
       { duration: "90 דק׳", minutes: 90, price: 450 },
       { duration: "90 דק׳ משולב עיסוי קצוות", minutes: 90, price: 500 },
+      { duration: "90 דק׳ משולב טיפול תדרים", minutes: 90, price: 500 },
     ],
     accent: "gold",
   },
