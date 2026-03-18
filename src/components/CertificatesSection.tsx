@@ -43,6 +43,7 @@ const certificates: { src: string; title: string; redactId?: { top: string; left
   { src: cert14, title: "AromaTouch Technique® Certification - doTERRA" },
   { src: cert15, title: "Certificate - Japanese Head Spa", redactId: { top: "52.5%", left: "30%", width: "35%", height: "4.5%" } },
   { src: cert16, title: "תעודת סיום קורס - עיסוי קצוות הוליסטי" },
+  { src: cert19, title: "Cosmetic Acupuncture Diploma - Beauty Business School LFA" },
 ];
 
 const CertificatesSection = () => {
