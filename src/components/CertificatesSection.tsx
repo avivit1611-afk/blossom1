@@ -22,6 +22,7 @@ import cert15 from "@/assets/certificates/cert-15.jpg";
 import cert16 from "@/assets/certificates/cert-16.jpg";
 import cert17 from "@/assets/certificates/cert-17.jpg";
 import cert18 from "@/assets/certificates/cert-18.jpg";
+import cert19 from "@/assets/certificates/cert-19.png";
 
 const certificates: { src: string; title: string; redactId?: { top: string; left: string; width: string; height: string } }[] = [
   { src: cert9, title: "תעודת רישום - אחות מומחית לגריאטריה" },
