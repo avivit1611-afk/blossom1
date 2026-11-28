@@ -43,7 +43,7 @@ const AboutClinic = () => {
             בקליניקה שלי,
           </p>
           <p className="text-lg max-w-3xl mx-auto leading-relaxed mb-1">
-            <span className="text-[#006400] font-bold">״אביבית פדלון – רפואה אינטגרטיבית״</span>
+            <span className="text-primary font-bold">״אביבית פדלון – רפואה אינטגרטיבית״</span>
           </p>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-4">
              אני מחברת בין הידע הרפואי המעמיק שלי לבין עולמות הריפוי המשלימים 

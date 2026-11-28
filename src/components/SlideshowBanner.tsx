@@ -76,18 +76,17 @@ const SlideshowBanner = () => {
                 {/* שכבת כיסוי לטלפון בשקף 9 */}
                 {currentIndex === 8 && (
                   <div 
-                    className="absolute flex items-center justify-center"
+                    className="absolute flex items-center justify-center bg-background"
                     style={{ 
                       top: '57%', 
                       left: '50%', 
                       transform: 'translate(-50%, -50%)',
-                      backgroundColor: 'rgba(245, 242, 235, 1)',
                       padding: '10px 32px',
                       borderRadius: '4px',
                       width: '75%',
                     }}
                   >
-                    <span className="text-[#1a6b5a] font-bold text-lg md:text-2xl" dir="rtl">
+                    <span className="text-primary font-bold text-lg md:text-2xl" dir="rtl">
                       לקביעת תור וייעוץ: 052-7295559
                     </span>
                   </div>

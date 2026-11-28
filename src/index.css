@@ -6,50 +6,50 @@
 
 @layer base {
   :root {
-    /* Based on logo colors - teal/navy, sage green, bronze/gold */
-    --background: 45 20% 96%;
-    --foreground: 200 50% 15%;
+    /* Blossom palette: forest green, warm gold, blush pink and ivory */
+    --background: 32 70% 96%;
+    --foreground: 158 65% 14%;
 
-    --card: 45 15% 93%;
-    --card-foreground: 200 50% 15%;
+    --card: 30 55% 92%;
+    --card-foreground: 158 65% 14%;
 
-    --popover: 45 20% 96%;
-    --popover-foreground: 200 50% 15%;
+    --popover: 32 70% 96%;
+    --popover-foreground: 158 65% 14%;
 
-    /* Primary: Dark teal from dragonfly */
-    --primary: 175 45% 25%;
-    --primary-foreground: 45 20% 96%;
+    /* Primary: Deep forest green from the lettering */
+    --primary: 158 68% 16%;
+    --primary-foreground: 35 75% 96%;
 
-    /* Secondary: Bronze/gold from logo circle */
-    --secondary: 30 45% 45%;
-    --secondary-foreground: 45 20% 96%;
+    /* Secondary: Rich metallic gold, darkened for readable text */
+    --secondary: 37 62% 32%;
+    --secondary-foreground: 35 75% 96%;
 
-    --muted: 45 15% 88%;
-    --muted-foreground: 200 20% 40%;
+    --muted: 30 35% 88%;
+    --muted-foreground: 155 20% 32%;
 
-    /* Accent: Sage green from wings */
-    --accent: 160 25% 85%;
-    --accent-foreground: 200 50% 15%;
+    /* Accent: Soft blush from the flowers and dragonfly wings */
+    --accent: 14 65% 90%;
+    --accent-foreground: 158 65% 14%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 45 20% 85%;
-    --input: 45 20% 85%;
-    --ring: 175 45% 25%;
+    --border: 35 35% 82%;
+    --input: 35 35% 82%;
+    --ring: 158 68% 16%;
 
     --radius: 0.75rem;
 
-    /* Custom colors from logo */
-    --teal: 175 45% 25%;
-    --teal-light: 175 30% 90%;
-    --sage: 160 30% 45%;
-    --sage-light: 160 25% 90%;
-    --gold: 30 50% 45%;
-    --gold-light: 35 40% 88%;
-    --navy: 200 50% 20%;
-    --cream: 45 30% 95%;
-    --warm: 40 25% 92%;
+    /* Supporting tones sampled from the floral artwork */
+    --teal: 158 68% 16%;
+    --teal-light: 150 25% 90%;
+    --sage: 77 22% 36%;
+    --sage-light: 72 25% 88%;
+    --gold: 39 65% 45%;
+    --gold-light: 38 60% 88%;
+    --navy: 158 55% 16%;
+    --cream: 33 70% 96%;
+    --warm: 14 55% 92%;
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -62,25 +62,25 @@
   }
 
   .dark {
-    --background: 200 30% 8%;
-    --foreground: 45 20% 92%;
-    --card: 200 25% 12%;
-    --card-foreground: 45 20% 92%;
-    --popover: 200 30% 8%;
-    --popover-foreground: 45 20% 92%;
-    --primary: 175 40% 45%;
-    --primary-foreground: 200 30% 8%;
-    --secondary: 30 40% 50%;
-    --secondary-foreground: 200 30% 8%;
-    --muted: 200 20% 18%;
-    --muted-foreground: 45 15% 60%;
-    --accent: 160 20% 20%;
-    --accent-foreground: 45 20% 92%;
+    --background: 158 45% 8%;
+    --foreground: 35 60% 92%;
+    --card: 158 35% 12%;
+    --card-foreground: 35 60% 92%;
+    --popover: 158 45% 8%;
+    --popover-foreground: 35 60% 92%;
+    --primary: 42 55% 62%;
+    --primary-foreground: 158 55% 10%;
+    --secondary: 15 45% 72%;
+    --secondary-foreground: 158 55% 10%;
+    --muted: 158 25% 18%;
+    --muted-foreground: 32 25% 68%;
+    --accent: 12 25% 22%;
+    --accent-foreground: 35 60% 92%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 200 20% 20%;
-    --input: 200 20% 20%;
-    --ring: 175 40% 45%;
+    --border: 158 20% 24%;
+    --input: 158 20% 24%;
+    --ring: 42 55% 62%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
