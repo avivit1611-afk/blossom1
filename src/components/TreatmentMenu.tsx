@@ -331,7 +331,7 @@ const SeriesCard = ({ title, desc, count, duration, price, oldPrice, accent, del
   const [showPrice, setShowPrice] = useState(false);
   const borderClass = accent === "gold" ? "border-gold/40" : "border-sage/40";
   const gradientClass = accent === "gold" ? "from-gold-light/50" : "from-sage-light/50";
-  const badgeBg = accent === "gold" ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground";
+  const badgeBg = accent === "gold" ? "bg-gold-light text-foreground" : "bg-sage-light text-primary";
   const priceBorder = accent === "gold" ? "border-gold/20" : "border-sage/20";
 
   return (

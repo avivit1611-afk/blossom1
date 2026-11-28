@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
-import profileImg from "@/assets/avivit-profile.jpg";
+import profileAsset from "@/assets/avivit-brand-portrait.png.asset.json";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
+
+const profileImg = profileAsset.url;
 
 const HeroSection = () => {
   return (
@@ -70,7 +72,7 @@ const HeroSection = () => {
             <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-4">
               <motion.a
                 href="#treatments"
-                className="inline-block bg-primary text-primary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-primary/90 transition-colors shadow-lg"
+                className="inline-block bg-sage-light text-primary border border-primary/15 px-8 py-4 rounded-full text-lg font-medium hover:bg-sage-light/70 transition-colors shadow-lg"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -78,7 +80,7 @@ const HeroSection = () => {
               </motion.a>
               <motion.a
                 href="#treatment-series"
-                className="inline-block bg-secondary text-secondary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-secondary/90 transition-colors shadow-lg"
+                className="inline-block bg-gold-light text-foreground border border-secondary/15 px-8 py-4 rounded-full text-lg font-medium hover:bg-gold-light/70 transition-colors shadow-lg"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.98 }}
               >

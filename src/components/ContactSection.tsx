@@ -34,7 +34,7 @@ const ContactSection = () => {
             {/* Book Appointment Button */}
             <button
               onClick={() => setIsBookingOpen(true)}
-              className="inline-flex items-center gap-3 bg-primary text-primary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-primary/90 transition-colors shadow-lg hover:shadow-xl hover:scale-105 transform duration-200"
+              className="inline-flex items-center gap-3 bg-sage-light text-primary border border-primary/15 px-8 py-4 rounded-full text-lg font-medium hover:bg-sage-light/70 transition-colors shadow-lg hover:shadow-xl hover:scale-105 transform duration-200"
             >
               <Calendar className="w-5 h-5" />
               קבעו תור עכשיו
@@ -44,14 +44,14 @@ const ContactSection = () => {
               href="https://wa.me/972527295559"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-secondary text-secondary-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-secondary/90 transition-colors shadow-md"
+              className="inline-flex items-center gap-3 bg-gold-light text-foreground border border-secondary/15 px-8 py-4 rounded-full text-lg font-medium hover:bg-gold-light/70 transition-colors shadow-md"
             >
               <MessageCircle className="w-5 h-5" />
               שלחו הודעה בוואטסאפ
             </a>
             <a
               href="tel:+972527295559"
-              className="inline-flex items-center gap-3 border-2 border-primary text-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-primary hover:text-primary-foreground transition-colors"
+              className="inline-flex items-center gap-3 border-2 border-primary/30 text-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-sage-light hover:text-primary transition-colors"
             >
               <Phone className="w-5 h-5" />
               התקשרו עכשיו

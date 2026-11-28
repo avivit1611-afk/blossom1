@@ -72,10 +72,11 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header */}
-              <div className="bg-primary p-6 text-primary-foreground">
+              <div className="bg-accent p-6 text-accent-foreground">
                 <button
                   onClick={onClose}
-                  className="absolute top-4 left-4 p-2 rounded-full hover:bg-primary-foreground/20 transition-colors"
+                  className="absolute top-4 left-4 p-2 rounded-full hover:bg-background/50 transition-colors"
+                  aria-label="סגירת חלון קביעת תור"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -83,7 +84,7 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                   <Calendar className="w-8 h-8" />
                   <div>
                     <h2 className="text-xl font-bold">קביעת תור</h2>
-                    <p className="text-sm text-primary-foreground/80">מלאו את הפרטים ואחזור אליכם בהקדם</p>
+                    <p className="text-sm text-muted-foreground">מלאו את הפרטים ואחזור אליכם בהקדם</p>
                   </div>
                 </div>
               </div>
@@ -160,7 +161,7 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
 
                 <Button
                   type="submit"
-                  className="w-full mt-6"
+                  className="w-full mt-6 bg-sage-light text-primary border border-primary/15 hover:bg-sage-light/70"
                   size="lg"
                   disabled={isSubmitting}
                 >
