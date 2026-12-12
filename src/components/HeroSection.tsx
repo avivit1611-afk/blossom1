@@ -63,6 +63,9 @@ const HeroSection = () => {
             <p className="text-2xl md:text-3xl font-bold mb-2 text-primary" dir="ltr">
               BLOSSOM-AVIVIT FADLON
             </p>
+            <p className="text-xl md:text-2xl font-semibold mb-2 text-primary">
+              הילינג ספא אינטגרטיבי
+            </p>
             <p className="text-lg md:text-xl text-secondary font-semibold mb-2">
               חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
             </p>
