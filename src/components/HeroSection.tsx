@@ -60,8 +60,8 @@ const HeroSection = () => {
             transition={{ duration: 0.8, delay: 0.3 }}
           >
             
-            <p className="text-2xl md:text-3xl font-bold mb-2 text-primary">
-              הילינג ספא אינטגרטיבי
+            <p className="text-2xl md:text-3xl font-bold mb-2 text-primary" dir="ltr">
+              BLOSSOM-AVIVIT FADLON
             </p>
             <p className="text-lg md:text-xl text-secondary font-semibold mb-2">
               חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
