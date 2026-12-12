@@ -1,8 +1,6 @@
 import { motion } from "framer-motion";
-import profileAsset from "@/assets/avivit-brand-portrait.png.asset.json";
+import profileImg from "@/assets/avivit-brand-portrait.jpeg";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
-
-const profileImg = profileAsset.url;
 
 const HeroSection = () => {
   return (
@@ -88,6 +86,14 @@ const HeroSection = () => {
                 whileTap={{ scale: 0.98 }}
               >
                 סדרות טיפולים
+              </motion.a>
+              <motion.a
+                href="#contact"
+                className="inline-block border-2 border-primary/30 text-primary px-8 py-4 rounded-full text-lg font-medium hover:bg-sage-light/70 transition-colors shadow-md"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                קבעו תור / צרו קשר
               </motion.a>
             </div>
             <p className="text-lg md:text-xl font-bold text-primary max-w-xl leading-relaxed mb-4">

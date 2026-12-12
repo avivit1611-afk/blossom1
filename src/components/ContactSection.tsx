@@ -41,7 +41,7 @@ const ContactSection = () => {
             </button>
 
             <a
-              href="https://wa.me/972527295559"
+              href={`https://wa.me/972527295559?text=${encodeURIComponent("שלום אביבית, הגעתי דרך האתר שלך ואשמח לקבוע תור")}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-3 bg-gold-light text-foreground border border-secondary/15 px-8 py-4 rounded-full text-lg font-medium hover:bg-gold-light/70 transition-colors shadow-md"
@@ -54,19 +54,28 @@ const ContactSection = () => {
               className="inline-flex items-center gap-3 border-2 border-primary/30 text-foreground px-8 py-4 rounded-full text-lg font-medium hover:bg-sage-light hover:text-primary transition-colors"
             >
               <Phone className="w-5 h-5" />
-              התקשרו עכשיו
+              התקשרו: 052-729-5559
             </a>
           </motion.div>
 
           <motion.div
-            className="mt-12 flex items-center justify-center gap-2 text-muted-foreground"
+            className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-muted-foreground text-sm md:text-base"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.4 }}
           >
-            <MapPin className="w-4 h-4" />
-            <span>גם טיפולים מרחוק זמינים</span>
+            <div className="flex items-center gap-2">
+              <MapPin className="w-4 h-4 text-primary" />
+              <span>אשוח 30, כפר יונה</span>
+            </div>
+            <a
+              href="mailto:avivit1611@gmail.com"
+              className="hover:text-primary transition-colors underline-offset-4 hover:underline"
+              dir="ltr"
+            >
+              avivit1611@gmail.com
+            </a>
           </motion.div>
         </div>
       </section>

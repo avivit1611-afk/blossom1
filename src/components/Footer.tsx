@@ -1,12 +1,27 @@
-import logoAsset from "@/assets/blossom-logo.png.asset.json";
-
-const logo = logoAsset.url;
+const logo = "/favicon.png";
 
 const Footer = () => {
   return (
-    <footer className="py-10 bg-sage-light/60 text-muted-foreground" dir="rtl">
+    <footer className="py-10 pb-24 sm:pb-10 bg-sage-light/60 text-muted-foreground" dir="rtl">
       <div className="max-w-6xl mx-auto px-6 flex flex-col items-center gap-4">
         <img src={logo} alt="אביבית פדלון" className="w-16 h-16 rounded-lg object-contain bg-background/70" />
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
+          <a href="tel:+972527295559" className="hover:text-primary transition-colors">
+            052-729-5559
+          </a>
+          <a
+            href={`https://wa.me/972527295559?text=${encodeURIComponent("שלום אביבית, הגעתי דרך האתר שלך ואשמח לפרטים נוספים")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-primary transition-colors"
+          >
+            וואטסאפ
+          </a>
+          <a href="mailto:avivit1611@gmail.com" className="hover:text-primary transition-colors" dir="ltr">
+            avivit1611@gmail.com
+          </a>
+          <span>אשוח 30, כפר יונה</span>
+        </div>
         <p className="text-sm text-center">
           © {new Date().getFullYear()} אביבית פדלון — רפואה אינטגרטיבית. כל הזכויות שמורות.
         </p>

@@ -1,245 +1,331 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
-import { Clock, ChevronDown, ChevronUp, Sparkles, Eye } from "lucide-react";
+import {
+  Clock,
+  ChevronDown,
+  ChevronUp,
+  Sparkles,
+  Eye,
+  Heart,
+  Flower2,
+  Sun,
+  MessageCircle,
+  MapPin,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import TreatmentDetailModal from "./TreatmentDetailModal";
-import { hasTreatmentPresentation, getTreatmentPresentation } from "@/data/treatmentPresentations";
+import {
+  hasTreatmentPresentation,
+  getTreatmentPresentation,
+} from "@/data/treatmentPresentations";
 
 interface PriceTier {
-  duration: string;
-  minutes: number;
+  duration?: string;
   price: number;
 }
 
 interface Treatment {
   name: string;
+  durationSummary?: string;
+  priceSummary: string;
   description: string;
   benefits: string[];
   priceTiers: PriceTier[];
   accent: "gold" | "sage";
-  hidden?: boolean;
-  priceLocked?: boolean;
 }
 
-const treatments: Treatment[] = [
-  // === סאונד הילינג ===
+interface TreatmentPackage {
+  title: string;
+  duration: string;
+  price: string;
+  oldPrice: string;
+}
+
+interface TreatmentCategoryGroup {
+  id: string;
+  label: string;
+  subtitle?: string;
+  icon: "flower" | "heart" | "sun";
+  treatments: Treatment[];
+  packages: TreatmentPackage[];
+  packageNote: string;
+}
+
+const treatmentCategories: TreatmentCategoryGroup[] = [
   {
-    name: "טיפול בקערות טיבטיות וקולנים",
-    description: "ריפוי בתדרים שחודרים לעומק הרקמות ומאזנים את מרכזי האנרגיה בגוף. הצלילים יוצרים תהודה עמוקה שמשחררת מתחים.",
-    benefits: ["איזון מרכזי אנרגיה (צ׳אקרות)", "שחרור מתחים עמוקים", "שיפור איכות השינה", "הרגעת מערכת העצבים"],
-    priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 180 },
-      { duration: "45 דק׳", minutes: 45, price: 260 },
-      { duration: "60 דק׳", minutes: 60, price: 320 },
-      { duration: "90 דק׳", minutes: 90, price: 450 },
+    id: "spa-experiences",
+    label: "חוויות ספא · מותאם גם לזוגות",
+    icon: "flower",
+    treatments: [
+      {
+        name: "ספא ראש יפני",
+        durationSummary: "60 / 90 דק׳",
+        priceSummary: "450 / 550 ₪",
+        description:
+          "עיסוי אנטי-סטרס לקרקפת, בליווי ארומתרפיה וסאונד הילינג. מותאם גם כחוויה זוגית מפנקת.",
+        benefits: [
+          "שחרור מתחים בראש ובצוואר",
+          "שילוב ארומתרפיה וסאונד הילינג",
+          "שיפור מחזור הדם בקרקפת",
+          "הרגעה עמוקה ושינה טובה",
+        ],
+        priceTiers: [
+          { duration: "60 דק׳", price: 450 },
+          { duration: "90 דק׳", price: 550 },
+        ],
+        accent: "gold",
+      },
+      {
+        name: "טיפול קיצ'י",
+        durationSummary: "30 / 45 דק׳",
+        priceSummary: "200 / 300 ₪",
+        description:
+          "מגע מלטף במרקמים, משולב בתדרי אור, צליל וארומתרפיה. מותאם גם לזוגות.",
+        benefits: [
+          "מגע מלטף במרקמים מרגיעים",
+          "שילוב תדרי אור, צליל וארומתרפיה",
+          "הרפיה עמוקה והפגת סטרס",
+          "מותאם גם לחוויה זוגית",
+        ],
+        priceTiers: [
+          { duration: "30 דק׳", price: 200 },
+          { duration: "45 דק׳", price: 300 },
+        ],
+        accent: "sage",
+      },
     ],
-    accent: "sage",
+    packages: [
+      {
+        title: "ספא ראש · 5 טיפולים",
+        duration: "60 דק׳",
+        price: "1,800 ₪",
+        oldPrice: "במקום 2,250 ₪",
+      },
+      {
+        title: "קיצ'י · 5 טיפולים",
+        duration: "30 דק׳",
+        price: "750 ₪",
+        oldPrice: "במקום 1,000 ₪",
+      },
+    ],
+    packageNote: "* החבילות בתוקף ל-3 חודשים · ניתן להעברה וכמתנה 🎁",
   },
   {
-    name: "סאונד הילינג קבוצתי",
-    description: "חוויית ריפוי קבוצתית בכלי נגינה עתיקים ממזרח וממערב. מרחב משותף של הרפיה עמוקה ואיזון אנרגטי.",
-    benefits: ["חוויה קבוצתית מעצימה", "הרפיה עמוקה", "איזון אנרגטי", "מחיר נגיש"],
-    priceTiers: [
-      { duration: "60 דק׳", minutes: 60, price: 180 },
+    id: "touch-treatments",
+    label: "טיפולי מגע · 60 דק׳",
+    subtitle: "טיפולי פנים וגוף",
+    icon: "heart",
+    treatments: [
+      {
+        name: "עיסוי לימפתי – שיטת BLOSSOM",
+        durationSummary: "60 דק׳",
+        priceSummary: "500 ₪",
+        description:
+          "מגע רציף, עדין ועמוק שמכוון את הלימפה לניקוז – להפחתת היקפים ונפיחות.",
+        benefits: [
+          "לימפה + פילינג גוף – פילינג במלח בטכניקה לימפתית",
+          "לימפה + דיטוקס חימר – עטיפת חימר לניקוי ולטיהור",
+          "לימפה + מדרותרפיה – כלי עץ לעיצוב ולמיצוק הגוף",
+          "לימפה + פרסותרפיה – לחץ אוויר עדין לניקוז ולקלילות",
+        ],
+        priceTiers: [{ duration: "60 דק׳", price: 500 }],
+        accent: "gold",
+      },
+      {
+        name: "פיסול פנים",
+        durationSummary: "60 דק׳",
+        priceSummary: "500 ₪",
+        description:
+          "סקולפטור מסאז׳: עיצוב פנים, צוואר, דקולטה וקרקפת – ובסיום אפקט של הרמה, מתיחה וזוהר.",
+        benefits: [
+          "עיצוב פנים, צוואר, דקולטה וקרקפת",
+          "אפקט טבעי של הרמה ומתיחה",
+          "שיפור גמישות וזרימת הדם בעור",
+          "מראה רענן, חיוני וזוהר",
+        ],
+        priceTiers: [{ duration: "60 דק׳", price: 500 }],
+        accent: "sage",
+      },
+      {
+        name: "עיסוי קצוות",
+        durationSummary: "60 דק׳",
+        priceSummary: "500 ₪",
+        description:
+          "חיבור פנימי דרך המגע החיצוני — טכניקת מגע עדינה המתמקדת בארבעת אזורי הקצוות: פנים, ידיים, כפות רגליים וקרקפת.",
+        benefits: [
+          "טכניקות מגע עדינות ותנועות מעגליות",
+          "רפלקסולוגיה ונקודות לחץ",
+          "איזון מערכת העצבים והפחתת סטרס",
+          "שיפור החיוניות והרוגע הכללי",
+        ],
+        priceTiers: [{ duration: "60 דק׳", price: 500 }],
+        accent: "gold",
+      },
+      {
+        name: "מדרותרפיה – פיסול גוף",
+        durationSummary: "60 דק׳",
+        priceSummary: "500 ₪",
+        description:
+          "טיפול בכלי עץ אנטומיים ייעודיים לעיצוב ולמיצוק הגוף, המרצת מחזור הדם ושיפור מרקם העור.",
+        benefits: [
+          "כלי עץ לעיצוב ולמיצוק הגוף",
+          "המרצת זרימת הדם והלימפה",
+          "שיפור מרקם וגמישות העור",
+          "הרפיית שרירים ושחרור מתחים",
+        ],
+        priceTiers: [{ duration: "60 דק׳", price: 500 }],
+        accent: "sage",
+      },
     ],
-    accent: "sage",
+    packages: [
+      {
+        title: "טיפולי גוף · 5 טיפולים",
+        duration: "60 דק׳",
+        price: "2,000 ₪",
+        oldPrice: "במקום 2,500 ₪",
+      },
+    ],
+    packageNote:
+      "* החבילה בתוקף ל-3 חודשים · ניתן לבחור בין הטיפולים · ניתן להעברה וכמתנה 🎁",
   },
   {
-    name: "נשימה מודעת מדיטטיבית",
-    description: "מדיטציה מודרכת. שילוב טכניקות נשימה, דמיון מודרך והרפיה עמוקה.",
-    benefits: ["הרגעת מערכת העצבים", "שיפור מיקוד וריכוז", "הפחתת חרדה ומתח", "חיבור פנימי עמוק"],
-    priceTiers: [
-      { duration: "קבוצתי", minutes: 60, price: 150 },
-      { duration: "פרטני", minutes: 60, price: 250 },
+    id: "fir-heat-pressure",
+    label: "טיפולי חום FIR ולחץ",
+    subtitle: "היפרתרמיה — לכאבי שריר ושלד, לשחרור פאסיה ולימפה",
+    icon: "sun",
+    treatments: [
+      {
+        name: "טיפול בחום אונטסו ONETSU",
+        priceSummary: "350 ₪",
+        description:
+          "חום אינפרא אדום רחוק בעיסוי ממוקד, לשחרור שרירים ופאסיה.",
+        benefits: [
+          "חום אינפרא אדום רחוק (FIR) בעיסוי ממוקד",
+          "שחרור שרירים ופאסיה",
+          "הקלה על כאבי שריר ושלד",
+          "תמיכה בזרימת הדם והלימפה",
+        ],
+        priceTiers: [{ price: 350 }],
+        accent: "gold",
+      },
+      {
+        name: "סאונה אינפרא אדומה",
+        priceSummary: "150 ₪",
+        description:
+          "חום עמוק ומרגיע לגוף כולו בטכנולוגיית אינפרא-אדום רחוק (FIR).",
+        benefits: [
+          "חום עמוק ומרגיע לגוף כולו",
+          "תמיכה בניקוי רעלים טבעי",
+          "הרפיית שרירים והפגת עייפות",
+          "שיפור איכות השינה והחיוניות",
+        ],
+        priceTiers: [{ price: 150 }],
+        accent: "sage",
+      },
+      {
+        name: "סאונה אינפרא אדומה עם בוץ",
+        priceSummary: "200 ₪",
+        description:
+          "חום עמוק ומרגיע לגוף כולו בשילוב טיפול בוץ עשיר במינרלים לניקוי, הזנה וטיהור.",
+        benefits: [
+          "העשרת העור במינרלים טבעיים",
+          "העמקת תהליך הניקוי והטיהור",
+          "הרפיה מוגברת של השרירים והמפרקים",
+          "עור רך, חלק וקורן",
+        ],
+        priceTiers: [{ price: 200 }],
+        accent: "gold",
+      },
     ],
-    accent: "sage",
-  },
-  // === אסתטיקה הוליסטית וטיפולי גוף ===
-  {
-    name: "ספא ראש יפני",
-    description: "חוויה מרגיעה עמוקה ושחרור לחצים דרך עיסוי ממוקד בקרקפת, פנים וצוואר בטכניקה יפנית מסורתית.",
-    benefits: ["שחרור מתחים בראש ובצוואר", "שיפור מחזור הדם בקרקפת", "הרגעה עמוקה ושינה טובה", "חיזוק שורשי השיער"],
-    priceTiers: [
-      { duration: "45 דק׳", minutes: 45, price: 350 },
-      { duration: "60 דק׳", minutes: 60, price: 400 },
-      { duration: "90 דק׳", minutes: 90, price: 500 },
+    packages: [
+      {
+        title: "סאונת אינפרא · 10 כניסות",
+        duration: "עד 30 דק׳",
+        price: "1,200 ₪",
+        oldPrice: "במקום 1,500 ₪",
+      },
+      {
+        title: "פרסותרפיה · 10 טיפולים",
+        duration: "30 דק׳",
+        price: "2,000 ₪",
+        oldPrice: "במקום 2,500 ₪",
+      },
     ],
-    accent: "gold",
-  },
-  {
-    name: "עיסוי קצוות",
-    description: "עיסוי קצוות: חיבור פנימי דרך המגע החיצוני. טכניקת מגע עדינה המתמקדת בארבעת אזורי הקצוות – פנים, ידיים, כפות רגליים וקרקפת.",
-    benefits: ["טכניקות מגע עדינות ותנועות מעגליות", "רפלקסולוגיה ונקודות לחץ", "שיפור מערכות הגוף והחיסון", "איזון עצבי והפחתת סטרס"],
-    priceTiers: [
-      { duration: "60 דק׳", minutes: 60, price: 300 },
-      { duration: "90 דק׳", minutes: 90, price: 400 },
-    ],
-    accent: "sage",
-  },
-  {
-    name: "דיקור קוסמטי אנטי איג׳ינג-אקופונקטורה",
-    description: "שיטת טיפול עתיקה המשלבת בריאות ויופי. הדיקור מטפל בשורש הבעיה (איזון הגוף) כדי להשיג תוצאות חיצוניות כמו מיצוק העור, הפחתת קמטים וטיפול בבעיות עור רפואיות.",
-    benefits: ["אנטי-אייג׳ינג וזוהר טבעי לפנים", "טיפול בשורש הבעיה דרך איזון איברים פנימיים", "מענה רחב לבעיות עור (אקנה, סבוריאה, פסוריאזיס)", "סדרת 8-10 מפגשים לתוצאות מיטביות"],
-    priceTiers: [
-      { duration: "90 דק׳ משולב עיסוי קצוות", minutes: 90, price: 500 },
-      { duration: "90 דק׳ משולב טיפול תדרים", minutes: 90, price: 500 },
-    ],
-    accent: "gold",
-  },
-  {
-    name: "עיסוי לימפטי בהזרמה ידנית (שיטת בויה)",
-    description: "עיסוי עדין וממוקד המסייע בניקוז רעלים והפחתת נפיחויות. שיטת בויה מבוססת על הזרמה ידנית של מערכת הלימפה.",
-    benefits: ["ניקוז רעלים מהגוף", "הפחתת נפיחויות ובצקות", "חיזוק המערכת החיסונית", "שיפור מחזור הדם"],
-    priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 200 },
-      { duration: "45 דק׳", minutes: 45, price: 350 },
-      { duration: "60 דק׳", minutes: 60, price: 400 },
-      { duration: "90 דק׳", minutes: 90, price: 500 },
-    ],
-    accent: "gold",
-  },
-  {
-    name: "Sculptural Massage",
-    description: "פיסול פנים טבעי וחיזוק שרירי הפנים במגע עמוק ומדויק. טכניקה שמעניקה מראה צעיר ומוצק ללא ניתוח.",
-    benefits: ["פיסול והרמת קווי הפנים", "חיזוק שרירי הפנים", "שיפור גמישות העור", "מראה צעיר וזוהר"],
-    priceTiers: [
-      { duration: "45 דק׳", minutes: 45, price: 350 },
-      { duration: "60 דק׳", minutes: 60, price: 400 },
-      { duration: "75 דק׳", minutes: 75, price: 450 },
-    ],
-    accent: "sage",
-  },
-  {
-    name: "כוסות רוח וטייפינג",
-    description: "שיטות מסורתיות מוכחות לטיפול בכאב ושיפור זרימת הדם. שילוב של כוסות רוח עם טייפינג לתוצאות מיטביות.",
-    benefits: ["הקלה בכאבי שרירים ומפרקים", "שיפור זרימת הדם", "שחרור שרירים תפוסים", "הפחתת דלקות"],
-    priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 180 },
-      { duration: "45 דק׳", minutes: 45, price: 250 },
-    ],
-    accent: "gold",
-  },
-  {
-    name: "AromaTouch dōTERRA",
-    description: "טכניקת מגע ייחודית המשלבת 8 שמנים אתריים טהורים של dōTERRA לאיזון הגוף והנפש בפרוטוקול מובנה.",
-    benefits: ["איזון מערכתי של הגוף", "הפחתת מתח ולחץ", "חיזוק המערכת החיסונית", "שיפור מצב הרוח"],
-    priceTiers: [
-      { duration: "60 דק׳", minutes: 60, price: 350 },
-    ],
-    accent: "sage",
-  },
-  {
-    name: "טיפול מיטת היפוך (Inversion Table)",
-    description: "טיפול באמצעות מיטת היפוך לשחרור לחץ על עמוד השדרה ושיפור זרימת הדם. למועמדים מתאימים בלבד באישור רפואי.",
-    benefits: ["שחרור לחץ על עמוד השדרה", "שיפור זרימת הדם", "הקלה בכאבי גב", "מתיחה טבעית של הגוף"],
-    priceTiers: [],
-    accent: "sage",
-    priceLocked: true,
-  },
-  {
-    name: "טיפולים משלימים",
-    description: "טיפולים משלימים להעצמת חוויית הטיפול. כדורי מסאג׳ לשחרור שרירים עמוק, אבנים חמות להרפיה ואיזון אנרגטי וטיפול ב-Herbal Ball.",
-    benefits: ["כדורי מסאג׳ – שחרור נקודות מתח", "אבנים חמות – הרפיה עמוקה", "Herbal Ball – תרפיה בחום וצמחי מרפא", "השלמה אידיאלית לכל טיפול"],
-    priceTiers: [
-      { duration: "כדורי מסאג׳ 15 דק׳", minutes: 15, price: 100 },
-      { duration: "אבנים חמות 15 דק׳", minutes: 15, price: 100 },
-      { duration: "Herbal Ball 15 דק׳", minutes: 15, price: 100 },
-    ],
-    accent: "gold",
-  },
-  // === ליווי תודעתי ורוחני ===
-  {
-    name: "NLP ואימון אינטגרטיבי",
-    priceLocked: true,
-    description: "שינוי דפוסי חשיבה מגבילים וקידום תהליכי צמיחה אישית באמצעות כלי NLP ואימון מקצועי.",
-    benefits: ["שבירת דפוסים מגבילים", "בניית ביטחון עצמי", "בהירות בקבלת החלטות", "קידום צמיחה אישית"],
-    priceTiers: [
-      { duration: "45 דק׳", minutes: 45, price: 300 },
-      { duration: "60 דק׳", minutes: 60, price: 400 },
-    ],
-    accent: "gold",
-  },
-  {
-    name: "שחרור חסמים בעופרת",
-    description: "שיטה עתיקה לזיהוי ושחרור חסמים רגשיים ואנרגטיים. תהליך אינטואיטיבי של הקשבה פנימית וניקוי.",
-    benefits: ["זיהוי חסמים נסתרים", "שחרור מטענים רגשיים", "תחושת קלות והתחדשות", "בהירות ומיקוד"],
-    priceTiers: [
-      { duration: "45 דק׳", minutes: 45, price: 250 },
-    ],
-    accent: "sage",
-  },
-  {
-    name: "קריאה בקלפי טארוט",
-    description: "קריאה אינטואיטיבית בקלפי טארוט כמראה לנפש. כלי להבנה עמוקה של מצבים, אתגרים וכיוונים בחיים.",
-    benefits: ["מבט חדש על מצבים קיימים", "חיבור לאינטואיציה", "בהירות בקבלת החלטות", "הכוונה רוחנית"],
-    priceTiers: [
-      { duration: "30 דק׳", minutes: 30, price: 150 },
-      { duration: "60 דק׳", minutes: 60, price: 300 },
-    ],
-    accent: "gold",
-  },
-  // === מומחיות קלינית ===
-  {
-    name: "ליווי רפואי מקצועי",
-    priceLocked: false,
-    description: "ייעוץ מבוסס ידע קליני רחב של אחות מומחית עם שנים של ניסיון במערכות בריאות מובילות.",
-    benefits: ["הערכה מקצועית מקיפה", "תוכנית טיפול מותאמת אישית", "ליווי צמוד לאורך הדרך", "חיבור בין רפואה ורוח"],
-    priceTiers: [
-      { duration: "ייעוץ בזום – 90 דק׳", minutes: 90, price: 400 },
-      { duration: "ייעוץ פרונטלי בקליניקה – 60 דק׳", minutes: 60, price: 400 },
-      { duration: "ביקור בית – שאלת ייעוץ וזמן תמיכה", minutes: 0, price: 0 },
-    ],
-    accent: "gold",
-  },
-  {
-    name: "Longevity Consulting",
-    priceLocked: true,
-    description: "ייעוץ לבריאות ארוכת טווח והזדקנות מיטבית (Optimal Aging). תוכנית אישית לחיים ארוכים ובריאים.",
-    benefits: ["תוכנית בריאות ארוכת טווח", "מניעת מחלות הזדקנות", "שיפור איכות החיים", "ייעוץ תזונתי ואורח חיים"],
-    priceTiers: [
-      { duration: "שיחת ייעוץ בזום", minutes: 45, price: 0 },
-      { duration: "שיחה פרונטלית אישית", minutes: 60, price: 0 },
-    ],
-    accent: "sage",
+    packageNote: "* החבילות בתוקף ל-3 חודשים · לא ניתנות להעברה",
   },
 ];
 
-const TreatmentCard = ({ 
-  treatment, 
-  index, 
-  onOpenPresentation 
-}: { 
-  treatment: Treatment; 
-  index: number; 
+const CategoryIcon = ({ type }: { type: "flower" | "heart" | "sun" }) => {
+  if (type === "flower") return <Flower2 className="w-5 h-5" />;
+  if (type === "heart") return <Heart className="w-5 h-5" />;
+  return <Sun className="w-5 h-5" />;
+};
+
+const TreatmentCard = ({
+  treatment,
+  index,
+  onOpenPresentation,
+}: {
+  treatment: Treatment;
+  index: number;
   onOpenPresentation: (name: string) => void;
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const hasPresentation = hasTreatmentPresentation(treatment.name);
-  const accentBorder = treatment.accent === "gold" ? "border-gold/30" : "border-sage/30";
-  const accentBg = treatment.accent === "gold" ? "bg-gold-light/50" : "bg-sage-light/50";
+  const accentBorder =
+    treatment.accent === "gold" ? "border-gold/30" : "border-sage/30";
+  const accentBg =
+    treatment.accent === "gold" ? "bg-gold-light/40" : "bg-sage-light/40";
 
   return (
     <motion.div
       className={`rounded-2xl border ${accentBorder} ${accentBg} overflow-hidden`}
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
+      transition={{ duration: 0.4, delay: index * 0.06 }}
     >
-      <button
-        className="w-full text-right p-5 flex items-center justify-between gap-4"
+      <div
+        role="button"
+        tabIndex={0}
+        className="w-full text-right p-5 flex items-center justify-between gap-4 cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setIsOpen(!isOpen);
+          }
+        }}
       >
-        <div className="flex-1">
-          <h4 className="text-lg font-bold text-foreground">{treatment.name}</h4>
-          <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{treatment.description}</p>
+        <div className="flex-1 min-w-0">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h4 className="text-lg md:text-xl font-bold text-foreground">
+              {treatment.name}
+            </h4>
+            {treatment.durationSummary && (
+              <span className="text-sm text-muted-foreground font-medium">
+                {treatment.durationSummary}
+              </span>
+            )}
+          </div>
+          <p className="text-sm text-muted-foreground mt-1 line-clamp-2">
+            {treatment.description}
+          </p>
         </div>
-        <div className="flex items-center gap-2">
+
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <span
+            className="text-lg md:text-xl font-bold text-secondary whitespace-nowrap"
+            dir="rtl"
+          >
+            {treatment.priceSummary}
+          </span>
           {hasPresentation && (
             <Button
               variant="ghost"
               size="sm"
-              className="text-primary hover:text-primary/80"
+              className="text-primary hover:text-primary/80 px-2"
+              aria-label={`צפייה במצגת על ${treatment.name}`}
               onClick={(e) => {
                 e.stopPropagation();
                 onOpenPresentation(treatment.name);
@@ -254,7 +340,7 @@ const TreatmentCard = ({
             <ChevronDown className="w-5 h-5 text-muted-foreground" />
           )}
         </div>
-      </button>
+      </div>
 
       <AnimatePresence>
         {isOpen && (
@@ -265,16 +351,19 @@ const TreatmentCard = ({
             transition={{ duration: 0.3 }}
             className="overflow-hidden"
           >
-            <div className="px-5 pb-5 space-y-4">
+            <div className="px-5 pb-5 space-y-4 border-t border-border/40 pt-4">
               {treatment.benefits.length > 0 && (
                 <div>
                   <h5 className="text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-primary" />
                     עם מה יוצאים מהטיפול
                   </h5>
-                  <ul className="grid grid-cols-2 gap-1.5">
+                  <ul className="grid sm:grid-cols-2 gap-1.5">
                     {treatment.benefits.map((b) => (
-                      <li key={b} className="text-sm text-muted-foreground flex items-start gap-1.5">
+                      <li
+                        key={b}
+                        className="text-sm text-muted-foreground flex items-start gap-1.5"
+                      >
                         <span className="text-primary mt-0.5">✦</span>
                         {b}
                       </li>
@@ -282,32 +371,32 @@ const TreatmentCard = ({
                   </ul>
                 </div>
               )}
-              {treatment.priceTiers.length > 0 && <div>
-                <h5 className="text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-primary" />
-                  {treatment.priceLocked ? "משך הטיפול" : "משך ומחיר"}
-                </h5>
-                <div className="flex flex-wrap gap-2">
-                  {treatment.priceTiers.map((tier) => (
-                    <div
-                      key={tier.duration}
-                      className="bg-background rounded-xl px-4 py-2.5 text-center border border-border min-w-[100px]"
-                    >
-                      <div className="text-xs text-muted-foreground">{tier.duration}</div>
-                      {!treatment.priceLocked && tier.price > 0 && (
-                        <div className="text-lg font-bold text-foreground">₪{tier.price}</div>
-                      )}
-                      {!treatment.priceLocked && tier.price === 0 && (
-                        <div className="text-xs font-medium text-muted-foreground mt-1">בהתאמה אישית</div>
-                      )}
-                    </div>
-                  ))}
-                </div>
-                {treatment.priceLocked && (
-                  <p className="text-xs text-muted-foreground mt-2">* המחיר נקבע בהתאם לתוכנית הטיפול האישית</p>
-                )}
-              </div>}
 
+              {treatment.priceTiers.length > 0 && (
+                <div>
+                  <h5 className="text-sm font-semibold text-foreground mb-2 flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-primary" />
+                    משך ומחיר
+                  </h5>
+                  <div className="flex flex-wrap gap-2">
+                    {treatment.priceTiers.map((tier, idx) => (
+                      <div
+                        key={tier.duration ?? idx}
+                        className="bg-background rounded-xl px-4 py-2.5 text-center border border-border min-w-[100px]"
+                      >
+                        {tier.duration && (
+                          <div className="text-xs text-muted-foreground">
+                            {tier.duration}
+                          </div>
+                        )}
+                        <div className="text-lg font-bold text-foreground">
+                          {tier.price} ₪
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </motion.div>
         )}
@@ -316,85 +405,44 @@ const TreatmentCard = ({
   );
 };
 
-interface SeriesCardProps {
-  title: string;
-  desc: string;
-  count: string;
-  duration: string;
-  price: string;
-  oldPrice: string;
-  accent: "gold" | "sage";
+const PackageRow = ({
+  pkg,
+  delay,
+}: {
+  pkg: TreatmentPackage;
   delay: number;
-}
-
-const SeriesCard = ({ title, desc, count, duration, price, oldPrice, accent, delay }: SeriesCardProps) => {
-  const [showPrice, setShowPrice] = useState(false);
-  const borderClass = accent === "gold" ? "border-gold/40" : "border-sage/40";
-  const gradientClass = accent === "gold" ? "from-gold-light/50" : "from-sage-light/50";
-  const badgeBg = accent === "gold" ? "bg-gold-light text-foreground" : "bg-sage-light text-primary";
-  const priceBorder = accent === "gold" ? "border-gold/20" : "border-sage/20";
-
-  return (
-    <motion.div
-      className={`rounded-2xl border-2 ${borderClass} bg-gradient-to-br ${gradientClass} to-background p-6 relative overflow-hidden`}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay }}
-    >
-      <div className={`absolute top-3 left-3 ${badgeBg} text-xs font-bold px-3 py-1 rounded-full`}>
-        חיסכון!
+}) => (
+  <motion.div
+    className="rounded-2xl border-2 border-secondary/35 bg-gradient-to-l from-gold-light/80 via-gold-light/55 to-background px-5 py-4 flex items-center justify-between gap-4 shadow-sm"
+    initial={{ opacity: 0, y: 12 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.4, delay }}
+  >
+    <div className="flex items-center gap-2.5 flex-wrap">
+      <span className="text-primary font-bold text-base">✦</span>
+      <span className="text-base md:text-lg font-bold text-foreground">
+        {pkg.title}
+      </span>
+      <span className="text-sm text-muted-foreground font-medium">
+        {pkg.duration}
+      </span>
+    </div>
+    <div className="text-left flex-shrink-0">
+      <div className="text-lg md:text-xl font-bold text-primary whitespace-nowrap">
+        {pkg.price}
       </div>
-      <h4 className="text-xl font-bold text-foreground mb-2">{title}</h4>
-      <p className="text-muted-foreground text-sm mb-4">{desc}</p>
-      <div className="space-y-2 mb-5">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <span className="text-primary">✦</span>
-          {count}
-        </div>
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Clock className="w-4 h-4 text-primary" />
-          {duration}
-        </div>
+      <div className="text-xs text-muted-foreground line-through whitespace-nowrap">
+        {pkg.oldPrice}
       </div>
-      
-      <AnimatePresence>
-        {showPrice ? (
-          <motion.div
-            className={`bg-background rounded-xl p-4 text-center border ${priceBorder} cursor-pointer`}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            onClick={() => setShowPrice(false)}
-          >
-            <div className="text-xs text-muted-foreground mb-1">מחיר לסדרה</div>
-            <div className="text-3xl font-bold text-foreground">{price}</div>
-            <div className="text-xs text-muted-foreground mt-1">{oldPrice}</div>
-          </motion.div>
-        ) : (
-          <button
-            onClick={() => setShowPrice(true)}
-            className="w-full py-3 rounded-xl border border-primary/30 text-primary font-semibold text-sm hover:bg-primary/5 transition-colors flex items-center justify-center gap-2"
-          >
-            <Eye className="w-4 h-4" />
-            לחצו לצפייה במחיר
-          </button>
-        )}
-      </AnimatePresence>
-    </motion.div>
-  );
-};
+    </div>
+  </motion.div>
+);
 
 const TreatmentMenu = () => {
-  const [selectedPresentation, setSelectedPresentation] = useState<string | null>(null);
-
-  const categories = [
-    { label: "אסתטיקה הוליסטית וטיפולי גוף", range: [3, 11] },
-    { label: "סאונד הילינג – טיפול תדרים דרך 5 חושים", range: [0, 3] },
-    { label: "ליווי תודעתי ורוחני", range: [11, 14] },
-    { label: "מומחיות קלינית ו-Longevity", range: [14, 16] },
-  ];
+  const [selectedPresentation, setSelectedPresentation] = useState<
+    string | null
+  >(null);
 
   const handleOpenPresentation = (treatmentName: string) => {
     setSelectedPresentation(treatmentName);
@@ -406,85 +454,116 @@ const TreatmentMenu = () => {
 
   return (
     <section id="treatments" className="py-14 md:py-20 bg-background" dir="rtl">
-      {/* Treatment Detail Modal */}
       <TreatmentDetailModal
         isOpen={!!selectedPresentation}
         onClose={handleClosePresentation}
-        presentation={selectedPresentation ? getTreatmentPresentation(selectedPresentation) : null}
+        presentation={
+          selectedPresentation
+            ? getTreatmentPresentation(selectedPresentation)
+            : null
+        }
       />
 
-      <div className="max-w-5xl mx-auto px-6">
+      <div className="max-w-4xl mx-auto px-6">
         <motion.div
-          className="text-center mb-14"
+          className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className="text-3xl md:text-5xl font-heebo font-bold text-foreground mb-4">
-            מעטפת הטיפולים
+          <p className="text-base md:text-lg font-semibold text-secondary mb-1">
+            הזמן שלך לפרוח
+          </p>
+          <h2 className="text-3xl md:text-5xl font-heebo font-bold text-primary mb-3">
+            תפריט טיפולים
           </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            כל טיפול מותאם אישית. לחצו על הטיפול לפרטים מלאים ומחירון.
+          <p className="text-lg md:text-xl text-secondary font-medium mb-2">
+            מרחב בוטיק אינטימי ושקט לטיפולי מגע, ספא וחום
+          </p>
+          <p className="text-sm md:text-base text-muted-foreground max-w-2xl mx-auto">
+            כל טיפול מותאם אישית. לחצו על כל טיפול לפרטים נוספים.
           </p>
         </motion.div>
 
-        {categories.map((cat, catIdx) => (
-          <div key={cat.label} className="mb-12">
-            <motion.h3
-              className="text-xl md:text-2xl font-bold text-foreground mb-5 flex items-center gap-3"
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-            >
-              <span className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold text-primary">
-                {catIdx + 1}
-              </span>
-              {cat.label}
-            </motion.h3>
-            <div className="grid gap-4">
-              {treatments.slice(cat.range[0], cat.range[1]).map((treatment, i) => (
-                <TreatmentCard
-                  key={treatment.name}
-                  treatment={treatment}
-                  index={i}
-                  onOpenPresentation={handleOpenPresentation}
-                />
-              ))}
+        <div className="space-y-12">
+          {treatmentCategories.map((category, catIdx) => (
+            <div key={category.id} className="space-y-4">
+              {/* Category Pill Header */}
+              <div className="space-y-1.5">
+                <motion.div
+                  className="inline-flex items-center gap-2.5 bg-gradient-to-l from-primary to-secondary text-primary-foreground px-6 py-2.5 rounded-full shadow-md"
+                  initial={{ opacity: 0, x: 20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <CategoryIcon type={category.icon} />
+                  <h3 className="text-lg md:text-xl font-bold">{category.label}</h3>
+                </motion.div>
+                {category.subtitle && (
+                  <p className="text-sm md:text-base text-muted-foreground pr-2">
+                    {category.subtitle}
+                  </p>
+                )}
+              </div>
+
+              {/* Treatments */}
+              <div className="grid gap-3.5">
+                {category.treatments.map((treatment, i) => (
+                  <TreatmentCard
+                    key={treatment.name}
+                    treatment={treatment}
+                    index={i}
+                    onOpenPresentation={handleOpenPresentation}
+                  />
+                ))}
+              </div>
+
+              {/* Category Packages */}
+              {category.packages.length > 0 && (
+                <div
+                  id={catIdx === 0 ? "treatment-series" : undefined}
+                  className="pt-2 space-y-2.5"
+                >
+                  {category.packages.map((pkg, pkgIdx) => (
+                    <PackageRow
+                      key={pkg.title}
+                      pkg={pkg}
+                      delay={pkgIdx * 0.08}
+                    />
+                  ))}
+                  <p className="text-xs md:text-sm text-muted-foreground pr-2 pt-1">
+                    {category.packageNote}
+                  </p>
+                </div>
+              )}
             </div>
-          </div>
-        ))}
-
-        {/* Treatment Series */}
-        <div id="treatment-series" className="mb-12">
-          <motion.h3
-            className="text-xl md:text-2xl font-bold text-foreground mb-5 flex items-center gap-3"
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <span className="w-8 h-8 rounded-full bg-accent flex items-center justify-center text-sm font-bold text-primary">
-              ★
-            </span>
-            סדרות טיפולים
-          </motion.h3>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {[
-              { title: "סדרת עיסוי לימפטי", desc: "סדרת טיפולי עיסוי לימפטי", count: "6 טיפולים", duration: "60 דקות לטיפול", price: "₪1,800", oldPrice: "במקום ₪2,100", accent: "gold" as const, delay: 0 },
-              { title: "סדרת דיקור קוסמטי אנטי אייג׳ינג", desc: "טיפולי דיקור קוסמטי אקופונקטורה", count: "8 טיפולים", duration: "90 דקות לטיפול", price: "₪3,200", oldPrice: "במקום ₪4,000", accent: "sage" as const, delay: 0.1 },
-              { title: "סדרת ספא ראש יפני", desc: "טיפולי ספא ראש יפני לשחרור מתחים עמוק", count: "4 טיפולים", duration: "45 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "gold" as const, delay: 0.2 },
-              { title: "סדרת Sculptural Massage", desc: "טיפולי פיסול פנים לחיזוק ומיצוק", count: "4 טיפולים", duration: "45 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "sage" as const, delay: 0.3 },
-              { title: "סדרת עיסוי קצוות", desc: "טיפולי עיסוי קצוות לשחרור מתחים עמוק", count: "4 טיפולים", duration: "60 דקות לטיפול", price: "₪1,200", oldPrice: "במקום ₪1,400", accent: "gold" as const, delay: 0.4 },
-              { title: "סדרת AromaTouch", desc: "טיפולי ארומטאצ׳ לאיזון הגוף והנפש", count: "6 טיפולים", duration: "60 דקות לטיפול", price: "₪1,800", oldPrice: "במקום ₪2,100", accent: "gold" as const, delay: 0.5 },
-              { title: "סדרת סאונד הילינג", desc: "טיפולי סאונד הילינג לאיזון עמוק ושחרור מתחים", count: "6 טיפולים", duration: "60 דקות לטיפול", price: "₪2,000", oldPrice: "במקום ₪2,700", accent: "sage" as const, delay: 0.6 },
-            ].map((s) => (
-              <SeriesCard key={s.title} {...s} />
-            ))}
-          </div>
+          ))}
         </div>
+
+        {/* Bottom WhatsApp & Address Bar */}
+        <motion.div
+          className="mt-12 text-center space-y-3"
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <a
+            href="https://wa.me/972527295559"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground border-2 border-secondary/50 px-8 py-3.5 rounded-full text-lg font-bold shadow-lg hover:bg-primary/90 transition-all hover:scale-[1.02]"
+          >
+            <MessageCircle className="w-5 h-5" />
+            <span>לתיאום: WhatsApp · 052-729-5559</span>
+          </a>
+          <div className="flex items-center justify-center gap-1.5 text-sm md:text-base text-muted-foreground font-medium">
+            <MapPin className="w-4 h-4 text-primary" />
+            <span>אשוח 30, כפר יונה</span>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

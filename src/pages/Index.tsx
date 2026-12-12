@@ -7,6 +7,7 @@ import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import SlideshowBanner from "@/components/SlideshowBanner";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
+import FloatingContactButton from "@/components/FloatingContactButton";
 
 const Index = () => {
   return (
@@ -29,6 +30,7 @@ const Index = () => {
       <ContactSection />
       <SlideshowBanner />
       <Footer />
+      <FloatingContactButton />
     </div>
   );
 };

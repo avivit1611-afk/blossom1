@@ -42,6 +42,26 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
       },
     ],
   },
+  "עיסוי לימפתי – שיטת BLOSSOM": {
+    id: "blossom-lymphatic",
+    name: "עיסוי לימפתי – שיטת BLOSSOM",
+    slides: [
+      {
+        type: "image",
+        src: bojaImg,
+      },
+      {
+        type: "text",
+        title: "יתרונות הטיפול",
+        content: `✦ ניקוז רעלים מהגוף בצורה טבעית
+✦ הפחתה משמעותית של נפיחויות ובצקות
+✦ חיזוק המערכת החיסונית
+✦ שיפור מחזור הדם והלימפה
+✦ הרגעת מערכת העצבים
+✦ הקלה בכאבי שרירים ומפרקים`,
+      },
+    ],
+  },
   "עיסוי לימפטי בהזרמה ידנית (שיטת בויה)": {
     id: "bowen",
     name: "שיטת בויה - עיסוי לימפטי בהזרמה ידנית",
@@ -167,6 +187,16 @@ export const treatmentPresentations: Record<string, TreatmentPresentation> = {
 • בני משפחה המחפשים ליווי מקצועי להורים מבוגרים
 • מי שעבר אירוע בריאותי ומחפש תוכנית שיקום
 • מי שמעוניין בייעוץ לגבי הזדקנות מיטבית`,
+      },
+    ],
+  },
+  "פיסול פנים": {
+    id: "face-sculpting",
+    name: "פיסול פנים טבעי",
+    slides: [
+      {
+        type: "image",
+        src: sculptorMassageImg,
       },
     ],
   },
