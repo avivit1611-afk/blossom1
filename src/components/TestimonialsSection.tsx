@@ -6,7 +6,6 @@ import {
   ExternalLink,
   MessageSquarePlus,
   CheckCircle2,
-  Lock,
   Send,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -201,7 +200,7 @@ const TestimonialsSection = () => {
       setRating(5);
       setText("");
       setSubmittedSuccess(true);
-      toast.success("תודה רבה! הרשמים נשלחו לאישור של אביבית ויופיעו באתר לאחר אישור.");
+      toast.success("תודה רבה! הרשמים שלך התקבלו בהצלחה.");
     } catch (err) {
       console.error("Failed to submit testimonial:", err);
       toast.error("אירעה שגיאה בשליחת הרשמים. נסי שוב בעוד רגע.");
@@ -370,18 +369,13 @@ const TestimonialsSection = () => {
                     </div>
                   </div>
 
-                  <div className="flex items-start gap-2 rounded-xl bg-accent/50 px-4 py-3 text-xs text-muted-foreground">
-                    <Lock className="w-4 h-4 shrink-0 text-primary mt-0.5" />
-                    <span>הרשמים נשלחים תחילה לאישור של אביבית, ויופיעו באתר רק לאחר אישורה.</span>
-                  </div>
-
                   <button
                     type="submit"
                     disabled={submitting}
                     className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground py-3 px-6 font-semibold font-heebo shadow-sm hover:opacity-95 transition-opacity disabled:opacity-60"
                   >
                     <Send className="w-4 h-4" />
-                    <span>{submitting ? "שולח..." : "שליחת רשמים לאישור"}</span>
+                    <span>{submitting ? "שולח..." : "שליחת רשמים"}</span>
                   </button>
 
                   {submittedSuccess && (
@@ -390,7 +384,7 @@ const TestimonialsSection = () => {
                       <div>
                         <p className="font-semibold">תודה רבה על השיתוף!</p>
                         <p className="text-emerald-800/90 text-xs mt-0.5">
-                          הרשמים שלך התקבלו בהצלחה ויופיעו באתר מיד לאחר האישור של אביבית.
+                          הרשמים שלך התקבלו בהצלחה. תודה ששיתפת את החוויה שלך!
                         </p>
                       </div>
                     </div>
