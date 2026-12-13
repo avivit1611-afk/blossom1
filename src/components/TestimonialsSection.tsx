@@ -1,8 +1,11 @@
-import { Quote, FileText, ChevronDown } from "lucide-react";
+import { Quote, FileText, ChevronDown, Star, ExternalLink } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import testimonialLetter from "@/assets/testimonial-letter.jpeg";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
+
+// Paste your Google Business Profile review link here (e.g. https://g.page/r/.../review)
+const GOOGLE_REVIEWS_URL = "";
 
 const testimonials = [
   {
@@ -61,6 +64,23 @@ const LetterImage = () => {
 const TestimonialsSection = () => {
   const [isOpen, setIsOpen] = useState(false);
 
+  useEffect(() => {
+    const openFromNavigation = () => setIsOpen(true);
+    const checkHash = () => {
+      if (window.location.hash === "#testimonials") {
+        setIsOpen(true);
+      }
+    };
+
+    checkHash();
+    window.addEventListener("hashchange", checkHash);
+    window.addEventListener("open-testimonials", openFromNavigation);
+    return () => {
+      window.removeEventListener("hashchange", checkHash);
+      window.removeEventListener("open-testimonials", openFromNavigation);
+    };
+  }, []);
+
   return (
     <section id="testimonials" className="relative pt-14 pb-8 bg-accent/30" dir="rtl">
       <FloatingDragonfly className="bottom-10 left-1/2 -translate-x-1/2" size="md" opacity={0.15} delay={1} rotate={15} floatDuration={11} />
@@ -78,7 +98,7 @@ const TestimonialsSection = () => {
           <div className="w-20 h-1 bg-secondary mx-auto rounded-full" />
         </motion.div>
 
-        <div className="flex justify-center mb-6">
+        <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="flex items-center gap-2 bg-card border border-border/50 rounded-full px-6 py-3 shadow-sm hover:shadow-md transition-all duration-300 text-primary font-semibold font-heebo"
@@ -88,6 +108,19 @@ const TestimonialsSection = () => {
               className={`w-5 h-5 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
             />
           </button>
+
+          {GOOGLE_REVIEWS_URL && (
+            <a
+              href={GOOGLE_REVIEWS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-gold-light text-primary border border-secondary/30 rounded-full px-6 py-3 shadow-sm hover:shadow-md transition-all duration-300 font-semibold font-heebo"
+            >
+              <Star className="w-4 h-4 fill-secondary text-secondary" />
+              <span>השאירו המלצה בגוגל</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          )}
         </div>
 
         <AnimatePresence>

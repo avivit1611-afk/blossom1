@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Star } from "lucide-react";
 import profileImg from "@/assets/avivit-brand-portrait.jpeg";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
 
@@ -11,7 +12,7 @@ const HeroSection = () => {
         <div className="absolute bottom-20 left-20 w-80 h-80 rounded-full bg-secondary blur-3xl" />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-0 pb-8 w-full">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-8 lg:pt-4 pb-8 w-full">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Profile Image */}
           <motion.div
@@ -86,6 +87,16 @@ const HeroSection = () => {
                 whileTap={{ scale: 0.98 }}
               >
                 סדרות טיפולים
+              </motion.a>
+              <motion.a
+                href="#testimonials"
+                onClick={() => window.dispatchEvent(new Event("open-testimonials"))}
+                className="inline-flex items-center gap-2 bg-accent/80 text-primary border border-secondary/20 px-8 py-4 rounded-full text-lg font-medium hover:bg-accent transition-colors shadow-md"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <Star className="w-4 h-4 fill-secondary text-secondary" />
+                המלצות
               </motion.a>
               <motion.a
                 href="#contact"

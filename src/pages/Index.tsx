@@ -1,5 +1,6 @@
 import HeroSection from "@/components/HeroSection";
 import AboutClinic from "@/components/AboutClinic";
+import MonthlyPromoSection, { TopPromoBanner } from "@/components/MonthlyPromoSection";
 import CertificatesSection from "@/components/CertificatesSection";
 import TreatmentMenu from "@/components/TreatmentMenu";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -22,8 +23,10 @@ const Index = () => {
       <FloatingDragonfly className="top-[700vh] left-12" size="md" opacity={0.18} delay={2} rotate={-25} floatDuration={11} />
       <FloatingDragonfly className="top-[800vh] right-16" size="sm" opacity={0.2} delay={1.2} rotate={20} floatDuration={9} />
 
+      <TopPromoBanner />
       <HeroSection />
       <AboutClinic />
+      <MonthlyPromoSection />
       <TreatmentMenu />
       <CertificatesSection />
       <TestimonialsSection />
