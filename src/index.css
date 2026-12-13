@@ -115,3 +115,33 @@
     scroll-behavior: smooth;
   }
 }
+
+@keyframes promo-glow-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+    filter: blur(12px);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.025);
+    filter: blur(18px);
+  }
+}
+
+@keyframes promo-shimmer {
+  0% {
+    transform: translateX(120%);
+  }
+  100% {
+    transform: translateX(-120%);
+  }
+}
+
+.animate-promo-glow {
+  animation: promo-glow-pulse 2.6s ease-in-out infinite;
+}
+
+.animate-promo-shimmer {
+  animation: promo-shimmer 4s ease-in-out infinite;
+}

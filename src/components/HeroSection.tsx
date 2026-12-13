@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import profileImg from "@/assets/avivit-brand-portrait.jpeg";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
+import { HeroPromoBanner } from "@/components/MonthlyPromoSection";
 
 const HeroSection = () => {
   return (
@@ -68,9 +69,10 @@ const HeroSection = () => {
             <p className="text-lg md:text-xl text-secondary font-semibold mb-2">
               חוויית וולנס שחוצה דורות ומחברת בין גוף לנשמה.
             </p>
-            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-4">
+            <p className="text-base md:text-lg text-muted-foreground max-w-xl leading-relaxed mb-6">
               מרחב ריפוי אינטגרטיבי שבו מדע, נשמה ותודעה נפגשים, ומוביל אנשים לצמיחה, בחירה חופשית ויצירה מודעת של חיים בריאים, שקטים ומדויקים.
             </p>
+            <HeroPromoBanner />
             <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-4">
               <motion.a
                 href="#treatments"
