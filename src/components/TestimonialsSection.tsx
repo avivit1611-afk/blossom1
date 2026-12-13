@@ -1,13 +1,47 @@
-import { Quote, FileText, ChevronDown, Star, ExternalLink } from "lucide-react";
+import {
+  Quote,
+  FileText,
+  ChevronDown,
+  Star,
+  ExternalLink,
+  MessageSquarePlus,
+  CheckCircle2,
+  Lock,
+  Send,
+} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
+import {
+  collection,
+  addDoc,
+  query,
+  where,
+  orderBy,
+  onSnapshot,
+  serverTimestamp,
+} from "firebase/firestore";
+import { toast } from "sonner";
 import testimonialLetter from "@/assets/testimonial-letter.jpeg";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
+import {
+  db,
+  TESTIMONIALS_COLLECTION,
+  formatHebrewDate,
+  type Testimonial,
+} from "@/lib/firebase";
 
 // Paste your Google Business Profile review link here (e.g. https://g.page/r/.../review)
 const GOOGLE_REVIEWS_URL = "";
 
-const testimonials = [
+const RATING_LABELS: Record<number, string> = {
+  1: "טעון שיפור",
+  2: "בסדר",
+  3: "טוב",
+  4: "טוב מאוד",
+  5: "חוויה מעולה!",
+};
+
+const staticTestimonials = [
   {
     text: `הגעתי לאביבית עם נפיחות וכבדות ברגליים שהקשו עליי בתפקוד היום-יומי. הטיפול התחיל באמבטיה פושרת לכפות הרגלים, בחרתי בטקס ארומתרפי ריח שליווה אותי לאורך הטיפול. העיסוי הלימפטי שלה היה פשוט הצלה.\n\nמעבר לידע הרפואי המרגיע שלה כקלינאית, הטיפול עצמו היה עדין אך עוצמתי בצורה בלתי רגילה.\n\nיצאתי מהקליניקה עם תחושת קלילות שלא הרגשתי שנים.\n\nאביבית יודעת בדיוק מה הגוף צריך.`,
     title: "הנפיחות ברגליים פשוט נעלמה",
@@ -61,8 +95,36 @@ const LetterImage = () => {
   );
 };
 
+const StarsRow = ({ rating }: { rating: number }) => {
+  const safe = Math.max(1, Math.min(5, Math.round(rating)));
+  return (
+    <div className="inline-flex items-center gap-0.5" aria-label={`דירוג ${safe} מתוך 5`}>
+      {[1, 2, 3, 4, 5].map((value) => (
+        <Star
+          key={value}
+          className={`w-4 h-4 ${
+            value <= safe
+              ? "fill-secondary text-secondary"
+              : "fill-transparent text-border"
+          }`}
+        />
+      ))}
+    </div>
+  );
+};
+
 const TestimonialsSection = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isFormOpen, setIsFormOpen] = useState(false);
+  const [approvedReviews, setApprovedReviews] = useState<Testimonial[]>([]);
+
+  // Form state
+  const [rating, setRating] = useState<number>(5);
+  const [name, setName] = useState<string>("");
+  const [isAnonymous, setIsAnonymous] = useState<boolean>(false);
+  const [text, setText] = useState<string>("");
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [submittedSuccess, setSubmittedSuccess] = useState<boolean>(false);
 
   useEffect(() => {
     const openFromNavigation = () => setIsOpen(true);
@@ -81,9 +143,83 @@ const TestimonialsSection = () => {
     };
   }, []);
 
+  // Subscribe to APPROVED testimonials from Firebase Firestore
+  useEffect(() => {
+    const approvedQuery = query(
+      collection(db, TESTIMONIALS_COLLECTION),
+      where("status", "==", "approved"),
+      orderBy("createdAt", "desc")
+    );
+
+    const unsubscribe = onSnapshot(
+      approvedQuery,
+      (snapshot) => {
+        const items: Testimonial[] = snapshot.docs.map((d) => ({
+          id: d.id,
+          ...(d.data() as Omit<Testimonial, "id">),
+        }));
+        setApprovedReviews(items);
+      },
+      (err) => {
+        console.error("Failed to load approved testimonials:", err);
+      }
+    );
+
+    return () => unsubscribe();
+  }, []);
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    setSubmittedSuccess(false);
+
+    const finalName = isAnonymous ? "אנונימי/ת" : name.trim();
+    const finalText = text.trim();
+
+    if (!finalName || finalName.length > 80) {
+      toast.error("נא להזין שם (עד 80 תווים) או לסמן פרסום אנונימי.");
+      return;
+    }
+
+    if (finalText.length < 5 || finalText.length > 2000) {
+      toast.error("נא לכתוב לפחות 5 תווים (ועד 2000 תווים) על החוויה מהטיפול.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      await addDoc(collection(db, TESTIMONIALS_COLLECTION), {
+        name: finalName,
+        isAnonymous,
+        rating,
+        text: finalText,
+        status: "pending",
+        createdAt: serverTimestamp(),
+      });
+
+      setName("");
+      setIsAnonymous(false);
+      setRating(5);
+      setText("");
+      setSubmittedSuccess(true);
+      toast.success("תודה רבה! הרשמים נשלחו לאישור של אביבית ויופיעו באתר לאחר אישור.");
+    } catch (err) {
+      console.error("Failed to submit testimonial:", err);
+      toast.error("אירעה שגיאה בשליחת הרשמים. נסי שוב בעוד רגע.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <section id="testimonials" className="relative pt-14 pb-8 bg-accent/30" dir="rtl">
-      <FloatingDragonfly className="bottom-10 left-1/2 -translate-x-1/2" size="md" opacity={0.15} delay={1} rotate={15} floatDuration={11} />
+      <FloatingDragonfly
+        className="bottom-10 left-1/2 -translate-x-1/2"
+        size="md"
+        opacity={0.15}
+        delay={1}
+        rotate={15}
+        floatDuration={11}
+      />
       <div className="max-w-6xl mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -100,6 +236,7 @@ const TestimonialsSection = () => {
 
         <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
           <button
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
             className="flex items-center gap-2 bg-card border border-border/50 rounded-full px-6 py-3 shadow-sm hover:shadow-md transition-all duration-300 text-primary font-semibold font-heebo"
           >
@@ -109,12 +246,24 @@ const TestimonialsSection = () => {
             />
           </button>
 
+          <button
+            type="button"
+            onClick={() => {
+              setIsFormOpen((prev) => !prev);
+              setSubmittedSuccess(false);
+            }}
+            className="inline-flex items-center gap-2 bg-gold-light text-primary border border-secondary/30 rounded-full px-6 py-3 shadow-sm hover:shadow-md transition-all duration-300 font-semibold font-heebo"
+          >
+            <MessageSquarePlus className="w-4 h-4 text-secondary" />
+            <span>{isFormOpen ? "סגירת טופס השיתוף" : "שתפי רשמים מהטיפול"}</span>
+          </button>
+
           {GOOGLE_REVIEWS_URL && (
             <a
               href={GOOGLE_REVIEWS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-gold-light text-primary border border-secondary/30 rounded-full px-6 py-3 shadow-sm hover:shadow-md transition-all duration-300 font-semibold font-heebo"
+              className="inline-flex items-center gap-2 bg-card text-primary border border-secondary/30 rounded-full px-6 py-3 shadow-sm hover:shadow-md transition-all duration-300 font-semibold font-heebo"
             >
               <Star className="w-4 h-4 fill-secondary text-secondary" />
               <span>השאירו המלצה בגוגל</span>
@@ -122,6 +271,135 @@ const TestimonialsSection = () => {
             </a>
           )}
         </div>
+
+        {/* Patient Testimonial Submission Form */}
+        <AnimatePresence>
+          {isFormOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.4, ease: "easeInOut" }}
+              className="overflow-hidden mb-8"
+            >
+              <div className="max-w-2xl mx-auto bg-card rounded-2xl p-6 md:p-8 shadow-sm border border-border/60">
+                <h3 className="text-xl font-bold text-primary font-heebo mb-1">
+                  שיתוף חוויה לאחר טיפול
+                </h3>
+                <p className="text-sm text-muted-foreground mb-5">
+                  נשמח לקרוא איך הרגשת לאחר הטיפול בקליניקה.
+                </p>
+
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  {/* Star Rating Picker */}
+                  <div>
+                    <label className="block text-sm font-semibold text-foreground mb-2 font-heebo">
+                      איך היית מדרגת את החוויה?
+                    </label>
+                    <div className="flex items-center gap-3 flex-wrap">
+                      <div className="inline-flex items-center gap-1" role="radiogroup" aria-label="דירוג בכוכבים">
+                        {[1, 2, 3, 4, 5].map((value) => (
+                          <button
+                            key={value}
+                            type="button"
+                            onClick={() => setRating(value)}
+                            aria-label={`${value} כוכבים`}
+                            aria-checked={rating === value}
+                            className="p-1 transition-transform hover:scale-110 focus:outline-none"
+                          >
+                            <Star
+                              className={`w-7 h-7 transition-colors ${
+                                value <= rating
+                                  ? "fill-secondary text-secondary"
+                                  : "fill-transparent text-muted-foreground/40"
+                              }`}
+                            />
+                          </button>
+                        ))}
+                      </div>
+                      <span className="text-sm font-semibold text-primary">
+                        {RATING_LABELS[rating]}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Name + Anonymous Checkbox */}
+                  <div>
+                    <label htmlFor="review-name" className="block text-sm font-semibold text-foreground mb-2 font-heebo">
+                      השם שלך
+                    </label>
+                    <input
+                      id="review-name"
+                      type="text"
+                      maxLength={80}
+                      disabled={isAnonymous}
+                      value={isAnonymous ? "אנונימי/ת" : name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="לדוגמה: דנה כ."
+                      className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-60"
+                    />
+                    <label className="inline-flex items-center gap-2 mt-2.5 text-sm text-muted-foreground cursor-pointer select-none">
+                      <input
+                        type="checkbox"
+                        checked={isAnonymous}
+                        onChange={(e) => setIsAnonymous(e.target.checked)}
+                        className="w-4 h-4 rounded accent-primary"
+                      />
+                      <span>פרסום באופן אנונימי ("אנונימי/ת")</span>
+                    </label>
+                  </div>
+
+                  {/* Review Text */}
+                  <div>
+                    <label htmlFor="review-text" className="block text-sm font-semibold text-foreground mb-2 font-heebo">
+                      הרשמים שלך מהטיפול
+                    </label>
+                    <textarea
+                      id="review-text"
+                      rows={4}
+                      minLength={5}
+                      maxLength={2000}
+                      required
+                      value={text}
+                      onChange={(e) => setText(e.target.value)}
+                      placeholder="ספרי בכמה מילים על התחושה, האווירה והטיפול..."
+                      className="w-full rounded-xl border border-border bg-background px-4 py-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 resize-y"
+                    />
+                    <div className="text-left text-xs text-muted-foreground mt-1">
+                      {text.length} / 2000
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-2 rounded-xl bg-accent/50 px-4 py-3 text-xs text-muted-foreground">
+                    <Lock className="w-4 h-4 shrink-0 text-primary mt-0.5" />
+                    <span>הרשמים נשלחים תחילה לאישור של אביבית, ויופיעו באתר רק לאחר אישורה.</span>
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary text-primary-foreground py-3 px-6 font-semibold font-heebo shadow-sm hover:opacity-95 transition-opacity disabled:opacity-60"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>{submitting ? "שולח..." : "שליחת רשמים לאישור"}</span>
+                  </button>
+
+                  {submittedSuccess && (
+                    <div className="flex items-start gap-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 p-4 text-sm">
+                      <CheckCircle2 className="w-5 h-5 shrink-0 text-emerald-600 mt-0.5" />
+                      <div>
+                        <p className="font-semibold">תודה רבה על השיתוף!</p>
+                        <p className="text-emerald-800/90 text-xs mt-0.5">
+                          הרשמים שלך התקבלו בהצלחה ויופיעו באתר מיד לאחר האישור של אביבית.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+                </form>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <AnimatePresence>
           {isOpen && (
@@ -133,12 +411,45 @@ const TestimonialsSection = () => {
               className="overflow-hidden"
             >
               <div className="grid md:grid-cols-2 gap-8 pt-4">
-                {testimonials.map((t, i) => (
+                {/* Approved testimonials from Firebase Firestore */}
+                {approvedReviews.map((review, i) => {
+                  const dateLabel = formatHebrewDate(review.createdAt);
+                  return (
+                    <motion.div
+                      key={review.id}
+                      initial={{ opacity: 0, y: 24 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: Math.min(i * 0.08, 0.4) }}
+                      className="bg-card rounded-2xl p-7 shadow-sm border border-secondary/30 relative"
+                    >
+                      <Quote className="absolute top-5 left-5 w-8 h-8 text-secondary/30 rotate-180" />
+                      <div className="mb-3">
+                        <StarsRow rating={review.rating} />
+                      </div>
+                      <p className="text-muted-foreground leading-relaxed text-sm whitespace-pre-line mb-4">
+                        {review.text}
+                      </p>
+                      <div className="flex items-center justify-between gap-2 text-sm">
+                        <p className="text-secondary font-semibold">
+                          — {review.name}
+                        </p>
+                        {dateLabel && (
+                          <span className="text-xs text-muted-foreground">
+                            {dateLabel}
+                          </span>
+                        )}
+                      </div>
+                    </motion.div>
+                  );
+                })}
+
+                {/* Existing clinic testimonials */}
+                {staticTestimonials.map((t, i) => (
                   <motion.div
-                    key={i}
+                    key={`static-${i}`}
                     initial={{ opacity: 0, y: 24 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5, delay: i * 0.1 }}
+                    transition={{ duration: 0.5, delay: Math.min((approvedReviews.length + i) * 0.08, 0.5) }}
                     className="bg-card rounded-2xl p-7 shadow-sm border border-border/50 relative"
                   >
                     <Quote className="absolute top-5 left-5 w-8 h-8 text-secondary/30 rotate-180" />
@@ -171,6 +482,7 @@ const TestimonialsSection = () => {
             </motion.div>
           )}
         </AnimatePresence>
+
         <div className="mt-10 text-center">
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed">
             בואו נלמד מהשפירית להשתנות באומץ ולשמור על החיוניות בכל גיל.

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const logo = "/favicon.png";
 
 const Footer = () => {
@@ -31,6 +33,9 @@ const Footer = () => {
             avivit1611@gmail.com
           </a>
           <span>אשוח 30, כפר יונה</span>
+          <Link to="/admin" className="hover:text-primary transition-colors">
+            ניהול רשמים
+          </Link>
         </div>
         <p className="text-sm text-center">
           © {new Date().getFullYear()} אביבית פדלון — רפואה אינטגרטיבית. כל הזכויות שמורות.
