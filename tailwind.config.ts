@@ -15,6 +15,7 @@ export default {
     extend: {
       fontFamily: {
         heebo: ['Heebo', 'sans-serif'],
+        frank: ['"Frank Ruhl Libre"', 'serif'],
         playfair: ['Playfair Display', 'serif'],
       },
       colors: {

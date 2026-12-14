@@ -4,6 +4,7 @@ import MonthlyPromoSection from "@/components/MonthlyPromoSection";
 import CertificatesSection from "@/components/CertificatesSection";
 import TreatmentMenu from "@/components/TreatmentMenu";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import ClientPortalSection from "@/components/ClientPortalSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 import SlideshowBanner from "@/components/SlideshowBanner";
@@ -29,6 +30,7 @@ const Index = () => {
       <TreatmentMenu />
       <CertificatesSection />
       <TestimonialsSection />
+      <ClientPortalSection />
       <ContactSection />
       <SlideshowBanner />
       <Footer />

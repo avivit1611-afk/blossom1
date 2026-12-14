@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { Star, Sparkles } from "lucide-react";
 import profileImg from "@/assets/avivit-brand-portrait.jpeg";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
 import { HeroPromoBanner } from "@/components/MonthlyPromoSection";
@@ -73,7 +73,7 @@ const HeroSection = () => {
               מרחב ריפוי אינטגרטיבי שבו מדע, נשמה ותודעה נפגשים, ומוביל אנשים לצמיחה, בחירה חופשית ויצירה מודעת של חיים בריאים, שקטים ומדויקים.
             </p>
             <HeroPromoBanner />
-            <div className="flex flex-wrap justify-center lg:justify-start gap-4 mb-4">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-4">
               <motion.a
                 href="#treatments"
                 className="inline-block bg-sage-light text-primary border border-primary/15 px-8 py-4 rounded-full text-lg font-medium hover:bg-sage-light/70 transition-colors shadow-lg"
@@ -99,6 +99,20 @@ const HeroSection = () => {
               >
                 <Star className="w-4 h-4 fill-secondary text-secondary" />
                 המלצות
+              </motion.a>
+              <motion.a
+                href="#client-portal"
+                className="inline-flex flex-col items-center justify-center bg-primary text-primary-foreground border border-gold-light/60 px-7 py-3 rounded-full hover:bg-primary/90 transition-colors shadow-lg text-center"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                <span className="inline-flex items-center gap-2 text-lg font-semibold leading-tight">
+                  <Sparkles className="w-4 h-4 text-amber-200 shrink-0" />
+                  <span>הצטרפות למועדון VIP</span>
+                </span>
+                <span className="text-xs text-amber-100/90 font-normal mt-0.5 leading-tight">
+                  להטבות, עדכון מבצעים ומתנת יום הולדת
+                </span>
               </motion.a>
               <motion.a
                 href="#contact"

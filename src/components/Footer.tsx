@@ -18,6 +18,9 @@ const Footer = () => {
           >
             המלצות
           </a>
+          <a href="#client-portal" className="hover:text-primary transition-colors">
+            הצטרפות למועדון VIP
+          </a>
           <a href="tel:+972527295559" className="hover:text-primary transition-colors">
             052-729-5559
           </a>
