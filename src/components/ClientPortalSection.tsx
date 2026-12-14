@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   Sparkles,
@@ -9,12 +9,19 @@ import {
   Lock,
   Share2,
   Check,
+  MessageCircle,
+  Users,
+  CheckCircle2,
 } from "lucide-react";
 import { toast } from "sonner";
 
 const GOOGLE_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLScnGjKk_D97XzuT5tAVyeGpr2oh31kaHKQ0iEBOvc6hATxWrg/viewform";
 const GOOGLE_FORM_EMBED_URL = `${GOOGLE_FORM_URL}?embedded=true`;
+const WHATSAPP_GROUP_URL = "https://chat.whatsapp.com/HGdDZmehaap0lVR6UuXFuh";
+const WHATSAPP_CONFIRM_URL = `https://wa.me/972527295559?text=${encodeURIComponent(
+  "שלום אביבית, שלחתי עכשיו את הפרטים להצטרפות למועדון הלקוחות VIP של BLOSSOM! אשמח לאישור ההצטרפות."
+)}`;
 
 const benefits = [
   {
@@ -45,7 +52,19 @@ const benefits = [
 
 const ClientPortalSection = () => {
   const [isFormLoaded, setIsFormLoaded] = useState(false);
+  const [hasSubmitted, setHasSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const loadCountRef = useRef(0);
+  const vipGroupRef = useRef<HTMLDivElement | null>(null);
+
+  const handleIframeLoad = () => {
+    loadCountRef.current += 1;
+    setIsFormLoaded(true);
+    if (loadCountRef.current >= 2) {
+      setHasSubmitted(true);
+      vipGroupRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  };
 
   const handleCopySectionLink = async () => {
     const shareUrl = `${window.location.origin}${window.location.pathname}#client-portal`;
@@ -184,7 +203,7 @@ const ClientPortalSection = () => {
             <iframe
               id="google-form-iframe"
               src={GOOGLE_FORM_EMBED_URL}
-              onLoad={() => setIsFormLoaded(true)}
+              onLoad={handleIframeLoad}
               className="w-full h-[850px] sm:h-[950px] border-0 block"
               title="טופס תקשורת לקוחות - BLOSSOM"
               loading="lazy"
@@ -216,6 +235,63 @@ const ClientPortalSection = () => {
                 </>
               )}
             </button>
+          </div>
+        </motion.div>
+
+        {/* Post-Submit VIP Confirmation & WhatsApp Community Card */}
+        <motion.div
+          ref={vipGroupRef}
+          className={`max-w-4xl mx-auto mt-8 rounded-3xl border-2 p-6 sm:p-9 text-center shadow-lg transition-all ${
+            hasSubmitted
+              ? "bg-gradient-to-br from-[#E7ECE5] via-[#FCFBF8] to-[#F2E7D5] border-[#B8893D] ring-4 ring-[#E5C667]/30"
+              : "bg-gradient-to-br from-[#E7ECE5]/80 via-[#FCFBF8] to-[#F2E7D5]/80 border-[#1B4332]/15"
+          }`}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1B4332] text-[#F2E09E] text-xs sm:text-sm font-bold mb-4 shadow-sm">
+            {hasSubmitted ? (
+              <>
+                <CheckCircle2 className="w-4 h-4" />
+                <span>הפרטים נשלחו! ברוכה הבאה למועדון הלקוחות של BLOSSOM</span>
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-4 h-4" />
+                <span>שלב אחרון לאחר שליחת הטופס</span>
+              </>
+            )}
+          </div>
+
+          <h3 className="font-heebo text-2xl sm:text-3xl font-bold text-[#1B4332] mb-2">
+            הצטרפי לקבוצת הוואטסאפ של מועדון BLOSSOM VIP
+          </h3>
+          <p className="text-muted-foreground text-sm sm:text-base max-w-2xl mx-auto leading-relaxed mb-6">
+            קבלי אישור הצטרפות ישירות מאביבית והצטרפי לקהילת הוואטסאפ שלנו לעדכונים, הטבות בלעדיות, תכני וולנס ולונג׳ביטי, מבצעים ומתנת יום הולדת.
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <a
+              href={WHATSAPP_GROUP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#1B4332] hover:bg-[#275943] text-[#FCFBF8] border-2 border-[#E5C667]/70 px-7 py-3.5 rounded-full text-base font-bold shadow-lg transition-all hover:scale-[1.03]"
+            >
+              <Users className="w-5 h-5 text-[#F2E09E] shrink-0" />
+              <span>להצטרפות לקבוצת הוואטסאפ שלנו</span>
+            </a>
+
+            <a
+              href={WHATSAPP_CONFIRM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#F2E09E] hover:bg-[#E5C667] text-[#122E22] border border-[#8F6824]/25 px-7 py-3.5 rounded-full text-base font-semibold shadow-md transition-all hover:scale-[1.03]"
+            >
+              <MessageCircle className="w-5 h-5 shrink-0" />
+              <span>אישור הצטרפות בוואטסאפ מול אביבית</span>
+            </a>
           </div>
         </motion.div>
       </div>
