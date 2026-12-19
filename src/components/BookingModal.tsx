@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, MessageCircle, Calendar, User, Phone, Mail, MessageSquare } from "lucide-react";
+import { X, MessageCircle, Calendar, User, Phone, Mail, MessageSquare, ClipboardCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -235,6 +236,17 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                       <Phone className="w-3.5 h-3.5" />
                       חיוג ישיר: 052-729-5559
                     </a>
+                  </div>
+
+                  <div className="pt-2 border-t border-border text-center">
+                    <Link
+                      to="/health"
+                      onClick={onClose}
+                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
+                    >
+                      <ClipboardCheck className="w-4 h-4" />
+                      <span>לפני הטיפול הראשון: למילוי הצהרת בריאות</span>
+                    </Link>
                   </div>
                 </div>
               </form>

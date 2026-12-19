@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Star, Sparkles } from "lucide-react";
+import { Star, Sparkles, ClipboardCheck } from "lucide-react";
+import { Link } from "react-router-dom";
 import profileImg from "@/assets/avivit-brand-portrait.jpeg";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
 import { HeroPromoBanner } from "@/components/MonthlyPromoSection";
@@ -122,6 +123,15 @@ const HeroSection = () => {
               >
                 קבעו תור / צרו קשר
               </motion.a>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
+                <Link
+                  to="/health"
+                  className="inline-flex items-center gap-2 bg-accent text-primary border border-primary/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-accent/80 transition-colors shadow-md"
+                >
+                  <ClipboardCheck className="w-5 h-5 text-primary shrink-0" />
+                  <span>הצהרת בריאות</span>
+                </Link>
+              </motion.div>
             </div>
             <p className="text-lg md:text-xl font-bold text-primary max-w-xl leading-relaxed mb-4">
               מתוך ידיעה שגוף האדם מתחיל תהליך הזדקנות כבר בגיל <span className="text-2xl md:text-3xl">20</span>

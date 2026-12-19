@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Phone, MessageCircle, MapPin, Calendar } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Calendar, ClipboardCheck } from "lucide-react";
 import BookingModal from "./BookingModal";
 
 const ContactSection = () => {
@@ -56,6 +57,13 @@ const ContactSection = () => {
               <Phone className="w-5 h-5" />
               התקשרו: 052-729-5559
             </a>
+            <Link
+              to="/health"
+              className="inline-flex items-center gap-3 bg-accent text-primary border border-primary/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-accent/80 transition-colors shadow-md"
+            >
+              <ClipboardCheck className="w-5 h-5" />
+              מילוי הצהרת בריאות
+            </Link>
           </motion.div>
 
           <motion.div

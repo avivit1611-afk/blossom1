@@ -21,6 +21,9 @@ const Footer = () => {
           <a href="#client-portal" className="hover:text-primary transition-colors">
             הצטרפות למועדון VIP
           </a>
+          <Link to="/health" className="font-semibold text-primary hover:opacity-80 transition-opacity">
+            הצהרת בריאות
+          </Link>
           <a href="tel:+972527295559" className="hover:text-primary transition-colors">
             052-729-5559
           </a>
