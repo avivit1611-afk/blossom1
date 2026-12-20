@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, Copy, Share2 } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Copy, Loader2, Share2, ShieldCheck } from "lucide-react";
+import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { toast } from "sonner";
+import { db, HEALTH_DECLARATIONS_COLLECTION } from "@/lib/firebase";
 
 type YesNo = "" | "yes" | "no";
 type Point = { x: number; y: number };
@@ -212,6 +214,8 @@ const HealthDeclaration = () => {
   const [badIds, setBadIds] = useState<Set<string>>(new Set());
   const [linkCopied, setLinkCopied] = useState(false);
   const [mailCopiedMsg, setMailCopiedMsg] = useState("");
+  const [savingToDb, setSavingToDb] = useState(false);
+  const [savedToDb, setSavedToDb] = useState(false);
 
   // Refs
   const pickerRef = useRef<HTMLDetailsElement | null>(null);
@@ -219,6 +223,7 @@ const HealthDeclaration = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const strokesRef = useRef<Point[][]>([]);
   const drawingRef = useRef(false);
+  const savedDocIdRef = useRef<string | null>(null);
 
   useEffect(() => {
     const prevTitle = document.title;
@@ -442,8 +447,8 @@ const HealthDeclaration = () => {
     const nextBad = new Set<string>();
 
     if (!fullName.trim()) errs.push("שם מלא");
-    if (!idNumber.trim()) errs.push("תעודת זהות");
-    if (!phone.trim()) errs.push("טלפון");
+    if (idNumber.trim().length < 5) errs.push("תעודת זהות תקינה");
+    if (phone.trim().length < 7) errs.push("טלפון תקין");
 
     if (!chosenTreatments.length) {
       errs.push("בחירת טיפול מבוקש");
@@ -537,9 +542,106 @@ const HealthDeclaration = () => {
     return true;
   };
 
+  const exportSignatureDataUrl = () => {
+    const cv = canvasRef.current;
+    if (!cv) return "";
+    const targetW = Math.min(480, cv.width || 480);
+    const ratio = cv.width ? targetW / cv.width : 1;
+    const targetH = Math.max(120, Math.round((cv.height || 180) * ratio));
+    const off = document.createElement("canvas");
+    off.width = targetW;
+    off.height = targetH;
+    const ctx = off.getContext("2d");
+    if (!ctx) return cv.toDataURL("image/png");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, targetW, targetH);
+    ctx.drawImage(cv, 0, 0, targetW, targetH);
+    const png = off.toDataURL("image/png");
+    return png.length <= 190000 ? png : off.toDataURL("image/webp", 0.7);
+  };
+
+  const saveDeclarationToFirebase = async (): Promise<boolean> => {
+    if (savedDocIdRef.current) return true;
+    const signatureDataUrl = exportSignatureDataUrl();
+    if (!signatureDataUrl || signatureDataUrl.length < 20) {
+      toast.error("לא ניתן היה לשמור את החתימה. נסו לחתום שוב.");
+      return false;
+    }
+
+    const medPositiveAnswers: string[] = [];
+    let medNoCount = 0;
+    MED_QUESTIONS.forEach((q, idx) => {
+      const id = `q${idx + 1}`;
+      const ans = medAnswers[id] ?? "";
+      if (ans === "yes") {
+        medPositiveAnswers.push(`${q}: ${(medDetails[id] ?? "").trim()}`);
+      } else if (ans === "no") {
+        medNoCount += 1;
+      }
+    });
+
+    const heatDetails =
+      heatSel === "yes"
+        ? HEAT_QUESTIONS.map((q, idx) => `${q} ${yesNoToHebrew(heatAnswers[`heat${idx + 1}`] ?? "") || "לא נענה"}`).join(" | ")
+        : "";
+
+    setSavingToDb(true);
+    try {
+      const docRef = await addDoc(collection(db, HEALTH_DECLARATIONS_COLLECTION), {
+        fullName: fullName.trim().slice(0, 120),
+        idNumber: idNumber.trim().slice(0, 20),
+        birthDate: birthDate.trim().slice(0, 20),
+        phone: phone.trim().slice(0, 30),
+        address: address.trim().slice(0, 200),
+        email: email.trim().slice(0, 120),
+        emergencyContact: emergencyContact.trim().slice(0, 200),
+        treatments: chosenTreatments.slice(0, 40),
+        medPositiveAnswers: medPositiveAnswers.slice(0, 30),
+        medNoCount,
+        medsAnswer: medsAnswer as "yes" | "no",
+        medsDetail: medsDetail.trim().slice(0, 1000),
+        heatSelected: heatSel as "yes" | "no",
+        heatDetails: heatDetails.slice(0, 1000),
+        dryNeedlingSelected: dnSel as "yes" | "no",
+        dryNeedlingAgree,
+        agree: true,
+        photoConsent: photoConsent as "yes" | "no",
+        signName: signName.trim().slice(0, 120),
+        signDate: signDate.trim().slice(0, 20),
+        signatureDataUrl,
+        guardianName: guardianName.trim().slice(0, 120),
+        guardianSignature: guardianSignature.trim().slice(0, 120),
+        summaryText: summaryText.slice(0, 12000),
+        status: "new",
+        createdAt: serverTimestamp(),
+      });
+      savedDocIdRef.current = docRef.id;
+      setSavedToDb(true);
+      return true;
+    } catch (err) {
+      console.error("Failed to save health declaration:", err);
+      toast.error("אירעה שגיאה בשמירת ההצהרה במאגר. ניתן לשלוח גם בוואטסאפ או במייל.");
+      return false;
+    } finally {
+      setSavingToDb(false);
+    }
+  };
+
+  const handleSaveToClinic = async () => {
+    if (!validate() || savingToDb) return;
+    const ok = await saveDeclarationToFirebase();
+    if (ok) {
+      toast.success("הצהרת הבריאות נשמרה בהצלחה בתיק שלך בקליניקה!");
+    }
+  };
+
   const handleSendGuard = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (!validate()) {
       e.preventDefault();
+      return;
+    }
+    if (!savedDocIdRef.current && !savingToDb) {
+      void saveDeclarationToFirebase();
     }
   };
 
@@ -1121,17 +1223,55 @@ const HealthDeclaration = () => {
           </div>
 
           {/* 10. Submit buttons */}
-          <p className="text-[14px] text-[#6b6258] mt-6 mb-2">
-            בסיום יש לשלוח את ההצהרה בשתי הדרכים: בוואטסאפ ובמייל.
+          <div className="mt-7 p-4 sm:p-5 rounded-2xl bg-[#f3f6f1] border border-[#1f3d2b]/20 space-y-3">
+            <div className="flex items-start gap-2.5 text-[#1f3d2b]">
+              <ShieldCheck className="w-5 h-5 mt-0.5 shrink-0" />
+              <p className="text-[15px] leading-relaxed">
+                <strong>שמירה מאובטחת בתיק המטופל/ת:</strong> לחצו על הכפתור לשמירת ההצהרה (כולל החתימה) ישירות במערכת הקליניקה. בנוסף ניתן לשלוח עותק בוואטסאפ או במייל.
+              </p>
+            </div>
+
+            {savedToDb ? (
+              <div
+                role="status"
+                className="flex items-center gap-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-3 text-[15px] font-semibold"
+              >
+                <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
+                <span>הצהרת הבריאות נשמרה בהצלחה במאגר המאובטח של קליניקת BLOSSOM ✓</span>
+              </div>
+            ) : (
+              <button
+                type="button"
+                disabled={savingToDb}
+                onClick={handleSaveToClinic}
+                className="w-full inline-flex items-center justify-center gap-2 min-h-[52px] px-6 rounded-[28px] bg-[#1f3d2b] text-white font-bold text-[18px] cursor-pointer hover:opacity-95 transition-opacity disabled:opacity-60 shadow-md"
+              >
+                {savingToDb ? (
+                  <>
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                    <span>שומר את ההצהרה במאגר...</span>
+                  </>
+                ) : (
+                  <>
+                    <ShieldCheck className="w-5 h-5" />
+                    <span>שמירה ושליחה לקליניקה</span>
+                  </>
+                )}
+              </button>
+            )}
+          </div>
+
+          <p className="text-[14px] text-[#6b6258] mt-5 mb-2">
+            אופציונלי — שליחת עותק נוסף ישירות לאביבית:
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
             <a
               id="send"
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleSendGuard}
-              className="inline-flex items-center justify-center min-h-[48px] px-5 rounded-[28px] bg-[#1f3d2b] text-white font-bold text-[17px] no-underline hover:opacity-95 transition-opacity"
+              className="inline-flex items-center justify-center min-h-[48px] px-5 rounded-[28px] bg-white text-[#1f3d2b] border-2 border-[#1f3d2b] font-bold text-[16px] no-underline hover:bg-[#f3f6f1] transition-colors"
             >
               1. שליחה בוואטסאפ
             </a>
@@ -1141,7 +1281,7 @@ const HealthDeclaration = () => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={handleSendGuard}
-              className="inline-flex items-center justify-center min-h-[48px] px-5 rounded-[28px] bg-white text-[#1f3d2b] border-2 border-[#1f3d2b] font-bold text-[17px] no-underline hover:bg-[#f8ebe6] transition-colors"
+              className="inline-flex items-center justify-center min-h-[48px] px-5 rounded-[28px] bg-white text-[#1f3d2b] border-2 border-[#a8875a] font-bold text-[16px] no-underline hover:bg-[#f8ebe6] transition-colors"
             >
               2. שליחה במייל (Gmail)
             </a>

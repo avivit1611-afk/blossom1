@@ -40,7 +40,7 @@ const Footer = () => {
           </a>
           <span>אשוח 30, כפר יונה</span>
           <Link to="/admin" className="hover:text-primary transition-colors">
-            ניהול רשמים
+            ניהול קליניקה
           </Link>
         </div>
         <p className="text-sm text-center">
