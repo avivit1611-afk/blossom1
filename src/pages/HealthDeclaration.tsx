@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight, Check, CheckCircle2, Copy, Loader2, Share2, ShieldCheck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Copy, Loader2, ShieldCheck } from "lucide-react";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { toast } from "sonner";
 import { db, HEALTH_DECLARATIONS_COLLECTION } from "@/lib/firebase";
@@ -219,7 +219,6 @@ const HealthDeclaration = () => {
   // UI & validation state
   const [errorText, setErrorText] = useState("");
   const [badIds, setBadIds] = useState<Set<string>>(new Set());
-  const [linkCopied, setLinkCopied] = useState(false);
   const [mailCopiedMsg, setMailCopiedMsg] = useState("");
   const [summaryCopied, setSummaryCopied] = useState(false);
   const [savingToDb, setSavingToDb] = useState(false);
@@ -677,18 +676,6 @@ const HealthDeclaration = () => {
     }
   };
 
-  const handleCopyPageLink = async () => {
-    const url = `${window.location.origin}/health/general?direct=1`;
-    const ok = await copyTextFallback(url);
-    if (ok) {
-      setLinkCopied(true);
-      toast.success("הקישור הישיר להצהרת הבריאות הכללית הועתק!");
-      window.setTimeout(() => setLinkCopied(false), 3000);
-    } else {
-      toast.error("לא ניתן היה להעתיק את הקישור");
-    }
-  };
-
   if (!allowed) {
     return <HealthDeclarationGate formTitle="הצהרת בריאות כללית" />;
   }
@@ -789,23 +776,6 @@ const HealthDeclaration = () => {
               מעבר להצהרת בריאות אחרי לידה
             </Link>
           </div>
-          <button
-            type="button"
-            onClick={handleCopyPageLink}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#e6dccb] bg-white text-xs sm:text-sm font-medium text-[#1f3d2b] hover:border-[#a8875a] transition-colors"
-          >
-            {linkCopied ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-[#1f3d2b]" />
-                <span>הקישור הועתק!</span>
-              </>
-            ) : (
-              <>
-                <Share2 className="w-3.5 h-3.5 text-[#a8875a]" />
-                <span>העתקת קישור להצהרה</span>
-              </>
-            )}
-          </button>
         </div>
       </div>
 

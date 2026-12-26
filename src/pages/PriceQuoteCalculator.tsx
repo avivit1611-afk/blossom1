@@ -9,7 +9,6 @@ import {
   Loader2,
   MessageCircle,
   Send,
-  Share2,
   Sparkles,
 } from "lucide-react";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
@@ -179,7 +178,6 @@ const PriceQuoteCalculator = () => {
 
   // UI & submission state
   const [copyMsg, setCopyMsg] = useState("");
-  const [linkCopied, setLinkCopied] = useState(false);
   const [validationError, setValidationError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submittedQuote, setSubmittedQuote] = useState<SubmittedQuoteRecord | null>(() =>
@@ -464,18 +462,6 @@ const PriceQuoteCalculator = () => {
     }
   };
 
-  const handleCopyPageLink = async () => {
-    const url = `${window.location.origin}/quote`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setLinkCopied(true);
-      toast.success("הקישור למחשבון הצעת המחיר הועתק!");
-      window.setTimeout(() => setLinkCopied(false), 3000);
-    } catch {
-      toast.error("לא ניתן היה להעתיק את הקישור");
-    }
-  };
-
   const curSelection = sel[who];
 
   return (
@@ -485,7 +471,7 @@ const PriceQuoteCalculator = () => {
     >
       {/* Top nav bar */}
       <div className="sticky top-0 z-30 bg-[#fbf5ef]/95 backdrop-blur border-b border-[#dccfba]">
-        <div className="max-w-[760px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="max-w-[760px] mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
           <Link
             to="/"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1f3d2b] hover:text-[#80602f] transition-colors"
@@ -493,23 +479,6 @@ const PriceQuoteCalculator = () => {
             <ArrowRight className="w-4 h-4" />
             <span>חזרה לאתר BLOSSOM</span>
           </Link>
-          <button
-            type="button"
-            onClick={handleCopyPageLink}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#dccfba] bg-white text-xs sm:text-sm font-medium text-[#1f3d2b] hover:border-[#80602f] transition-colors"
-          >
-            {linkCopied ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-[#1f3d2b]" />
-                <span>הקישור הועתק!</span>
-              </>
-            ) : (
-              <>
-                <Share2 className="w-3.5 h-3.5 text-[#80602f]" />
-                <span>העתקת קישור למחשבון</span>
-              </>
-            )}
-          </button>
         </div>
       </div>
 

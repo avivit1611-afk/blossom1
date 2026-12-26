@@ -1,19 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   ArrowLeft,
   ArrowRight,
   Baby,
-  Check,
-  Share2,
   ShieldCheck,
 } from "lucide-react";
-import { toast } from "sonner";
 import { useHealthAccess } from "@/hooks/useHealthAccess";
 import HealthDeclarationGate from "@/components/HealthDeclarationGate";
 
 const HealthDeclarationsHub = () => {
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const location = useLocation();
   const allowed = useHealthAccess(location.search);
 
@@ -25,18 +21,6 @@ const HealthDeclarationsHub = () => {
       document.title = prevTitle;
     };
   }, []);
-
-  const handleCopy = async (key: string, path: string, label: string) => {
-    const url = `${window.location.origin}${path}?direct=1`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopiedKey(key);
-      toast.success(`הקישור הישיר ל${label} הועתק!`);
-      window.setTimeout(() => setCopiedKey(null), 2800);
-    } catch {
-      toast.error("לא ניתן היה להעתיק את הקישור");
-    }
-  };
 
   if (!allowed) {
     return <HealthDeclarationGate />;
@@ -86,32 +70,13 @@ const HealthDeclarationsHub = () => {
                 מתאימה לכלל הטיפולים בקליניקה: ספא ראש יפני, עיסוי לימפתי, פרסותרפיה, מדרותרפיה, עיסויים, טיפולי חום (FIR / אונטסו), סאונד הילינג ודיקור יבש.
               </p>
             </div>
-            <div className="space-y-2.5">
-              <Link
-                to="/health/general"
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#1f3d2b] text-white font-bold text-base hover:opacity-95 transition-opacity"
-              >
-                <span>פתיחת הצהרת בריאות כללית</span>
-                <ArrowLeft className="w-4 h-4" />
-              </Link>
-              <button
-                type="button"
-                onClick={() => handleCopy("general", "/health/general", "הצהרת הבריאות הכללית")}
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full border border-[#e6dccb] bg-[#fbf5ef] text-sm font-medium text-[#1f3d2b] hover:border-[#a8875a] transition-colors"
-              >
-                {copiedKey === "general" ? (
-                  <>
-                    <Check className="w-4 h-4 text-[#1f3d2b]" />
-                    <span>הקישור הועתק!</span>
-                  </>
-                ) : (
-                  <>
-                    <Share2 className="w-4 h-4 text-[#a8875a]" />
-                    <span>העתקת קישור ישיר לטופס הכללי</span>
-                  </>
-                )}
-              </button>
-            </div>
+            <Link
+              to="/health/general"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#1f3d2b] text-white font-bold text-base hover:opacity-95 transition-opacity"
+            >
+              <span>פתיחת הצהרת בריאות כללית</span>
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
           </div>
 
           {/* Card 2: Postpartum */}
@@ -127,34 +92,13 @@ const HealthDeclarationsHub = () => {
                 טופס ייעודי לעיסוי לימפתי ופרסוטרפיה אחרי לידה — כולל פרטי לידה והנקה, שאלון רפואי מותאם ליולדות, חתימה והפקת טופס חתום.
               </p>
             </div>
-            <div className="space-y-2.5">
-              <Link
-                to="/health/postpartum"
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#b08a3e] text-white font-bold text-base hover:bg-[#9c7832] transition-colors"
-              >
-                <span>פתיחת הצהרה לנשים אחרי לידה</span>
-                <ArrowLeft className="w-4 h-4" />
-              </Link>
-              <button
-                type="button"
-                onClick={() =>
-                  handleCopy("postpartum", "/health/postpartum", "הצהרת הבריאות אחרי לידה")
-                }
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full border border-[#e6d3c8] bg-[#fbeee9]/60 text-sm font-medium text-[#2f4d3c] hover:border-[#b08a3e] transition-colors"
-              >
-                {copiedKey === "postpartum" ? (
-                  <>
-                    <Check className="w-4 h-4 text-[#2f4d3c]" />
-                    <span>הקישור הועתק!</span>
-                  </>
-                ) : (
-                  <>
-                    <Share2 className="w-4 h-4 text-[#b08a3e]" />
-                    <span>העתקת קישור ישיר לטופס אחרי לידה</span>
-                  </>
-                )}
-              </button>
-            </div>
+            <Link
+              to="/health/postpartum"
+              className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-[#b08a3e] text-white font-bold text-base hover:bg-[#9c7832] transition-colors"
+            >
+              <span>פתיחת הצהרה לנשים אחרי לידה</span>
+              <ArrowLeft className="w-4 h-4" />
+            </Link>
           </div>
         </div>
 
