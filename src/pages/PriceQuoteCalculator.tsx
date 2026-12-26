@@ -993,6 +993,12 @@ const PriceQuoteCalculator = () => {
             </span>
             . הסדרות תקפות לשלושה חודשים, ובסדרת 5 טיפולי גוף אפשר לבחור בין טיפולי הגוף.
           </p>
+
+          <footer className="mt-10 pt-5 border-t border-[#dccfba] text-center text-[15px] leading-[1.5] text-[#5c5349]">
+            <b>© 2026 אביבית פדלון | BLOSSOM. כל הזכויות שמורות.</b>
+            <br />
+            אין להעתיק, לשכפל או להפיץ את המחשבון, תכניו ועיצובו ללא אישור בכתב.
+          </footer>
         </div>
       </section>
 

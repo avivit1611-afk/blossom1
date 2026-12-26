@@ -51,8 +51,10 @@ const Footer = () => {
             ניהול קליניקה
           </Link>
         </div>
-        <p className="text-sm text-center">
-          © {new Date().getFullYear()} אביבית פדלון — רפואה אינטגרטיבית. כל הזכויות שמורות.
+        <p className="text-sm text-center leading-relaxed">
+          <strong>© {new Date().getFullYear()} אביבית פדלון | BLOSSOM — רפואה אינטגרטיבית. כל הזכויות שמורות.</strong>
+          <br />
+          אין להעתיק, לשכפל או להפיץ את תכני האתר, הטפסים, המחשבון והעיצוב ללא אישור בכתב.
         </p>
       </div>
     </footer>

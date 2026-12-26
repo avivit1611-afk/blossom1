@@ -103,7 +103,12 @@ const HealthDeclarationsHub = () => {
         </div>
 
         <footer className="mt-12 text-center text-[#a8875a] text-sm">
-          Blossom · אביבית פדלון – רפואה אינטגרטיבית · אשוח 30, כפר יונה · 052-729-5559
+          <p>Blossom · אביבית פדלון – רפואה אינטגרטיבית · אשוח 30, כפר יונה · 052-729-5559</p>
+          <p className="mt-3 text-[15px] leading-[1.45] text-[#6b6258]">
+            <b>© 2026 אביבית פדלון | BLOSSOM. כל הזכויות שמורות.</b>
+            <br />
+            אין להעתיק, לשכפל או להפיץ את נוסח הטפסים ועיצובם ללא אישור בכתב.
+          </p>
         </footer>
       </main>
     </div>
