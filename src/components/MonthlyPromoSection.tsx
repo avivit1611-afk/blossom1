@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Gift, Sparkles, MessageCircle, ArrowDown } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Gift, Sparkles, MessageCircle, ArrowLeft } from "lucide-react";
 
 const PROMO_WHATSAPP_URL = `https://wa.me/972527295559?text=${encodeURIComponent(
   "שלום אביבית, אשמח לממש את מבצע החודש לינואר — 100 ₪ מתנה לטיפול זוגי"
@@ -24,39 +25,39 @@ export const HeroPromoBanner = () => {
         className="pointer-events-none absolute -inset-[2px] rounded-2xl bg-gradient-to-l from-amber-300 via-yellow-100 to-amber-300 opacity-95"
       />
 
-      <motion.a
-        href="#monthly-offer"
-        whileHover={{ scale: 1.02 }}
-        whileTap={{ scale: 0.99 }}
-        className="relative block overflow-hidden rounded-2xl bg-gradient-to-l from-primary via-primary to-secondary text-primary-foreground px-5 py-4 shadow-[0_0_32px_rgba(245,198,84,0.65)] transition-shadow hover:shadow-[0_0_44px_rgba(245,198,84,0.9)]"
-      >
-        {/* Soft moving light shimmer */}
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-amber-100/25 to-transparent -skew-x-12 animate-promo-shimmer"
-        />
+      <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.99 }}>
+        <Link
+          to="/quote"
+          className="relative block overflow-hidden rounded-2xl bg-gradient-to-l from-primary via-primary to-secondary text-primary-foreground px-5 py-4 shadow-[0_0_32px_rgba(245,198,84,0.65)] transition-shadow hover:shadow-[0_0_44px_rgba(245,198,84,0.9)]"
+        >
+          {/* Soft moving light shimmer */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-amber-100/25 to-transparent -skew-x-12 animate-promo-shimmer"
+          />
 
-        <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 bg-amber-200 text-primary px-3 py-0.5 rounded-full text-xs font-extrabold shadow-sm">
-              <Gift className="w-3.5 h-3.5 shrink-0" />
-              <span>מבצע החודש · ינואר</span>
-              <Sparkles className="w-3.5 h-3.5 shrink-0" />
+          <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-right">
+            <div className="space-y-1">
+              <div className="inline-flex items-center gap-1.5 bg-amber-200 text-primary px-3 py-0.5 rounded-full text-xs font-extrabold shadow-sm">
+                <Gift className="w-3.5 h-3.5 shrink-0" />
+                <span>מבצע החודש · ינואר</span>
+                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+              </div>
+              <p className="text-lg md:text-xl font-heebo font-extrabold text-amber-100 leading-snug drop-shadow-sm">
+                100 ₪ מתנה לטיפול זוגי
+              </p>
+              <p className="text-xs sm:text-sm text-primary-foreground/90 font-medium">
+                לכבוד תחילת השנה בחודש ינואר
+              </p>
             </div>
-            <p className="text-lg md:text-xl font-heebo font-extrabold text-amber-100 leading-snug drop-shadow-sm">
-              100 ₪ מתנה לטיפול זוגי
-            </p>
-            <p className="text-xs sm:text-sm text-primary-foreground/90 font-medium">
-              לכבוד תחילת השנה בחודש ינואר
-            </p>
-          </div>
 
-          <span className="inline-flex items-center gap-1.5 shrink-0 bg-amber-200/95 hover:bg-amber-100 text-primary px-4 py-2 rounded-full text-sm font-bold shadow-md transition-colors">
-            <span>לפרטים ולמימוש</span>
-            <ArrowDown className="w-4 h-4" />
-          </span>
-        </div>
-      </motion.a>
+            <span className="inline-flex items-center gap-1.5 shrink-0 bg-amber-200/95 hover:bg-amber-100 text-primary px-4 py-2 rounded-full text-sm font-bold shadow-md transition-colors">
+              <span>למימוש במחשבון</span>
+              <ArrowLeft className="w-4 h-4" />
+            </span>
+          </div>
+        </Link>
+      </motion.div>
     </motion.div>
   );
 };

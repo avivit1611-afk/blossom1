@@ -1,6 +1,5 @@
 import HeroSection from "@/components/HeroSection";
 import AboutClinic from "@/components/AboutClinic";
-import MonthlyPromoSection from "@/components/MonthlyPromoSection";
 import CertificatesSection from "@/components/CertificatesSection";
 import TreatmentMenu from "@/components/TreatmentMenu";
 import TestimonialsSection from "@/components/TestimonialsSection";
@@ -26,7 +25,6 @@ const Index = () => {
 
       <HeroSection />
       <AboutClinic />
-      <MonthlyPromoSection />
       <TreatmentMenu />
       <CertificatesSection />
       <TestimonialsSection />

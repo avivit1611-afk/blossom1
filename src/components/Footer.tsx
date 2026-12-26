@@ -9,9 +9,9 @@ const Footer = () => {
       <div className="max-w-6xl mx-auto px-6 flex flex-col items-center gap-4">
         <img src={logo} alt="אביבית פדלון" className="w-16 h-16 rounded-lg object-contain bg-background/70" />
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm">
-          <a href="#monthly-offer" className="font-semibold text-primary hover:opacity-80 transition-opacity">
+          <Link to="/quote" className="font-semibold text-primary hover:opacity-80 transition-opacity">
             מבצע החודש
-          </a>
+          </Link>
           <a
             href="#testimonials"
             onClick={() => window.dispatchEvent(new Event("open-testimonials"))}
