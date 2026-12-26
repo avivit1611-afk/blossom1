@@ -23,7 +23,7 @@ const Footer = () => {
             הצטרפות למועדון VIP
           </a>
           <Link to="/quote" className="font-semibold text-primary hover:opacity-80 transition-opacity">
-            מחשבון הצעת מחיר
+            תיאום תור והצעת מחיר
           </Link>
           <button
             type="button"

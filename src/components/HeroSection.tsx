@@ -116,21 +116,13 @@ const HeroSection = () => {
                   להטבות, עדכון מבצעים ומתנת יום הולדת
                 </span>
               </motion.a>
-              <motion.a
-                href="#contact"
-                className="inline-block border-2 border-primary/30 text-primary px-8 py-4 rounded-full text-lg font-medium hover:bg-sage-light/70 transition-colors shadow-md"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.98 }}
-              >
-                קבעו תור / צרו קשר
-              </motion.a>
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
                 <Link
                   to="/quote"
-                  className="inline-flex items-center gap-2 bg-gold-light text-primary border border-secondary/30 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gold-light/80 transition-colors shadow-md"
+                  className="inline-flex items-center gap-2 bg-gold-light text-primary border-2 border-primary/25 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gold-light/80 transition-colors shadow-lg"
                 >
                   <Calculator className="w-5 h-5 text-primary shrink-0" />
-                  <span>מחשבון הצעת מחיר</span>
+                  <span>תיאום תור ומחשבון הצעת מחיר</span>
                 </Link>
               </motion.div>
               <motion.button

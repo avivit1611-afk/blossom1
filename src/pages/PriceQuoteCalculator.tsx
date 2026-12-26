@@ -188,7 +188,7 @@ const PriceQuoteCalculator = () => {
 
   useEffect(() => {
     const prevTitle = document.title;
-    document.title = "מחשבון הצעת מחיר · BLOSSOM";
+    document.title = "תיאום תור והצעת מחיר · BLOSSOM";
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
     return () => {
       document.title = prevTitle;
@@ -491,8 +491,8 @@ const PriceQuoteCalculator = () => {
             className="w-[84px] h-[84px] sm:w-[96px] sm:h-[96px] rounded-full shrink-0 object-cover"
           />
           <div>
-            <h1 className="font-frank font-bold text-[30px] sm:text-[38px] leading-[1.1] text-[#1f3d2b] m-0">
-              הצעת מחיר לטיפולים
+            <h1 className="font-frank font-bold text-[28px] sm:text-[36px] leading-[1.1] text-[#1f3d2b] m-0">
+              תיאום תור והצעת מחיר לטיפולים
             </h1>
             <p className="text-[#80602f] text-[15px] sm:text-[16px] leading-[1.4] mt-1.5">
               Blossom | אביבית פדלון – רפואה אינטגרטיבית · כפר יונה
