@@ -7,6 +7,8 @@ import {
 } from "firebase/firestore";
 import {
   AlertTriangle,
+  Baby,
+  CalendarCheck,
   Check,
   Copy,
   Download,
@@ -33,8 +35,17 @@ import {
   downloadCsvFile,
   formatIsoDateIL,
 } from "@/lib/clinicUtils";
+import {
+  POSTPARTUM_ID_MARKER,
+  POSTPARTUM_TREATMENT_LABEL,
+} from "@/pages/PostpartumHealthDeclaration";
 
 type FilterStatus = HealthDeclarationStatus | "all";
+type FormKindFilter = "all" | "general" | "postpartum";
+
+const isPostpartumRecord = (d: HealthDeclarationRecord) =>
+  d.idNumber === POSTPARTUM_ID_MARKER ||
+  d.treatments.includes(POSTPARTUM_TREATMENT_LABEL);
 
 interface Props {
   declarations: HealthDeclarationRecord[];
@@ -43,6 +54,7 @@ interface Props {
 
 const HealthDeclarationsAdminTab = ({ declarations, loading }: Props) => {
   const [filter, setFilter] = useState<FilterStatus>("new");
+  const [kindFilter, setKindFilter] = useState<FormKindFilter>("all");
   const [search, setSearch] = useState("");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [selected, setSelected] = useState<HealthDeclarationRecord | null>(null);
@@ -66,6 +78,9 @@ const HealthDeclarationsAdminTab = ({ declarations, loading }: Props) => {
     const q = search.trim().toLowerCase();
     return declarations.filter((item) => {
       if (filter !== "all" && item.status !== filter) return false;
+      const postpartum = isPostpartumRecord(item);
+      if (kindFilter === "postpartum" && !postpartum) return false;
+      if (kindFilter === "general" && postpartum) return false;
       if (!q) return true;
       return (
         item.fullName.toLowerCase().includes(q) ||
@@ -74,7 +89,7 @@ const HealthDeclarationsAdminTab = ({ declarations, loading }: Props) => {
         item.treatments.some((t) => t.toLowerCase().includes(q))
       );
     });
-  }, [declarations, filter, search]);
+  }, [declarations, filter, kindFilter, search]);
 
   const openModal = (record: HealthDeclarationRecord) => {
     setSelected(record);
@@ -233,57 +248,84 @@ const HealthDeclarationsAdminTab = ({ declarations, loading }: Props) => {
       </div>
 
       {/* Filters & Search */}
-      <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-        <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["new", "חדשות", counts.new],
+                ["reviewed", "נבדקו", counts.reviewed],
+                ["all", "הכל", counts.all],
+              ] as const
+            ).map(([key, label, count]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setFilter(key)}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors border ${
+                  filter === key
+                    ? "bg-primary text-primary-foreground border-primary"
+                    : "bg-card text-muted-foreground border-border/60 hover:bg-accent/50"
+                }`}
+              >
+                <span>{label}</span>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-xs ${
+                    filter === key ? "bg-white/20" : "bg-muted"
+                  }`}
+                >
+                  {count}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="relative flex-1 md:w-64">
+              <Search className="w-4 h-4 text-muted-foreground absolute right-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="חיפוש לפי שם, ת.ז. או טלפון..."
+                className="w-full rounded-full border border-border bg-card pr-9 pl-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+              />
+            </div>
+            <button
+              type="button"
+              onClick={handleExportCsv}
+              disabled={filtered.length === 0}
+              className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-background px-4 py-2 text-sm font-semibold text-primary hover:bg-accent/50 disabled:opacity-50"
+            >
+              <Download className="w-4 h-4" />
+              <span>ייצוא לאקסל</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Form Type Filter */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-muted-foreground">סוג הצהרה:</span>
           {(
             [
-              ["new", "חדשות", counts.new],
-              ["reviewed", "נבדקו", counts.reviewed],
-              ["all", "הכל", counts.all],
+              ["all", "כל הסוגים"],
+              ["general", "הצהרה כללית"],
+              ["postpartum", "אחרי לידה"],
             ] as const
-          ).map(([key, label, count]) => (
+          ).map(([key, label]) => (
             <button
               key={key}
               type="button"
-              onClick={() => setFilter(key)}
-              className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors border ${
-                filter === key
-                  ? "bg-primary text-primary-foreground border-primary"
-                  : "bg-card text-muted-foreground border-border/60 hover:bg-accent/50"
+              onClick={() => setKindFilter(key)}
+              className={`rounded-full px-3 py-1 text-xs font-semibold border transition-colors ${
+                kindFilter === key
+                  ? "bg-secondary text-secondary-foreground border-secondary"
+                  : "bg-background text-muted-foreground border-border/60 hover:bg-accent/50"
               }`}
             >
-              <span>{label}</span>
-              <span
-                className={`rounded-full px-2 py-0.5 text-xs ${
-                  filter === key ? "bg-white/20" : "bg-muted"
-                }`}
-              >
-                {count}
-              </span>
+              {label}
             </button>
           ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="relative flex-1 md:w-64">
-            <Search className="w-4 h-4 text-muted-foreground absolute right-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="חיפוש לפי שם, ת.ז. או טלפון..."
-              className="w-full rounded-full border border-border bg-card pr-9 pl-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
-            />
-          </div>
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            disabled={filtered.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-background px-4 py-2 text-sm font-semibold text-primary hover:bg-accent/50 disabled:opacity-50"
-          >
-            <Download className="w-4 h-4" />
-            <span>ייצוא לאקסל</span>
-          </button>
         </div>
       </div>
 
@@ -301,11 +343,16 @@ const HealthDeclarationsAdminTab = ({ declarations, loading }: Props) => {
         <div className="space-y-4">
           {filtered.map((item) => {
             const isBusy = busyId === item.id;
+            const postpartum = isPostpartumRecord(item);
             const hasMedicalFlags =
               item.medPositiveAnswers.length > 0 || item.medsAnswer === "yes";
             const waUrl = buildClientWhatsAppUrl(
               item.phone,
               `שלום ${item.fullName}, קיבלתי את הצהרת הבריאות שלך ב-BLOSSOM. תודה רבה!`
+            );
+            const waConfirmAppointmentUrl = buildClientWhatsAppUrl(
+              item.phone,
+              `שלום ${item.fullName} 🌸\nקיבלתי ובדקתי את הצהרת הבריאות שלך ב-BLOSSOM — התור שלך מאושר! מחכה לראותך בקליניקה (אשוח 30, כפר יונה).`
             );
 
             return (
@@ -330,6 +377,16 @@ const HealthDeclarationsAdminTab = ({ declarations, loading }: Props) => {
                       >
                         {item.status === "new" ? "חדשה לבדיקה" : "נבדקה ✓"}
                       </span>
+                      <span
+                        className={`inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full border ${
+                          postpartum
+                            ? "bg-pink-50 text-pink-900 border-pink-200"
+                            : "bg-sage-light/70 text-primary border-primary/20"
+                        }`}
+                      >
+                        {postpartum && <Baby className="w-3.5 h-3.5" />}
+                        {postpartum ? "אחרי לידה" : "הצהרה כללית"}
+                      </span>
                       {hasMedicalFlags && (
                         <span className="inline-flex items-center gap-1 text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-800 border border-rose-200">
                           <AlertTriangle className="w-3.5 h-3.5" />
@@ -338,7 +395,7 @@ const HealthDeclarationsAdminTab = ({ declarations, loading }: Props) => {
                       )}
                     </div>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-                      <span>ת.ז.: {item.idNumber}</span>
+                      <span>{postpartum ? "טופס ייעודי אחרי לידה" : `ת.ז.: ${item.idNumber}`}</span>
                       <a href={`tel:${item.phone}`} className="inline-flex items-center gap-1 hover:text-primary">
                         <Phone className="w-3.5 h-3.5" />
                         <span dir="ltr">{item.phone}</span>
@@ -394,6 +451,17 @@ const HealthDeclarationsAdminTab = ({ declarations, loading }: Props) => {
                       <span>סימון כנבדקה</span>
                     </button>
                   )}
+                  {waConfirmAppointmentUrl && (
+                    <a
+                      href={waConfirmAppointmentUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-[#b08a3e] text-white px-3.5 py-2 text-sm font-semibold hover:bg-[#9c7832] transition-colors"
+                    >
+                      <CalendarCheck className="w-4 h-4" />
+                      <span>שליחת אישור תור בוואטסאפ</span>
+                    </a>
+                  )}
                   {waUrl && (
                     <a
                       href={waUrl}
@@ -437,8 +505,10 @@ const HealthDeclarationsAdminTab = ({ declarations, loading }: Props) => {
                   הצהרת בריאות — {selected.fullName}
                 </h2>
                 <p className="text-xs text-muted-foreground mt-0.5">
-                  ת.ז.: {selected.idNumber} · טלפון: {selected.phone} · תאריך חתימה:{" "}
-                  {formatIsoDateIL(selected.signDate)}
+                  {isPostpartumRecord(selected)
+                    ? "הצהרת בריאות לנשים אחרי לידה"
+                    : `ת.ז.: ${selected.idNumber}`}{" "}
+                  · טלפון: {selected.phone} · תאריך חתימה: {formatIsoDateIL(selected.signDate)}
                 </p>
               </div>
               <button

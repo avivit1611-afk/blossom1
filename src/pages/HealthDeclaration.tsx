@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, Check, CheckCircle2, Copy, Loader2, Share2, ShieldCheck } from "lucide-react";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { toast } from "sonner";
 import { db, HEALTH_DECLARATIONS_COLLECTION } from "@/lib/firebase";
+import { getSubmittedQuote } from "@/lib/quoteGate";
+import { useHealthAccess } from "@/hooks/useHealthAccess";
+import HealthDeclarationGate from "@/components/HealthDeclarationGate";
 
 type YesNo = "" | "yes" | "no";
 type Point = { x: number; y: number };
@@ -166,11 +169,15 @@ const copyTextFallback = async (text: string) => {
 };
 
 const HealthDeclaration = () => {
-  // Personal details
-  const [fullName, setFullName] = useState("");
+  const location = useLocation();
+  const initialQuote = useMemo(() => getSubmittedQuote(), []);
+  const allowed = useHealthAccess(location.search);
+
+  // Personal details (prefilled from submitted quote when available)
+  const [fullName, setFullName] = useState(initialQuote?.clientName ?? "");
   const [idNumber, setIdNumber] = useState("");
   const [birthDate, setBirthDate] = useState("");
-  const [phone, setPhone] = useState("");
+  const [phone, setPhone] = useState(initialQuote?.clientPhone ?? "");
   const [address, setAddress] = useState("");
   const [email, setEmail] = useState("");
   const [emergencyContact, setEmergencyContact] = useState("");
@@ -201,7 +208,7 @@ const HealthDeclaration = () => {
   const [photoConsent, setPhotoConsent] = useState<YesNo>("");
 
   // Signature
-  const [signName, setSignName] = useState("");
+  const [signName, setSignName] = useState(initialQuote?.clientName ?? "");
   const [signDate, setSignDate] = useState(getTodayIso);
   const [signed, setSigned] = useState(false);
 
@@ -214,6 +221,7 @@ const HealthDeclaration = () => {
   const [badIds, setBadIds] = useState<Set<string>>(new Set());
   const [linkCopied, setLinkCopied] = useState(false);
   const [mailCopiedMsg, setMailCopiedMsg] = useState("");
+  const [summaryCopied, setSummaryCopied] = useState(false);
   const [savingToDb, setSavingToDb] = useState(false);
   const [savedToDb, setSavedToDb] = useState(false);
 
@@ -658,17 +666,32 @@ const HealthDeclaration = () => {
     }
   };
 
+  const handleCopySummary = async () => {
+    const ok = await copyTextFallback(summaryText);
+    if (ok) {
+      setSummaryCopied(true);
+      toast.success("הסיכום הועתק ללוח");
+      window.setTimeout(() => setSummaryCopied(false), 3000);
+    } else {
+      toast.error("לא ניתן להעתיק אוטומטית, אפשר לסמן ולהעתיק ידנית");
+    }
+  };
+
   const handleCopyPageLink = async () => {
-    const url = `${window.location.origin}/health`;
+    const url = `${window.location.origin}/health/general?direct=1`;
     const ok = await copyTextFallback(url);
     if (ok) {
       setLinkCopied(true);
-      toast.success("הקישור להצהרת הבריאות הועתק!");
+      toast.success("הקישור הישיר להצהרת הבריאות הכללית הועתק!");
       window.setTimeout(() => setLinkCopied(false), 3000);
     } else {
       toast.error("לא ניתן היה להעתיק את הקישור");
     }
   };
+
+  if (!allowed) {
+    return <HealthDeclarationGate formTitle="הצהרת בריאות כללית" />;
+  }
 
   const treatmentCountLabel = chosenTreatments.length
     ? chosenTreatments.length === 1
@@ -749,14 +772,23 @@ const HealthDeclaration = () => {
     >
       {/* Top navigation bar back to BLOSSOM site */}
       <div className="sticky top-0 z-30 bg-[#fbf5ef]/95 backdrop-blur border-b border-[#e6dccb]">
-        <div className="max-w-[760px] mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1f3d2b] hover:text-[#a8875a] transition-colors"
-          >
-            <ArrowRight className="w-4 h-4" />
-            <span>חזרה לאתר BLOSSOM</span>
-          </Link>
+        <div className="max-w-[760px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-3">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1f3d2b] hover:text-[#a8875a] transition-colors"
+            >
+              <ArrowRight className="w-4 h-4" />
+              <span>חזרה לאתר BLOSSOM</span>
+            </Link>
+            <span className="text-[#e6dccb]">|</span>
+            <Link
+              to="/health/postpartum"
+              className="text-xs sm:text-sm font-medium text-[#a8875a] hover:text-[#1f3d2b] transition-colors"
+            >
+              מעבר להצהרת בריאות אחרי לידה
+            </Link>
+          </div>
           <button
             type="button"
             onClick={handleCopyPageLink}
@@ -1237,7 +1269,10 @@ const HealthDeclaration = () => {
                 className="flex items-center gap-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-3 text-[15px] font-semibold"
               >
                 <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
-                <span>הצהרת הבריאות נשמרה בהצלחה במאגר המאובטח של קליניקת BLOSSOM ✓</span>
+                <span>
+                  הצהרת הבריאות נשמרה בהצלחה במאגר המאובטח של קליניקת BLOSSOM ✓ לאחר הבדיקה אביבית
+                  תשלח אליך אישור תור בוואטסאפ.
+                </span>
               </div>
             ) : (
               <button
@@ -1309,10 +1344,37 @@ const HealthDeclaration = () => {
               {errorText}
             </div>
           )}
+
+          <details className="mt-4 text-[15px]">
+            <summary className="cursor-pointer font-medium text-[#1f3d2b] hover:text-[#a8875a] transition-colors">
+              הצגת הסיכום שיישלח
+            </summary>
+            <pre className="whitespace-pre-wrap bg-white border border-[#e6dccb] rounded-[10px] p-3 mt-2 text-[14px] leading-[1.5] font-heebo max-h-[320px] overflow-auto">
+              {summaryText}
+            </pre>
+            <div className="mt-2 flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopySummary}
+                className="inline-flex items-center gap-1.5 min-h-[38px] px-4 rounded-[28px] border border-[#e6dccb] bg-white text-[#1f3d2b] font-bold text-[14px] cursor-pointer hover:border-[#a8875a] transition-colors"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                <span>העתקת הסיכום</span>
+              </button>
+              {summaryCopied && (
+                <span className="text-[14px] text-[#1f3d2b] font-medium">הועתק ✓</span>
+              )}
+            </div>
+          </details>
         </form>
 
         <footer className="mt-9 text-center text-[#a8875a] text-[13px]">
-          Blossom · אביבית פדלון – רפואה אינטגרטיבית · אשוח 30, כפר יונה · 052-729-5559
+          <p>Blossom · אביבית פדלון – רפואה אינטגרטיבית · אשוח 30, כפר יונה · 052-729-5559</p>
+          <p className="mt-3 text-[15px] leading-[1.45] text-[#6b6258]">
+            <b>© 2026 אביבית פדלון | BLOSSOM. כל הזכויות שמורות.</b>
+            <br />
+            אין להעתיק, לשכפל או להפיץ את נוסח הטופס ועיצובו ללא אישור בכתב.
+          </p>
         </footer>
       </main>
     </div>

@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
-import { Star, Sparkles, ClipboardCheck } from "lucide-react";
+import { Star, Sparkles, ClipboardCheck, Calculator } from "lucide-react";
 import { Link } from "react-router-dom";
 import profileImg from "@/assets/avivit-brand-portrait.jpeg";
 import FloatingDragonfly from "@/components/FloatingDragonfly";
 import { HeroPromoBanner } from "@/components/MonthlyPromoSection";
+import { openHealthDeclarationChoiceModal } from "@/components/HealthDeclarationChoiceModal";
 
 const HeroSection = () => {
   return (
@@ -125,13 +126,23 @@ const HeroSection = () => {
               </motion.a>
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.98 }}>
                 <Link
-                  to="/health"
-                  className="inline-flex items-center gap-2 bg-accent text-primary border border-primary/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-accent/80 transition-colors shadow-md"
+                  to="/quote"
+                  className="inline-flex items-center gap-2 bg-gold-light text-primary border border-secondary/30 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gold-light/80 transition-colors shadow-md"
                 >
-                  <ClipboardCheck className="w-5 h-5 text-primary shrink-0" />
-                  <span>הצהרת בריאות</span>
+                  <Calculator className="w-5 h-5 text-primary shrink-0" />
+                  <span>מחשבון הצעת מחיר</span>
                 </Link>
               </motion.div>
+              <motion.button
+                type="button"
+                onClick={openHealthDeclarationChoiceModal}
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.98 }}
+                className="inline-flex items-center gap-2 bg-accent text-primary border border-primary/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-accent/80 transition-colors shadow-md cursor-pointer"
+              >
+                <ClipboardCheck className="w-5 h-5 text-primary shrink-0" />
+                <span>הצהרת בריאות</span>
+              </motion.button>
             </div>
             <p className="text-lg md:text-xl font-bold text-primary max-w-xl leading-relaxed mb-4">
               מתוך ידיעה שגוף האדם מתחיל תהליך הזדקנות כבר בגיל <span className="text-2xl md:text-3xl">20</span>

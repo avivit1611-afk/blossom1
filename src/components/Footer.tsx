@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { openHealthDeclarationChoiceModal } from "./HealthDeclarationChoiceModal";
 
 const logo = "/favicon.png";
 
@@ -21,9 +22,16 @@ const Footer = () => {
           <a href="#client-portal" className="hover:text-primary transition-colors">
             הצטרפות למועדון VIP
           </a>
-          <Link to="/health" className="font-semibold text-primary hover:opacity-80 transition-opacity">
-            הצהרת בריאות
+          <Link to="/quote" className="font-semibold text-primary hover:opacity-80 transition-opacity">
+            מחשבון הצעת מחיר
           </Link>
+          <button
+            type="button"
+            onClick={openHealthDeclarationChoiceModal}
+            className="font-semibold text-primary hover:opacity-80 transition-opacity cursor-pointer"
+          >
+            הצהרת בריאות
+          </button>
           <a href="tel:+972527295559" className="hover:text-primary transition-colors">
             052-729-5559
           </a>

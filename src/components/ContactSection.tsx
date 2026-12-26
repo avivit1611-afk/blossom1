@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Phone, MessageCircle, MapPin, Calendar, ClipboardCheck } from "lucide-react";
+import { Phone, MessageCircle, MapPin, Calendar, ClipboardCheck, Calculator } from "lucide-react";
 import BookingModal from "./BookingModal";
+import { openHealthDeclarationChoiceModal } from "./HealthDeclarationChoiceModal";
 
 const ContactSection = () => {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
@@ -58,12 +59,20 @@ const ContactSection = () => {
               התקשרו: 052-729-5559
             </a>
             <Link
-              to="/health"
-              className="inline-flex items-center gap-3 bg-accent text-primary border border-primary/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-accent/80 transition-colors shadow-md"
+              to="/quote"
+              className="inline-flex items-center gap-3 bg-gold-light text-primary border border-secondary/30 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gold-light/80 transition-colors shadow-md"
+            >
+              <Calculator className="w-5 h-5" />
+              מחשבון הצעת מחיר
+            </Link>
+            <button
+              type="button"
+              onClick={openHealthDeclarationChoiceModal}
+              className="inline-flex items-center gap-3 bg-accent text-primary border border-primary/20 px-8 py-4 rounded-full text-lg font-semibold hover:bg-accent/80 transition-colors shadow-md cursor-pointer"
             >
               <ClipboardCheck className="w-5 h-5" />
               מילוי הצהרת בריאות
-            </Link>
+            </button>
           </motion.div>
 
           <motion.div

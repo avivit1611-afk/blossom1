@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { openHealthDeclarationChoiceModal } from "./HealthDeclarationChoiceModal";
 import {
   X,
   MessageCircle,
@@ -239,14 +239,17 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                     הפרטים נשמרו במערכת הקליניקה. אביבית תחזור אליכם בהקדם לאישור ושיבוץ התור ביומן.
                   </p>
                   <div className="pt-2 space-y-2.5">
-                    <Link
-                      to="/health"
-                      onClick={handleClose}
-                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-accent text-primary font-semibold py-2.5 px-4 hover:bg-accent/80 transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => {
+                        handleClose();
+                        openHealthDeclarationChoiceModal();
+                      }}
+                      className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-accent text-primary font-semibold py-2.5 px-4 hover:bg-accent/80 transition-colors cursor-pointer"
                     >
                       <ClipboardCheck className="w-4 h-4" />
                       <span>לפני הטיפול הראשון: מילוי הצהרת בריאות</span>
-                    </Link>
+                    </button>
                     <Button type="button" variant="outline" className="w-full" onClick={handleClose}>
                       סגירה
                     </Button>
@@ -408,14 +411,17 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                     </div>
 
                     <div className="pt-2 border-t border-border text-center">
-                      <Link
-                        to="/health"
-                        onClick={handleClose}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4"
+                      <button
+                        type="button"
+                        onClick={() => {
+                          handleClose();
+                          openHealthDeclarationChoiceModal();
+                        }}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline underline-offset-4 cursor-pointer"
                       >
                         <ClipboardCheck className="w-4 h-4" />
                         <span>לפני הטיפול הראשון: למילוי הצהרת בריאות</span>
-                      </Link>
+                      </button>
                     </div>
                   </div>
                 </form>
